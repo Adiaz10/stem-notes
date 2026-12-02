@@ -1,0 +1,431 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import Desmos from '../../../components/Desmos.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Properties of Equality">
+
+<TableOfContents />
+
+# 2.2. Properties of Equality
+
+Suppose we have two containers holding the same amount of water. If we add an equal amount of water to each container, they will still contain the same amount.
+
+The important part of this observation is that we didn't need to know how much water was originally in either container. All we needed to know was that the two amounts were equal.
+
+Equations behave in much the same way.
+
+## Fundamental Properties
+
+There are three particularly simple properties of equality that we'll use throughout mathematics.
+
+<MathBlock type="axiom" id="reflexive-property" title="Reflexive Property of Equality">
+
+For every real number $a$,
+
+$$
+a=a.
+$$
+
+</MathBlock>
+
+<MathBlock type="axiom" id="symmetric-property" title="Symmetric Property of Equality">
+
+If $a=b$, then
+
+$$
+b=a.
+$$
+
+</MathBlock>
+
+<MathBlock type="axiom" id="transitive-property" title="Transitive Property of Equality">
+
+If $a=b$ and $b=c$, then
+
+$$
+a=c.
+$$
+
+</MathBlock>
+
+These properties may seem almost too obvious to write down, but they describe some of the basic ways in which we reason about equality.
+
+For example, the symmetric property allows us to rewrite $7=x$ as $x=7$, while the transitive property allows us to construct chains of equalities.
+
+$$
+3(2+4)=3(6)=18.
+$$
+
+Each expression is equal to the one following it, so the first and last expressions must also be equal.
+
+<MathBlock type="exercise" id="equality-reasoning" title="Reasoning with Equality">
+
+Suppose
+
+$$
+a=b,\qquad b=12,\qquad c=a.
+$$
+
+What can we conclude about the relationship between $b$ and $c$? What is the value of $c$?
+
+<details>
+
+<summary>Show Solution</summary>
+
+By symmetry, $b=a$. Since $a=c$ by another application of symmetry, transitivity gives $b=c$.
+
+Since $b=12$, we conclude that $c=12$.
+
+</details>
+
+</MathBlock>
+
+## Performing Operations on Equations
+
+Let's return to the idea of adding equal amounts to two equal quantities.
+
+<MathBlock type="axiom" id="addition-property" title="Addition Property of Equality">
+
+For real numbers $a$, $b$, and $c$, if $a=b$, then
+
+$$
+a+c=b+c.
+$$
+
+</MathBlock>
+
+<MathBlock type="example" id="preserving-equality-visually" title="Preserving Equality">
+
+The two bars below initially have a height of four. Drag the blue point vertically to change the quantity $c$ added to both heights.
+
+<Desmos
+    height={320}
+    description="Adding an equal quantity to two equal values"
+    expressions={[
+        {
+            id: "c",
+            latex: "c=0",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.5"
+            }
+        },
+        {
+            id: "left",
+            latex: "polygon((1,0),(2,0),(2,4+c),(1,4+c))",
+            color: "#2d70b3",
+            fillOpacity: 0.5
+        },
+        {
+            id: "right",
+            latex: "polygon((4,0),(5,0),(5,4+c),(4,4+c))",
+            color: "#c74440",
+            fillOpacity: 0.5
+        },
+        {
+            id: "control",
+            latex: "(3,4+c)",
+            color: "#2d70b3",
+            dragMode: "Y",
+            label: "c = ${c}",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showXAxis: true,
+        showYAxis: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -1,
+        right: 7,
+        bottom: -1,
+        top: 9
+    }}
+    caption="Figure 2.2.1. Changing both quantities by the same amount."
+/>
+
+Even when $c$ is negative, the two heights remain equal. Subtracting the same amount from two equal quantities preserves equality as well.
+
+</MathBlock>
+
+In fact, the subtraction property follows directly from the addition property.
+
+<MathBlock type="theorem" id="subtraction-property" title="Subtraction Property of Equality">
+
+If $a=b$, then for every real number $c$,
+
+$$
+a-c=b-c.
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Apply the addition property using the additive inverse of $c$.
+
+$$
+a+(-c)=b+(-c).
+$$
+
+Since subtraction is addition of the opposite,
+
+$$
+a-c=b-c.
+$$
+
+</MathBlock>
+
+This gives us a useful way to eliminate unwanted terms in equations.
+
+<MathBlock type="example" id="eliminating-a-constant" title="Eliminating a Constant">
+
+Consider
+
+$$
+x+7=12.
+$$
+
+We'd like to know the value of $x$, but the additional seven on the left is in our way. Subtracting seven from both sides gives
+
+$$
+\begin{aligned}
+x+7-7&=12-7\\
+x&=5.
+\end{aligned}
+$$
+
+We haven't made an assumption about the value of $x$. We've simply used a property of equality to reveal it.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="addition-subtraction-transformations" title="Transforming Equations">
+
+Apply the addition or subtraction property to isolate $x$.
+
+1. $x+9=15$
+2. $x-4=7$
+3. $x+6=-2$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. Subtract nine to obtain $x=6$.
+2. Add four to obtain $x=11$.
+3. Subtract six to obtain $x=-8$.
+
+</details>
+
+</MathBlock>
+
+Multiplication behaves similarly, although its inverse requires an additional condition.
+
+<MathBlock type="axiom" id="multiplication-property" title="Multiplication Property of Equality">
+
+If $a=b$, then for every real number $c$,
+
+$$
+ac=bc.
+$$
+
+</MathBlock>
+
+<MathBlock type="theorem" id="division-property" title="Division Property of Equality">
+
+If $a=b$ and $c\neq0$, then
+
+$$
+\frac{a}{c}=\frac{b}{c}.
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Since $c$ is nonzero, its multiplicative inverse exists.
+
+Applying the multiplication property with $\frac{1}{c}$ gives
+
+$$
+a\cdot\frac{1}{c}=b\cdot\frac{1}{c}.
+$$
+
+Equivalently,
+
+$$
+\frac{a}{c}=\frac{b}{c}.
+$$
+
+</MathBlock>
+
+Notice the restriction in the division property. We can multiply by any real number, but we cannot divide by zero.
+
+<MathBlock type="exercise" id="multiplication-division-transformations" title="Using Multiplication and Division">
+
+Perform an operation on both sides to isolate the variable.
+
+1. $5x=35$
+2. $-4x=20$
+3. $\frac{x}{3}=8$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+\frac{5x}{5}&=\frac{35}{5}
+&&\Longrightarrow x=7,\\
+\frac{-4x}{-4}&=\frac{20}{-4}
+&&\Longrightarrow x=-5,\\
+3\left(\frac{x}{3}\right)&=3(8)
+&&\Longrightarrow x=24.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+## Equality and Equivalence
+
+There's a subtle distinction between preserving an equality and preserving the solution set of an equation.
+
+<MathBlock type="exercise" id="multiplying-by-zero" title="Multiplication by Zero">
+
+Begin with the equation $x=4$ and multiply both sides by zero.
+
+What is the solution set of the resulting equation? Is it the same as the original solution set?
+
+<details>
+
+<summary>Show Solution</summary>
+
+Multiplying by zero produces
+
+$$
+0=0.
+$$
+
+Every real number satisfies this equation, so its solution set is $\mathbb{R}$.
+
+The original solution set was $\{4\}$. Although we preserved the original equality, we introduced infinitely many additional solutions.
+
+</details>
+
+</MathBlock>
+
+What went wrong? Multiplication by zero destroyed the information contained in the original equation. We have no way of reversing the operation to recover $x=4$.
+
+This motivates a stronger requirement for the transformations we'll use to solve equations.
+
+<MathBlock type="theorem" id="equivalence-preserving-operations" title="Equivalence-Preserving Operations">
+
+The following operations preserve the solution set of an equation:
+
+1. Adding or subtracting the same real constant on both sides.
+2. Multiplying or dividing both sides by the same nonzero real constant.
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Each operation is reversible.
+
+Adding a constant can be reversed by subtracting it, and multiplication by a nonzero constant can be reversed by division.
+
+Therefore, every solution of the original equation satisfies the transformed equation, and every solution of the transformed equation satisfies the original equation.
+
+The two equations have identical solution sets.
+
+</MathBlock>
+
+We'll also make use of the fact that equal quantities can replace one another in expressions.
+
+<MathBlock type="axiom" id="substitution-property" title="Substitution Property of Equality">
+
+If two quantities are equal, either may replace the other in a mathematical expression wherever the expression is defined.
+
+</MathBlock>
+
+This is why substituting a proposed solution into an equation gives us a reliable way to check our work.
+
+## Additional Practice
+
+<MathBlock type="exercise" id="equality-properties-practice" title="Identifying Properties">
+
+Identify the property used in each statement.
+
+1. If $a=b$, then $b=a$.
+2. If $x=5$, then $x+3=8$.
+3. If $4x=12$, then $x=3$.
+4. If $a=b$ and $b=c$, then $a=c$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. Symmetric property.
+2. Addition property.
+3. Division property.
+4. Transitive property.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="invalid-division" title="Division by a Variable">
+
+A student divides both sides of
+
+$$
+2x=x
+$$
+
+by $x$ and obtains $2=1$. What went wrong?
+
+<details>
+
+<summary>Show Solution</summary>
+
+Dividing by $x$ assumes that $x\neq0$.
+
+However, zero is a solution of the original equation. Subtracting $x$ from both sides gives
+
+$$
+2x-x=x-x,
+$$
+
+so
+
+$$
+x=0.
+$$
+
+The student's division excluded the only solution.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "2.1. Equations and Solutions",
+        path: "/mathematics/algebra-1/equations-and-solutions/"
+    }}
+    next={{
+        title: "2.3. One-Step Linear Equations",
+        path: "/mathematics/algebra-1/one-step-linear-equations/"
+    }}
+/>
+
+</NotesLayout>

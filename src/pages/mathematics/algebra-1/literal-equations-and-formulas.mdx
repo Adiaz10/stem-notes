@@ -1,0 +1,461 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import Desmos from '../../../components/Desmos.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Literal Equations and Formulas">
+
+<TableOfContents />
+
+# 2.7. Literal Equations and Formulas
+
+The area of a rectangle is given by the familiar relationship
+
+$$
+A=lw,
+$$
+
+where $l$ is its length and $w$ is its width.
+
+Usually, we think of the length and width as quantities we know and the area as the quantity we want to determine. But there's no mathematical reason that we have to think about the equation this way.
+
+Suppose instead that we know the area and length, and we're interested in the width.
+
+Dividing both sides by the positive length gives
+
+$$
+w=\frac{A}{l}.
+$$
+
+We've rearranged the same mathematical relationship to answer a different question.
+
+## Equations with Multiple Variables
+
+<MathBlock type="definition" id="literal-equation" title="Literal Equation">
+
+A **literal equation** is an equation involving two or more variables.
+
+Solving a literal equation for a particular variable means expressing that variable in terms of the remaining quantities, with any necessary restrictions.
+
+</MathBlock>
+
+<MathBlock type="definition" id="formula" title="Formula">
+
+A **formula** is an equation expressing a general relationship between quantities.
+
+</MathBlock>
+
+The methods we've developed for solving linear equations continue to work even when the coefficients and constants are represented by letters.
+
+<MathBlock type="exercise" id="exploring-literal-equations" title="Replacing Numbers with Variables">
+
+Solve
+
+$$
+3x+2=11.
+$$
+
+Now replace eleven with the variable $y$ and solve
+
+$$
+3x+2=y
+$$
+
+for $x$.
+
+How does the method change?
+
+<details>
+
+<summary>Show Solution</summary>
+
+For the first equation,
+
+$$
+x=\frac{11-2}{3}=3.
+$$
+
+For the second equation,
+
+$$
+x=\frac{y-2}{3}.
+$$
+
+The method is exactly the same. The only difference is that the second result is an expression involving another variable rather than a numerical value.
+
+</details>
+
+</MathBlock>
+
+When solving for a particular variable, we treat the remaining variables as fixed quantities. This is one of the reasons symbolic algebra is so useful: a single rearrangement can solve an entire family of related numerical problems.
+
+<MathBlock type="example" id="rectangle-perimeter" title="Perimeter of a Rectangle">
+
+The perimeter of a rectangle is
+
+$$
+P=2l+2w.
+$$
+
+Solving for the width gives
+
+$$
+\begin{aligned}
+P-2l&=2w\\
+w&=\frac{P-2l}{2}.
+\end{aligned}
+$$
+
+Equivalently,
+
+$$
+w=\frac{P}{2}-l.
+$$
+
+Suppose the perimeter is fixed at twelve units. Our equation becomes
+
+$$
+w=6-l.
+$$
+
+Drag the red point to vary the length of the rectangle.
+
+<Desmos
+    height={370}
+    description="Rectangles with a constant perimeter"
+    expressions={[
+        {
+            id: "l",
+            latex: "l=4",
+            sliderBounds: {
+                min: "0.5",
+                max: "5.5",
+                step: "0.25"
+            }
+        },
+        {
+            id: "rectangle",
+            latex: "polygon((0,0),(l,0),(l,6-l),(0,6-l))",
+            color: "#2d70b3",
+            fillOpacity: 0.3
+        },
+        {
+            id: "control",
+            latex: "(l,0)",
+            color: "#c74440",
+            dragMode: "X",
+            label: "Length = ${l}",
+            showLabel: true
+        },
+        {
+            id: "corner",
+            latex: "(l,6-l)",
+            color: "#2d70b3",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -1,
+        right: 7,
+        bottom: -1,
+        top: 7
+    }}
+    caption="Figure 2.7.1. Different dimensions satisfying the same perimeter equation."
+/>
+
+As the length increases, the width decreases. Their sum remains six, so the perimeter remains twelve.
+
+A single formula describes every such rectangle.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="geometric-formulas" title="Rearranging Geometric Formulas">
+
+Assuming all dimensions are positive, rearrange each formula for the indicated variable.
+
+1. $A=lw$, for $l$.
+2. $P=2l+2w$, for $l$.
+3. $A=\frac{1}{2}bh$, for $b$.
+4. $V=lwh$, for $h$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+l&=\frac{A}{w},\\
+l&=\frac{P-2w}{2},\\
+b&=\frac{2A}{h},\\
+h&=\frac{V}{lw}.
+\end{aligned}
+$$
+
+All divisions are permitted because the geometric dimensions in the denominators are assumed to be positive.
+
+</details>
+
+</MathBlock>
+
+## Formulas in the Sciences
+
+Rearranging equations is particularly useful in scientific problems, where several measurable quantities may be related to one another.
+
+<MathBlock type="example" id="distance-formula" title="Distance, Speed, and Time">
+
+For motion at a constant speed,
+
+$$
+d=rt,
+$$
+
+where $d$ is distance, $r$ is speed, and $t$ is elapsed time.
+
+If we're interested in speed, we divide by the nonzero elapsed time.
+
+$$
+r=\frac{d}{t}.
+$$
+
+If we're interested in elapsed time instead, we divide by the nonzero speed.
+
+$$
+t=\frac{d}{r}.
+$$
+
+These are not three independent physical laws. They are three ways of expressing the same relationship under the appropriate restrictions.
+
+</MathBlock>
+
+<MathBlock type="example" id="temperature-formula" title="Temperature Conversion">
+
+Fahrenheit and Celsius temperatures are related by
+
+$$
+F=\frac{9}{5}C+32.
+$$
+
+To convert from Fahrenheit to Celsius, we need to isolate $C$.
+
+Subtracting thirty-two gives
+
+$$
+F-32=\frac{9}{5}C.
+$$
+
+Multiplying by the reciprocal of $\frac{9}{5}$ gives
+
+$$
+C=\frac{5}{9}(F-32).
+$$
+
+This is essentially the same calculation we performed when solving two-step linear equations.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="temperature-conversion-practice" title="Temperature Conversion">
+
+Use the preceding formulas to determine:
+
+1. The Fahrenheit temperature corresponding to $25^\circ$C.
+2. The Celsius temperature corresponding to $14^\circ$F.
+
+<details>
+
+<summary>Show Solution</summary>
+
+For the first conversion,
+
+$$
+F=\frac{9}{5}(25)+32=77.
+$$
+
+For the second conversion,
+
+$$
+C=\frac{5}{9}(14-32)=-10.
+$$
+
+The temperatures are $77^\circ$F and $-10^\circ$C, respectively.
+
+</details>
+
+</MathBlock>
+
+## When a Variable Appears More Than Once
+
+Sometimes the variable we wish to isolate appears in several terms. The distributive property becomes particularly useful in these situations.
+
+<MathBlock type="example" id="factoring-variable" title="Factoring Out a Variable">
+
+Solve
+
+$$
+ax+bx=c
+$$
+
+for $x$.
+
+Since both terms on the left contain a factor of $x$, we can write
+
+$$
+(a+b)x=c.
+$$
+
+Provided that $a+b\neq0$,
+
+$$
+x=\frac{c}{a+b}.
+$$
+
+If $a+b=0$, however, the equation becomes $0=c$. It then has either infinitely many solutions or no solutions.
+
+</MathBlock>
+
+Whenever we divide by an expression containing variables, we need to consider whether that expression can be zero. This isn't merely a technical detail; it determines whether our rearrangement is valid.
+
+<MathBlock type="exercise" id="literal-equation-practice" title="Restrictions on Formulas">
+
+Solve each equation for the indicated variable and state the restriction needed for the displayed rearrangement.
+
+1. $y=mx+b$, for $x$.
+2. $a=bc+d$, for $b$.
+3. $p=\frac{q+r}{s}$, for $q$.
+4. $ax+b=cx+d$, for $x$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+x=\frac{y-b}{m},
+\qquad m\neq0.
+$$
+
+$$
+b=\frac{a-d}{c},
+\qquad c\neq0.
+$$
+
+$$
+q=ps-r,
+\qquad s\neq0.
+$$
+
+$$
+x=\frac{d-b}{a-c},
+\qquad a\neq c.
+$$
+
+The third restriction comes from the original equation, while the other restrictions arise from dividing during the rearrangement.
+
+</details>
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="density-formula" title="Density">
+
+Density is mass per unit volume.
+
+$$
+\rho=\frac{m}{V}.
+$$
+
+1. Rearrange the equation for mass.
+2. Rearrange it for volume, assuming nonzero density.
+3. Find the mass of a substance with density $2.5$ grams per cubic centimeter and volume $12$ cubic centimeters.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Multiplying by the positive volume gives
+
+$$
+m=\rho V.
+$$
+
+Dividing by the nonzero density gives
+
+$$
+V=\frac{m}{\rho}.
+$$
+
+For the given substance,
+
+$$
+m=
+\left(2.5\frac{\text{g}}{\text{cm}^3}\right)
+(12\text{ cm}^3)
+=30\text{ g}.
+$$
+
+Notice that the units of volume cancel, leaving units of mass.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="literal-equation-challenge" title="Collecting Symbolic Terms">
+
+Solve
+
+$$
+a(x-b)=cx+d
+$$
+
+for $x$, and describe what happens if $a=c$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Expand and collect variable terms.
+
+$$
+\begin{aligned}
+ax-ab&=cx+d\\
+(a-c)x&=d+ab.
+\end{aligned}
+$$
+
+If $a\neq c$,
+
+$$
+x=\frac{d+ab}{a-c}.
+$$
+
+If $a=c$, the equation becomes
+
+$$
+0=d+ab.
+$$
+
+Every real value of $x$ is a solution when $d=-ab$. Otherwise, there are no solutions.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "2.6. Equations with Fractions and Decimals",
+        path: "/mathematics/algebra-1/equations-with-fractions-and-decimals/"
+    }}
+    next={{
+        title: "2.8. Ratios and Proportions",
+        path: "/mathematics/algebra-1/ratios-and-proportions/"
+    }}
+/>
+
+</NotesLayout>

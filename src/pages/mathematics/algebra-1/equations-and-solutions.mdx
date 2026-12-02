@@ -1,0 +1,455 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import Desmos from '../../../components/Desmos.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Equations and Solutions">
+
+<TableOfContents />
+
+# 2.1. Equations and Solutions
+
+We've spent quite a bit of time working with algebraic expressions, but we haven't yet encountered one of the most useful aspects of algebra: its ability to determine quantities we don't already know.
+
+Suppose three identical notebooks cost twelve dollars. If we let $x$ represent the price of one notebook, then the total cost is represented by the expression $3x$. We also know that the total cost is twelve dollars, so we can write
+
+$$
+3x=12.
+$$
+
+We now have something more than an expression. We have a statement about the relationship between two quantities, and that relationship gives us information about the unknown value of $x$.
+
+<MathBlock type="definition" id="equation" title="Equation">
+
+An **equation** is a mathematical statement asserting that two expressions are equal.
+
+An equation of the form
+
+$$
+A=B
+$$
+
+has a left-hand side $A$ and a right-hand side $B$.
+
+</MathBlock>
+
+Equations involving only numbers are either true or false. For instance, $3+5=8$ is true, while $3+5=9$ is false. When variables are involved, however, things become more interesting. Whether the equation is true may depend on the value we assign to the variable.
+
+<MathBlock type="exercise" id="exploring-equations" title="Exploring an Equation">
+
+Consider the equation
+
+$$
+2x+3=11.
+$$
+
+Evaluate the left-hand side when $x=2$, $x=3$, $x=4$, and $x=5$.
+
+Which of these values makes the equation true?
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+2(2)+3&=7,\\
+2(3)+3&=9,\\
+2(4)+3&=11,\\
+2(5)+3&=13.
+\end{aligned}
+$$
+
+Only $x=4$ makes the left-hand side equal to the right-hand side.
+
+</details>
+
+</MathBlock>
+
+The value we just found is what we call a solution.
+
+## Solutions and Solution Sets
+
+<MathBlock type="definition" id="solution" title="Solution">
+
+A **solution** of an equation is an assignment of values to its variables for which both sides of the equation are defined and the equality is true.
+
+</MathBlock>
+
+An important distinction is that finding a number that looks reasonable isn't enough. A solution must actually satisfy the original equation.
+
+<MathBlock type="example" id="verifying-solutions" title="Verifying a Solution">
+
+Is $x=-3$ a solution of
+
+$$
+4x+7=-5?
+$$
+
+We don't need to solve the equation to answer this question. We just need to substitute $-3$ for $x$ and see what happens.
+
+$$
+\begin{aligned}
+4(-3)+7
+&=-12+7\\
+&=-5.
+\end{aligned}
+$$
+
+The two sides agree, so $-3$ is indeed a solution.
+
+</MathBlock>
+
+We can also look at solutions geometrically. Consider
+
+$$
+2x+1=7.
+$$
+
+For each value of $x$, the expression on the left produces a value, while the expression on the right always produces seven.
+
+<MathBlock type="example" id="graphical-solution" title="Equality as an Intersection">
+
+The blue line represents $y=2x+1$, and the red line represents $y=7$.
+
+Drag the blue point on the horizontal axis and pay attention to the vertical distance between the two colored points.
+
+<Desmos
+    height={350}
+    description="Finding where two expressions have equal values"
+    expressions={[
+        {
+            id: "left",
+            latex: "y=2x+1",
+            color: "#2d70b3"
+        },
+        {
+            id: "right",
+            latex: "y=7",
+            color: "#c74440"
+        },
+        {
+            id: "a",
+            latex: "a=1",
+            sliderBounds: {
+                min: "-2",
+                max: "5",
+                step: "0.25"
+            }
+        },
+        {
+            id: "control",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X",
+            label: "x = ${a}",
+            showLabel: true
+        },
+        {
+            id: "gap",
+            latex: "(a,(1-t)(2a+1)+7t)",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#888888"
+        },
+        {
+            id: "left-value",
+            latex: "(a,2a+1)",
+            color: "#2d70b3"
+        },
+        {
+            id: "right-value",
+            latex: "(a,7)",
+            color: "#c74440"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -3,
+        right: 6,
+        bottom: -4,
+        top: 12
+    }}
+    caption="Figure 2.1.1. The solution occurs where the two expressions agree."
+/>
+
+When $x=3$, the two points coincide. Algebraically, this is exactly the condition we were looking for:
+
+$$
+2(3)+1=7.
+$$
+
+The intersection of the lines tells us where the two expressions have equal values.
+
+</MathBlock>
+
+Does an equation always have exactly one solution? Consider the equation $x^2=9$. Both $3$ and $-3$ satisfy it, so we need a way to describe all its solutions at once.
+
+<MathBlock type="definition" id="solution-set" title="Solution Set">
+
+The **solution set** of an equation is the set of all solutions of that equation.
+
+For an equation in one variable, we can write this set as
+
+$$
+S=\{x\in\mathbb{R}:A(x)=B(x)\},
+$$
+
+where only values for which both expressions are defined are included.
+
+An equation with no solutions has the empty solution set, denoted by $\varnothing$.
+
+</MathBlock>
+
+The colon in the set notation can be read as "such that." We're collecting all real numbers $x$ such that the equation is satisfied.
+
+Unless otherwise specified, we'll work with real-valued variables.
+
+<MathBlock type="example" id="solution-set-examples" title="Different Kinds of Solution Sets">
+
+Consider the following equations.
+
+$$
+x+2=7.
+$$
+
+Only $x=5$ satisfies this equation, so its solution set is $\{5\}$.
+
+Now consider
+
+$$
+x^2=4.
+$$
+
+Since both $2^2$ and $(-2)^2$ equal four, the solution set is $\{-2,2\}$.
+
+On the other hand,
+
+$$
+x^2=-4
+$$
+
+has no real solutions, since the square of a real number cannot be negative. Its solution set is $\varnothing$.
+
+Finally, consider
+
+$$
+2(x+1)=2x+2.
+$$
+
+The distributive property tells us that the two expressions are always equal. Consequently, every real number is a solution, and the solution set is $\mathbb{R}$.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="determining-solution-sets" title="Solution Sets">
+
+Find the real solution set of each equation.
+
+1. $x+4=10$
+2. $x^2=16$
+3. $x+1=x+2$
+4. $3(x-2)=3x-6$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $\{6\}$, since $6+4=10$.
+2. $\{-4,4\}$, since both numbers have a square of sixteen.
+3. $\varnothing$. The right-hand side always exceeds the left-hand side by one.
+4. $\mathbb{R}$. Expanding the left-hand side gives exactly the expression on the right.
+
+</details>
+
+</MathBlock>
+
+## Equivalent Equations
+
+Suppose we have the two equations
+
+$$
+x+5=12
+$$
+
+and
+
+$$
+x=7.
+$$
+
+They look different, but they contain the same information about $x$. Any number satisfying one also satisfies the other.
+
+<MathBlock type="definition" id="equivalent-equations" title="Equivalent Equations">
+
+Two equations are **equivalent** if they have identical solution sets within the specified number system.
+
+</MathBlock>
+
+This is the central idea behind solving equations. Rather than guessing values of $x$, we'll try to replace complicated equations with simpler equivalent equations until their solutions become apparent.
+
+For example,
+
+$$
+3x+6=21
+$$
+
+has the same solution set as
+
+$$
+3x=15,
+$$
+
+which has the same solution set as
+
+$$
+x=5.
+$$
+
+The last equation immediately tells us the solution. The important question is why these transformations preserve the solution set.
+
+<MathBlock type="exercise" id="equivalent-equations-practice" title="Recognizing Equivalent Equations">
+
+Which of the following equations are equivalent to $x=4$?
+
+$$
+2x=8,\qquad
+x+3=7,\qquad
+x^2=16,\qquad
+3x-1=11.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first, second, and fourth equations have the solution set $\{4\}$.
+
+The equation $x^2=16$ has the solution set $\{-4,4\}$. Although it contains the solution $4$, it also has an additional solution, so it is not equivalent to $x=4$.
+
+</details>
+
+</MathBlock>
+
+## Linear Equations
+
+For the moment, we'll focus on equations whose variable appears only to the first power after simplifying.
+
+<MathBlock type="definition" id="linear-equation" title="Linear Equation in One Variable">
+
+A **linear equation in one variable** can be written in the form
+
+$$
+ax+b=0,
+$$
+
+where $a$ and $b$ are real constants and $a\neq0$.
+
+</MathBlock>
+
+Equations such as $3x-7=0$ and $2x+5=13$ are linear. The latter can be rewritten as $2x-8=0$.
+
+The equation $x^2-9=0$, however, is not linear. Its variable is raised to the second power.
+
+Linear expressions have a particularly convenient structure: the operations applied to the variable can be reversed using ordinary arithmetic. This is what makes linear equations a natural starting point for developing general methods of solving equations.
+
+<MathBlock type="exercise" id="recognizing-linear-equations" title="Recognizing Linear Equations">
+
+Determine which equations are linear in their given form.
+
+1. $5x-7=0$
+2. $x^2+3=0$
+3. $\frac{x}{2}=8$
+4. $\frac{1}{x}=3$
+5. $-4x+2=9$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Equations 1, 3, and 5 are linear.
+
+Equation 2 contains a squared variable, while equation 4 contains the variable in a denominator. The fourth equation can be transformed into a linear equation with an appropriate domain restriction, but its original form is a rational equation.
+
+</details>
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="solution-verification" title="Checking Solutions">
+
+Determine whether the given value satisfies each equation.
+
+1. $3x-4=8$, where $x=4$.
+2. $2x+9=1$, where $x=-4$.
+3. $x^2=25$, where $x=-5$.
+4. $\frac{x}{3}+2=5$, where $x=6$.
+5. $\frac{x-2}{x-2}=1$, where $x=2$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. Yes, since $3(4)-4=8$.
+2. Yes, since $2(-4)+9=1$.
+3. Yes, since $(-5)^2=25$.
+4. No, since $\frac{6}{3}+2=4$.
+5. No. Substituting $x=2$ produces division by zero. The expression is undefined.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="equivalence-reasoning" title="Comparing Solution Sets">
+
+Are the equations
+
+$$
+x=2
+$$
+
+and
+
+$$
+x^2=2x
+$$
+
+equivalent? Explain your reasoning.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Both equations are satisfied by $x=2$, but the second equation is also satisfied by $x=0$:
+
+$$
+0^2=2(0).
+$$
+
+Since the equations do not have the same solution set, they are not equivalent.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "1.9. Chapter Review",
+        path: "/mathematics/algebra-1/chapter-1-review/"
+    }}
+    next={{
+        title: "2.2. Properties of Equality",
+        path: "/mathematics/algebra-1/properties-of-equality/"
+    }}
+/>
+
+</NotesLayout>

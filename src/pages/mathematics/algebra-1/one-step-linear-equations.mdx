@@ -1,0 +1,373 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="One-Step Linear Equations">
+
+<TableOfContents />
+
+# 2.3. One-Step Linear Equations
+
+Now that we know which operations preserve the solution set of an equation, we can start using them strategically.
+
+Suppose
+
+$$
+x+5=12.
+$$
+
+The variable $x$ has been combined with five through addition. If we could somehow undo that addition, we'd be left with the value of $x$.
+
+Fortunately, subtraction does exactly that.
+
+$$
+\begin{aligned}
+x+5-5&=12-5\\
+x&=7.
+\end{aligned}
+$$
+
+Our goal is to obtain an equation in which the variable appears by itself.
+
+<MathBlock type="definition" id="isolating-variable" title="Isolating a Variable">
+
+A variable is **isolated** when it appears alone on one side of an equation.
+
+For an equation in one variable, an equivalent equation of the form
+
+$$
+x=c
+$$
+
+immediately identifies its solution.
+
+</MathBlock>
+
+## Addition and Subtraction
+
+Rather than memorizing rules about moving terms across an equal sign, we'll think about the operations that have been applied to the variable and how to reverse them.
+
+<MathBlock type="example" id="addition-equation" title="Reversing Addition">
+
+Solve
+
+$$
+x+8=15.
+$$
+
+The addition of eight is preventing $x$ from being isolated. Subtracting eight from both sides gives
+
+$$
+\begin{aligned}
+x+8-8&=15-8\\
+x&=7.
+\end{aligned}
+$$
+
+We can check the result by substituting into the original equation.
+
+$$
+7+8=15.
+$$
+
+The solution set is $\{7\}$.
+
+</MathBlock>
+
+<MathBlock type="example" id="subtraction-equation" title="Reversing Subtraction">
+
+Solve
+
+$$
+x-12=-4.
+$$
+
+This time, the operation we need to reverse is subtraction. Adding twelve gives
+
+$$
+\begin{aligned}
+x-12+12&=-4+12\\
+x&=8.
+\end{aligned}
+$$
+
+Notice that the negative constant on the right doesn't change our method.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="addition-subtraction-equations" title="Isolating the Variable">
+
+Solve each equation and verify your solutions.
+
+1. $x+9=17$
+2. $x-8=-3$
+3. $x+12=-5$
+4. $x+\frac{2}{3}=\frac{5}{6}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+x&=17-9=8,\\
+x&=-3+8=5,\\
+x&=-5-12=-17,\\
+x&=\frac{5}{6}-\frac{2}{3}
+=\frac{1}{6}.
+\end{aligned}
+$$
+
+Substituting each result into its original equation confirms that the two sides are equal.
+
+</details>
+
+</MathBlock>
+
+## Multiplication and Division
+
+Consider the equation
+
+$$
+4x=20.
+$$
+
+We could think of this as four equal quantities adding up to twenty. Dividing the total into four equal parts tells us the value of one of those quantities.
+
+Algebraically, we're applying the division property of equality.
+
+<MathBlock type="example" id="multiplication-equation" title="Reversing Multiplication">
+
+Solve
+
+$$
+-7x=42.
+$$
+
+The coefficient of $x$ is negative seven, so we divide both sides by negative seven.
+
+$$
+\begin{aligned}
+\frac{-7x}{-7}&=\frac{42}{-7}\\
+x&=-6.
+\end{aligned}
+$$
+
+Checking the solution,
+
+$$
+(-7)(-6)=42.
+$$
+
+</MathBlock>
+
+What if the coefficient is a fraction? We could divide by the fraction, but division by a nonzero number is equivalent to multiplication by its reciprocal. That gives us a particularly convenient alternative.
+
+<MathBlock type="example" id="fractional-coefficient" title="Using a Reciprocal">
+
+Solve
+
+$$
+\frac{3}{4}x=12.
+$$
+
+Multiplying by the reciprocal of $\frac{3}{4}$ gives
+
+$$
+\begin{aligned}
+\frac{4}{3}\cdot\frac{3}{4}x
+&=\frac{4}{3}(12)\\
+x&=16.
+\end{aligned}
+$$
+
+The coefficient becomes one, which leaves the variable isolated.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="multiplication-division-equations" title="Multiplication and Division Equations">
+
+Solve each equation.
+
+1. $6x=48$
+2. $-9x=27$
+3. $\frac{x}{4}=7$
+4. $\frac{x}{-6}=5$
+5. $\frac{2}{5}x=8$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+x&=\frac{48}{6}=8,\\
+x&=\frac{27}{-9}=-3,\\
+x&=4(7)=28,\\
+x&=(-6)(5)=-30,\\
+x&=\frac{5}{2}(8)=20.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+The methods we've been using aren't limited to the particular numbers in our examples. We can express them as general mathematical results.
+
+<MathBlock type="theorem" id="one-step-equation-solutions" title="Solutions of One-Step Equations">
+
+For real numbers $a$ and $b$,
+
+$$
+x+a=b
+\quad\Longleftrightarrow\quad
+x=b-a.
+$$
+
+If $a\neq0$, then
+
+$$
+ax=b
+\quad\Longleftrightarrow\quad
+x=\frac{b}{a}.
+$$
+
+</MathBlock>
+
+The double arrow $\Longleftrightarrow$ means "if and only if." It tells us that the equations on either side have exactly the same solutions.
+
+The restriction $a\neq0$ in the second statement is important. If $a$ were zero, the equation would become $0x=b$, and dividing by the coefficient would no longer be possible.
+
+<MathBlock type="exercise" id="zero-coefficient" title="A Zero Coefficient">
+
+Determine the solution sets of
+
+$$
+0x=0
+$$
+
+and
+
+$$
+0x=5.
+$$
+
+Why can't we apply the second part of the theorem?
+
+<details>
+
+<summary>Show Solution</summary>
+
+Every real number satisfies $0x=0$, so its solution set is $\mathbb{R}$.
+
+No real number satisfies $0x=5$, so its solution set is $\varnothing$.
+
+The theorem requires a nonzero coefficient because division by zero is undefined.
+
+</details>
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="decimal-equations" title="Decimal Coefficients">
+
+Solve each equation.
+
+1. $x+2.7=5.3$
+2. $0.4x=6$
+3. $-1.5x=9$
+4. $x-3.25=-1.5$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $x=5.3-2.7=2.6$.
+2. $x=\frac{6}{0.4}=15$.
+3. $x=\frac{9}{-1.5}=-6$.
+4. $x=-1.5+3.25=1.75$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="one-step-application" title="Purchasing Tickets">
+
+Five identical tickets cost a total of seventy-five dollars.
+
+Write and solve an equation for the price of one ticket.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $p$ represent the price of one ticket in dollars.
+
+Since there are five tickets,
+
+$$
+5p=75.
+$$
+
+Dividing both sides by five gives
+
+$$
+p=15.
+$$
+
+Each ticket costs fifteen dollars.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="incorrect-inverse-operation" title="Finding an Error">
+
+A student writes
+
+$$
+x-6=10
+$$
+
+and concludes that $x=10-6=4$.
+
+Explain the error and find the correct solution.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The student subtracted six instead of reversing the subtraction already applied to $x$.
+
+Adding six to both sides gives
+
+$$
+x-6+6=10+6,
+$$
+
+so $x=16$.
+
+Checking the result, $16-6=10$.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "2.2. Properties of Equality",
+        path: "/mathematics/algebra-1/properties-of-equality/"
+    }}
+    next={{
+        title: "2.4. Multi-Step Linear Equations",
+        path: "/mathematics/algebra-1/multi-step-linear-equations/"
+    }}
+/>
+
+</NotesLayout>

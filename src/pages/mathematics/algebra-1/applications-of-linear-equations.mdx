@@ -1,0 +1,837 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import Desmos from '../../../components/Desmos.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Applications of Linear Equations">
+
+<TableOfContents />
+
+# 2.9. Applications of Linear Equations
+
+Up to this point, most of the equations we've encountered have already been written down for us. In practice, however, this is often the easier part of a mathematical problem.
+
+The more interesting question is how to construct an equation in the first place.
+
+Suppose a taxi charges an initial fee of four dollars and an additional two dollars for every kilometer traveled. If the total fare is twenty-four dollars, how far did the taxi travel?
+
+Before doing any algebra, we need to identify the quantities involved and how they relate to one another.
+
+Let $x$ represent the distance traveled in kilometers. The distance-dependent portion of the cost is $2x$, and the initial fee contributes another four dollars. Thus,
+
+$$
+4+2x=24.
+$$
+
+The equation itself is straightforward to solve.
+
+$$
+\begin{aligned}
+2x&=20\\
+x&=10.
+\end{aligned}
+$$
+
+Our mathematical result needs to be interpreted in the context of the problem: the taxi traveled ten kilometers.
+
+<MathBlock type="definition" id="mathematical-model" title="Mathematical Model">
+
+A **mathematical model** is a mathematical representation of a system, process, or relationship.
+
+</MathBlock>
+
+The taxi equation is a particularly simple model. It assumes that the initial fee and price per kilometer remain constant, and that there are no additional charges.
+
+Every model makes assumptions. Understanding those assumptions is just as important as being able to solve the equations they produce.
+
+## Relationships Between Numbers
+
+Let's begin with problems in which the relationships themselves are purely mathematical.
+
+<MathBlock type="example" id="number-relationship" title="Relationships Between Numbers">
+
+The sum of two numbers is thirty-six, and the larger number is twice the smaller number.
+
+Determine both numbers.
+
+At first glance, it might seem that we need two variables. However, once we know the smaller number, we can immediately determine the larger one.
+
+Let the smaller number be $x$. The larger number is then $2x$.
+
+Their sum gives
+
+$$
+x+2x=36.
+$$
+
+Therefore,
+
+$$
+3x=36,
+$$
+
+so $x=12$. The larger number is $2(12)=24$.
+
+</MathBlock>
+
+The important step was expressing both unknown quantities using the same variable.
+
+We can apply a similar idea to consecutive integers. Once we know the first integer, each subsequent integer is determined.
+
+<MathBlock type="exercise" id="consecutive-integers" title="Consecutive Integers">
+
+Find three consecutive integers whose sum is seventy-two.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let the smallest integer be $n$.
+
+The other two integers are $n+1$ and $n+2$.
+
+$$
+n+(n+1)+(n+2)=72.
+$$
+
+Combining terms gives
+
+$$
+3n+3=72.
+$$
+
+Therefore, $n=23$, and the integers are twenty-three, twenty-four, and twenty-five.
+
+</details>
+
+</MathBlock>
+
+What would change if the problem asked for consecutive even integers instead? Their difference would be two rather than one, so we would represent them as
+
+$$
+n,\qquad n+2,\qquad n+4.
+$$
+
+<MathBlock type="exercise" id="consecutive-even-integers" title="Consecutive Even Integers">
+
+Find two consecutive even integers whose sum is forty-two.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+n+(n+2)=42.
+$$
+
+Solving gives
+
+$$
+2n=40,
+$$
+
+so $n=20$.
+
+The integers are twenty and twenty-two. Both are even, as required by the original problem.
+
+</details>
+
+</MathBlock>
+
+Notice that we checked the type of number obtained, not just the equation. If the result had been odd or nonintegral, it would not have satisfied the original conditions.
+
+## Percentage Changes
+
+A percentage describes a quantity relative to one hundred.
+
+<MathBlock type="definition" id="percentage" title="Percentage">
+
+For a real number $p$,
+
+$$
+p\%=\frac{p}{100}.
+$$
+
+</MathBlock>
+
+For example,
+
+$$
+25\%=\frac{25}{100}=\frac14.
+$$
+
+Suppose a positive quantity $Q$ increases by twenty percent. The increase is $0.2Q$, so the new quantity is
+
+$$
+Q+0.2Q=1.2Q.
+$$
+
+Similarly, decreasing $Q$ by twenty percent gives
+
+$$
+Q-0.2Q=0.8Q.
+$$
+
+<MathBlock type="proposition" id="percentage-change" title="Percentage Changes">
+
+Increasing a positive quantity $Q$ by $p\%$ produces
+
+$$
+Q_{\text{new}}
+=
+Q\left(1+\frac{p}{100}\right).
+$$
+
+Decreasing it by $p\%$, where $0\leq p\leq100$, produces
+
+$$
+Q_{\text{new}}
+=
+Q\left(1-\frac{p}{100}\right).
+$$
+
+</MathBlock>
+
+<MathBlock type="example" id="original-price" title="Recovering an Original Price">
+
+An item is discounted by twenty percent and now costs sixty-four dollars.
+
+What was its original price?
+
+Let $P$ represent the original price. After the discount, eighty percent of that price remains.
+
+$$
+0.8P=64.
+$$
+
+Thus,
+
+$$
+P=\frac{64}{0.8}=80.
+$$
+
+The original price was eighty dollars.
+
+Notice that increasing sixty-four by twenty percent would not recover the original price. The percentage increase would be calculated relative to a different starting quantity.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="percentage-composition" title="Successive Percentage Changes">
+
+A quantity of one hundred is increased by twenty percent and then decreased by twenty percent.
+
+Does the final quantity equal one hundred?
+
+<details>
+
+<summary>Show Solution</summary>
+
+After the increase,
+
+$$
+100(1.2)=120.
+$$
+
+The subsequent decrease is twenty percent of 120, rather than twenty percent of 100.
+
+$$
+120(0.8)=96.
+$$
+
+The final quantity is ninety-six, representing an overall decrease of four percent.
+
+</details>
+
+</MathBlock>
+
+More generally, successive percentage changes multiply rather than add. If a positive quantity is increased and then decreased by the same percentage $p$, its final value is
+
+$$
+Q\left(1+\frac{p}{100}\right)
+\left(1-\frac{p}{100}\right)
+=
+Q\left(1-\frac{p^2}{10000}\right).
+$$
+
+Unless $p=0$, the original quantity is not recovered.
+
+## Distance, Speed, and Time
+
+An object moving at a constant speed satisfies
+
+$$
+d=rt,
+$$
+
+where $d$ is the distance traveled, $r$ is the speed, and $t$ is elapsed time.
+
+This equation describes distance, but we can also use it to construct models involving the relative positions of several objects.
+
+<MathBlock type="example" id="opposite-direction-motion" title="Motion in Opposite Directions">
+
+Two cyclists leave the same location at the same time. One travels west at fifteen kilometers per hour, while the other travels east at twenty kilometers per hour.
+
+After how much time will they be seventy kilometers apart?
+
+If east is the positive direction, their positions after $t$ hours are
+
+$$
+x_1=-15t
+$$
+
+and
+
+$$
+x_2=20t.
+$$
+
+The distance between them is
+
+$$
+|x_2-x_1|
+=
+|20t-(-15t)|
+=
+35t,
+$$
+
+since $t$ is nonnegative.
+
+Drag the gray point to vary the elapsed time.
+
+<Desmos
+    height={260}
+    description="Cyclists moving apart at constant speeds"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=1",
+            sliderBounds: {
+                min: "0",
+                max: "3",
+                step: "0.1"
+            }
+        },
+        {
+            id: "distance",
+            latex: "(-15a+35at,0)",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#fa7e19",
+            lineWidth: 5
+        },
+        {
+            id: "west",
+            latex: "(-15a,0)",
+            color: "#2d70b3",
+            label: "Cyclist 1",
+            showLabel: true
+        },
+        {
+            id: "east",
+            latex: "(20a,0)",
+            color: "#c74440",
+            label: "Cyclist 2",
+            showLabel: true
+        },
+        {
+            id: "control",
+            latex: "(20a,-5)",
+            color: "#888888",
+            dragMode: "X",
+            label: "Time = ${a} h",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 10,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -55,
+        right: 70,
+        bottom: -15,
+        top: 15
+    }}
+    caption="Figure 2.9.1. Separation between cyclists traveling in opposite directions."
+/>
+
+We want the separation to be seventy kilometers.
+
+$$
+35t=70.
+$$
+
+Therefore, $t=2$ hours.
+
+</MathBlock>
+
+What happens when two objects move toward one another? Instead of the separation increasing, their combined motion causes the separation to decrease.
+
+<MathBlock type="exercise" id="motion-practice" title="Motion Toward One Another">
+
+Two vehicles leave locations 300 kilometers apart at the same time and travel toward each other.
+
+One travels at sixty kilometers per hour, and the other travels at ninety kilometers per hour.
+
+When do they meet?
+
+<details>
+
+<summary>Show Solution</summary>
+
+After $t$ hours, the vehicles have traveled distances of $60t$ and $90t$ kilometers.
+
+At the moment they meet, their combined distances must equal the original separation.
+
+$$
+60t+90t=300.
+$$
+
+Thus,
+
+$$
+150t=300,
+$$
+
+so $t=2$ hours.
+
+</details>
+
+</MathBlock>
+
+## Geometric Relationships
+
+Geometric formulas often relate several quantities that can be expressed using one variable.
+
+<MathBlock type="example" id="rectangle-dimensions" title="Dimensions of a Rectangle">
+
+The length of a rectangle is five centimeters greater than its width. Its perimeter is forty-six centimeters.
+
+Find its dimensions.
+
+Let the width be $w$. The length is $w+5$.
+
+The perimeter formula gives
+
+$$
+2(w+5)+2w=46.
+$$
+
+Simplifying,
+
+$$
+\begin{aligned}
+4w+10&=46\\
+4w&=36\\
+w&=9.
+\end{aligned}
+$$
+
+The width is nine centimeters, and the length is fourteen centimeters.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="geometry-practice" title="A Triangle's Angles">
+
+The interior angles of a Euclidean triangle are in the ratio $1:2:3$.
+
+Determine their measures.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let the smallest angle have measure $x$ degrees.
+
+The other angles have measures $2x$ and $3x$ degrees.
+
+Since the interior angles sum to 180 degrees,
+
+$$
+x+2x+3x=180.
+$$
+
+Thus, $x=30$, and the angles are
+
+$$
+30^\circ,\qquad60^\circ,\qquad90^\circ.
+$$
+
+</details>
+
+</MathBlock>
+
+## Conservation and Mixtures
+
+An especially important way of constructing equations in science is to identify a quantity that is conserved during a process.
+
+Suppose we combine two solutions containing different amounts of the same dissolved substance.
+
+If none of the substance is lost, gained, or consumed in a chemical reaction, then the amount present after mixing must equal the total amount initially present.
+
+If a solution has mass $m$ and solute mass fraction $c$, then
+
+$$
+m_{\text{solute}}=cm.
+$$
+
+<MathBlock type="example" id="mixture-problem" title="Mixing Solutions">
+
+We want to prepare 200 grams of a solution containing thirty percent solute by mass.
+
+We have two available solutions containing ten percent and fifty percent solute by mass.
+
+How much of each solution should we use?
+
+Let $x$ represent the mass of the ten-percent solution.
+
+Since the final mixture must have a mass of 200 grams, the mass of the fifty-percent solution is $200-x$.
+
+| Solution | Mass | Solute mass fraction | Solute mass |
+| --- | --- | --- | --- |
+| First | $x$ | $0.10$ | $0.10x$ |
+| Second | $200-x$ | $0.50$ | $0.50(200-x)$ |
+| Mixture | $200$ | $0.30$ | $60$ |
+
+Conservation of solute gives
+
+$$
+0.10x+0.50(200-x)=60.
+$$
+
+Solving,
+
+$$
+\begin{aligned}
+0.10x+100-0.50x&=60\\
+-0.40x&=-40\\
+x&=100.
+\end{aligned}
+$$
+
+We need one hundred grams of each solution.
+
+The first contributes ten grams of solute, while the second contributes fifty grams. The resulting mixture contains sixty grams of solute, as required.
+
+</MathBlock>
+
+We can understand this result visually by varying the relative amounts of the two solutions.
+
+<Desmos
+    height={340}
+    description="Mass fractions in a mixture"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=100",
+            sliderBounds: {
+                min: "0",
+                max: "200",
+                step: "5"
+            }
+        },
+        {
+            id: "first",
+            latex: "polygon((0,0),(a,0),(a,10),(0,10))",
+            color: "#2d70b3",
+            fillOpacity: 0.5
+        },
+        {
+            id: "second",
+            latex: "polygon((a,0),(200,0),(200,10),(a,10))",
+            color: "#c74440",
+            fillOpacity: 0.5
+        },
+        {
+            id: "control",
+            latex: "(a,10)",
+            color: "#888888",
+            dragMode: "X",
+            label: "Mass of first solution = ${a}",
+            showLabel: true
+        },
+        {
+            id: "c",
+            latex: "c=(0.1a+0.5(200-a))/200",
+            hidden: true
+        },
+        {
+            id: "solute",
+            latex: "polygon((0,0),(200,0),(200,10c),(0,10c))",
+            color: "#fa7e19",
+            fillOpacity: 0.65
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 50,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -15,
+        right: 215,
+        bottom: -3,
+        top: 15
+    }}
+    caption="Figure 2.9.2. Blue and red represent the relative masses of the solutions. Orange represents the total solute mass fraction."
+/>
+
+As the amount of the ten-percent solution increases, the concentration of the resulting mixture decreases.
+
+The concentration of the final mixture must lie between the concentrations of the original solutions.
+
+<MathBlock type="exercise" id="mixture-practice" title="Mixture Concentrations">
+
+Combine a ten-percent solution and a forty-percent solution to prepare 300 grams of a solution containing twenty percent solute by mass.
+
+Find the required masses of the two original solutions.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $x$ be the mass of the ten-percent solution.
+
+Conservation of solute gives
+
+$$
+0.10x+0.40(300-x)=0.20(300).
+$$
+
+Simplifying,
+
+$$
+\begin{aligned}
+0.10x+120-0.40x&=60\\
+-0.30x&=-60\\
+x&=200.
+\end{aligned}
+$$
+
+We need two hundred grams of the ten-percent solution and one hundred grams of the forty-percent solution.
+
+</details>
+
+</MathBlock>
+
+## Comparing Mathematical Models
+
+One of the most useful applications of linear equations is determining when two different relationships produce the same result.
+
+<MathBlock type="example" id="linear-cost-models" title="Comparing Membership Plans">
+
+A gym offers two membership plans.
+
+Plan A charges a registration fee of forty dollars and twenty dollars per month. Plan B has no registration fee but charges thirty dollars per month.
+
+When do the total costs become equal?
+
+Let $m$ represent the number of months.
+
+The cost models are
+
+$$
+C_A=40+20m
+$$
+
+and
+
+$$
+C_B=30m.
+$$
+
+Equating the expressions gives
+
+$$
+40+20m=30m,
+$$
+
+so
+
+$$
+m=4.
+$$
+
+<Desmos
+    height={380}
+    description="Comparing two linear cost models"
+    expressions={[
+        {
+            id: "plan-a",
+            latex: "y=40+20x",
+            color: "#2d70b3"
+        },
+        {
+            id: "plan-b",
+            latex: "y=30x",
+            color: "#c74440"
+        },
+        {
+            id: "intersection",
+            latex: "(4,120)",
+            color: "#fa7e19",
+            showLabel: true
+        },
+        {
+            id: "m",
+            latex: "m=2",
+            sliderBounds: {
+                min: "0",
+                max: "10",
+                step: "1"
+            }
+        },
+        {
+            id: "control",
+            latex: "(m,0)",
+            color: "#888888",
+            dragMode: "X",
+            label: "Months = ${m}",
+            showLabel: true
+        },
+        {
+            id: "a",
+            latex: "(m,40+20m)",
+            color: "#2d70b3"
+        },
+        {
+            id: "b",
+            latex: "(m,30m)",
+            color: "#c74440"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        xAxisStep: 1,
+        yAxisStep: 40,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -1,
+        right: 11,
+        bottom: -20,
+        top: 340
+    }}
+    caption="Figure 2.9.3. Comparing the costs of two membership plans."
+/>
+
+The lines intersect when $m=4$. At this point, both plans have a total cost of one hundred twenty dollars.
+
+</MathBlock>
+
+The intersection gives us more than just the solution to an equation. Looking at the graph, we can also determine which plan is less expensive before and after the intersection.
+
+Before four months, the red line is lower, so Plan B is less expensive. After four months, the blue line is lower, so Plan A is less expensive.
+
+These comparisons lead naturally to inequalities.
+
+## Additional Practice
+
+<MathBlock type="exercise" id="percentage-practice" title="Percentage Problems">
+
+1. An item costs seventy-two dollars after a ten-percent discount. Find its original price.
+2. A quantity increases by twenty-five percent to become one hundred fifty. Find its original value.
+3. A price decreases from eighty dollars to sixty dollars. Find the percentage decrease.
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $0.9x=72$, so $x=80$ dollars.
+2. $1.25x=150$, so $x=120$.
+3. The fractional decrease is
+
+   $$
+   \frac{80-60}{80}=\frac14=25\%.
+   $$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="cost-model-practice" title="Comparing Rental Costs">
+
+One rental company charges thirty dollars plus eight dollars per hour. Another charges fifty dollars plus four dollars per hour.
+
+When do the two companies charge the same amount?
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $h$ represent the number of hours.
+
+$$
+30+8h=50+4h.
+$$
+
+Collecting terms,
+
+$$
+4h=20,
+$$
+
+so $h=5$.
+
+Both companies charge seventy dollars for five hours.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="relative-motion-challenge" title="Catching Up">
+
+A cyclist travels at twelve kilometers per hour. One hour later, a second cyclist leaves the same location traveling in the same direction at twenty kilometers per hour.
+
+How long must the second cyclist travel to catch the first?
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $t$ be the second cyclist's travel time. The first cyclist has traveled for $t+1$ hours.
+
+Their positions agree when
+
+$$
+12(t+1)=20t.
+$$
+
+Solving,
+
+$$
+\begin{aligned}
+12t+12&=20t\\
+12&=8t\\
+t&=1.5.
+\end{aligned}
+$$
+
+The second cyclist catches the first after one and one-half hours.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "2.8. Ratios and Proportions",
+        path: "/mathematics/algebra-1/ratios-and-proportions/"
+    }}
+    next={{
+        title: "2.10. Chapter Summary and Review",
+        path: "/mathematics/algebra-1/chapter-2-review/"
+    }}
+/>
+
+</NotesLayout>

@@ -1,0 +1,507 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import Desmos from '../../../components/Desmos.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Equations with Variables on Both Sides">
+
+<TableOfContents />
+
+# 2.5. Equations with Variables on Both Sides
+
+Two rental companies offer different pricing plans. The first charges three dollars as an initial fee and five dollars per hour, while the second charges eighteen dollars initially and two dollars per hour.
+
+If $x$ represents the number of hours rented, the two costs are
+
+$$
+5x+3
+$$
+
+and
+
+$$
+2x+18.
+$$
+
+At what point do the two companies charge the same amount?
+
+We're looking for the value of $x$ satisfying
+
+$$
+5x+3=2x+18.
+$$
+
+The difference from our previous equations is that the variable now appears on both sides. We can't isolate it using only operations involving constants.
+
+## Collecting Variable Terms
+
+Although our earlier results focused on adding and subtracting constants, there's nothing stopping us from adding or subtracting the same variable expression on both sides, provided that the expression is defined.
+
+<MathBlock type="example" id="collecting-variable-terms" title="Collecting Variable Terms">
+
+Solve
+
+$$
+5x+3=2x+18.
+$$
+
+Subtract $2x$ from both sides.
+
+$$
+5x+3-2x=2x+18-2x.
+$$
+
+The variable terms on the right cancel, leaving
+
+$$
+3x+3=18.
+$$
+
+We now have a familiar equation.
+
+$$
+\begin{aligned}
+3x&=15\\
+x&=5.
+\end{aligned}
+$$
+
+Returning to our rental problem, both companies charge twenty-eight dollars for five hours.
+
+</MathBlock>
+
+We could just as easily subtract $5x$ instead of $2x$. Doing so would put the variable on the right rather than the left. Neither choice changes the solution.
+
+<MathBlock type="exercise" id="both-sides-practice" title="Collecting Terms">
+
+Solve the equation
+
+$$
+3x+7=8x-13
+$$
+
+in two ways:
+
+1. Collect the variable terms on the left.
+2. Collect the variable terms on the right.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Subtracting $8x$ and then seven gives
+
+$$
+\begin{aligned}
+-5x+7&=-13\\
+-5x&=-20\\
+x&=4.
+\end{aligned}
+$$
+
+Alternatively, subtracting $3x$ and adding thirteen gives
+
+$$
+\begin{aligned}
+7&=5x-13\\
+20&=5x\\
+4&=x.
+\end{aligned}
+$$
+
+Both methods produce the same solution.
+
+</details>
+
+</MathBlock>
+
+## How Many Solutions Can an Equation Have?
+
+Let's look at three equations that initially seem quite similar.
+
+<MathBlock type="exercise" id="exploring-solution-types" title="Exploring Solution Sets">
+
+Attempt to solve each equation.
+
+$$
+\begin{aligned}
+2x+3&=5x+9,\\
+2x+3&=2x+3,\\
+2x+3&=2x+9.
+\end{aligned}
+$$
+
+What happens to the variable in each case?
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first equation simplifies to
+
+$$
+-3x=6,
+$$
+
+so $x=-2$.
+
+Subtracting $2x$ from both sides of the second equation gives
+
+$$
+3=3.
+$$
+
+This equality is always true.
+
+The third equation simplifies to
+
+$$
+3=9,
+$$
+
+which is never true.
+
+The equations therefore have one solution, infinitely many solutions, and no solution, respectively.
+
+</details>
+
+</MathBlock>
+
+The fact that the variable disappears doesn't necessarily mean we've made a mistake. It can tell us something important about the relationship between the two expressions.
+
+<MathBlock type="definition" id="identity" title="Identity">
+
+An **identity** is an equation that holds for every permissible value of its variables.
+
+</MathBlock>
+
+For example, the distributive property
+
+$$
+a(b+c)=ab+ac
+$$
+
+is an identity over the real numbers.
+
+<MathBlock type="definition" id="conditional-equation" title="Conditional Equation">
+
+A **conditional equation** is an equation that holds for some, but not all, permissible values of its variables.
+
+An equation with no permissible solutions is sometimes called an inconsistent equation.
+
+</MathBlock>
+
+For equations involving linear expressions, we can visualize these three possibilities by drawing the expressions on either side as lines.
+
+<MathBlock type="example" id="geometric-solution-types" title="Intersections of Lines">
+
+The blue line represents
+
+$$
+y=2x+1,
+$$
+
+while the red line represents
+
+$$
+y=cx+d.
+$$
+
+Drag the red point to change $d$, the vertical intercept. Drag the orange point to change $c$, which controls the steepness of the red line.
+
+<Desmos
+    height={420}
+    description="Exploring different numbers of solutions"
+    expressions={[
+        {
+            id: "c",
+            latex: "c=-1",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "d",
+            latex: "d=4",
+            sliderBounds: {
+                min: "-4",
+                max: "4",
+                step: "0.5"
+            }
+        },
+        {
+            id: "fixed",
+            latex: "y=2x+1",
+            color: "#2d70b3"
+        },
+        {
+            id: "variable",
+            latex: "y=cx+d",
+            color: "#c74440"
+        },
+        {
+            id: "d-control",
+            latex: "(0,d)",
+            color: "#c74440",
+            dragMode: "Y",
+            label: "d = ${d}",
+            showLabel: true
+        },
+        {
+            id: "c-control",
+            latex: "(1,c)",
+            color: "#fa7e19",
+            dragMode: "Y",
+            label: "c = ${c}",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -8,
+        top: 8
+    }}
+    caption="Figure 2.5.1. Intersections correspond to solutions."
+/>
+
+Try the following configurations:
+
+- $c=-1$ and $d=4$.
+- $c=2$ and $d=4$.
+- $c=2$ and $d=1$.
+
+In the first configuration, the lines intersect once. In the second, they are parallel and distinct. In the third, they coincide completely.
+
+These are geometric representations of the three solution types.
+
+</MathBlock>
+
+## The General Case
+
+We can now investigate whether these are the only possibilities.
+
+Consider the general equation
+
+$$
+ax+b=cx+d.
+$$
+
+Collecting the variable terms on the left and the constant terms on the right gives
+
+$$
+(a-c)x=d-b.
+$$
+
+If $a-c$ is nonzero, we can divide by it to obtain a unique solution. If it is zero, the equation reduces to a statement involving constants alone.
+
+<MathBlock type="theorem" id="classification-of-linear-equations" title="Classification of Equations with Linear Expressions">
+
+For real constants $a$, $b$, $c$, and $d$, the equation
+
+$$
+ax+b=cx+d
+$$
+
+has solution set
+
+$$
+S=
+\begin{cases}
+\left\{\dfrac{d-b}{a-c}\right\},
+& a\neq c,\\[6pt]
+\mathbb{R},
+& a=c,\ b=d,\\[4pt]
+\varnothing,
+& a=c,\ b\neq d.
+\end{cases}
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Subtracting $cx$ and $b$ from both sides gives the equivalent equation
+
+$$
+(a-c)x=d-b.
+$$
+
+If $a\neq c$, division by $a-c$ is valid, and the unique solution is
+
+$$
+x=\frac{d-b}{a-c}.
+$$
+
+If $a=c$, the equation becomes
+
+$$
+0=d-b.
+$$
+
+When $b=d$, this equality is true for every real number.
+
+When $b\neq d$, it is false for every real number.
+
+These cases exhaust all possible relationships between the coefficients.
+
+</MathBlock>
+
+This result gives us a complete classification. An equation formed by equating two affine expressions cannot have exactly two, three, or any other finite number of solutions greater than one.
+
+<MathBlock type="exercise" id="classifying-equations" title="Classifying Solution Sets">
+
+Determine the solution set of each equation.
+
+1. $3x+5=3x+5$
+2. $4x-7=4x+2$
+3. $2x+8=5x-1$
+4. $2(x+3)=2x+6$
+5. $3(x-4)=3x+12$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $\mathbb{R}$, since the two expressions are identical.
+2. $\varnothing$, since cancellation gives $-7=2$.
+3. $\{3\}$, since $9=3x$.
+4. $\mathbb{R}$, by the distributive property.
+5. $\varnothing$, since expansion and cancellation give $-12=12$.
+
+</details>
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="grouped-both-sides" title="Equations with Grouping Symbols">
+
+Solve each equation.
+
+1. $3(x+4)=2x+19$
+2. $5(x-2)=3(x+4)$
+3. $2(3x+1)-4=4x+8$
+4. $-2(x-3)=3(x+2)$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Expanding and collecting terms gives
+
+$$
+\begin{aligned}
+x&=7,\\
+2x&=22,\\
+2x&=10,\\
+-5x&=0.
+\end{aligned}
+$$
+
+The solutions are $7$, $11$, $5$, and $0$, respectively.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="parameter-equation" title="Equations with Parameters">
+
+Consider
+
+$$
+kx+4=3x+4,
+$$
+
+where $k$ is a real constant.
+
+Determine the solution set when $k=3$ and when $k\neq3$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Collecting terms gives
+
+$$
+(k-3)x=0.
+$$
+
+If $k=3$, the equation is satisfied by every real number.
+
+If $k\neq3$, dividing by $k-3$ gives $x=0$.
+
+Thus,
+
+$$
+S=
+\begin{cases}
+\mathbb{R},&k=3,\\
+\{0\},&k\neq3.
+\end{cases}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="constructing-identities" title="Constructing Equations">
+
+Find constants $a$ and $b$ such that
+
+$$
+a(x+3)=5x+b
+$$
+
+is an identity over the real numbers.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Expanding gives
+
+$$
+ax+3a=5x+b.
+$$
+
+For the two expressions to agree for every real value of $x$, their variable coefficients and constant terms must agree.
+
+$$
+a=5
+$$
+
+and
+
+$$
+3a=b.
+$$
+
+Therefore, $a=5$ and $b=15$.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "2.4. Multi-Step Linear Equations",
+        path: "/mathematics/algebra-1/multi-step-linear-equations/"
+    }}
+    next={{
+        title: "2.6. Equations with Fractions and Decimals",
+        path: "/mathematics/algebra-1/equations-with-fractions-and-decimals/"
+    }}
+/>
+
+</NotesLayout>

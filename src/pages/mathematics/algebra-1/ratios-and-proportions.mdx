@@ -1,0 +1,540 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import Desmos from '../../../components/Desmos.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Ratios and Proportions">
+
+<TableOfContents />
+
+# 2.8. Ratios and Proportions
+
+Suppose a recipe calls for two cups of flour and three cups of milk. If we double the recipe, we'll need four cups of flour and six cups of milk.
+
+Although the quantities themselves have changed, their relationship hasn't.
+
+$$
+\frac{2}{3}=\frac{4}{6}.
+$$
+
+Both recipes contain the same amount of flour relative to the amount of milk.
+
+## Ratios and Rates
+
+<MathBlock type="definition" id="ratio" title="Ratio">
+
+A **ratio** compares two quantities through division.
+
+The ratio of $a$ to $b$, where $b\neq0$, can be written as
+
+$$
+a:b
+$$
+
+or
+
+$$
+\frac{a}{b}.
+$$
+
+</MathBlock>
+
+Ratios are sensitive to the order of their quantities. The ratio of flour to milk in our recipe is $2:3$, while the ratio of milk to flour is $3:2$.
+
+<MathBlock type="exercise" id="exploring-ratios" title="Equivalent Ratios">
+
+Which of the following ratios represent the same relationship as $2:3$?
+
+$$
+6:9,\qquad 3:2,\qquad 10:15,\qquad 4:9.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Reducing the ratios to fractions in lowest terms gives
+
+$$
+\frac{6}{9}=\frac{2}{3},
+\qquad
+\frac{10}{15}=\frac{2}{3}.
+$$
+
+Thus, $6:9$ and $10:15$ represent the original relationship.
+
+The other two ratios have different values.
+
+</details>
+
+</MathBlock>
+
+Ratios may compare quantities measured in the same units, but they can also compare quantities with different units.
+
+<MathBlock type="definition" id="rate" title="Rate">
+
+A **rate** is a ratio comparing quantities with different units.
+
+A **unit rate** expresses the amount of one quantity corresponding to one unit of another quantity.
+
+</MathBlock>
+
+For example, if a car travels 180 kilometers in three hours, its average speed is
+
+$$
+\frac{180\text{ km}}{3\text{ h}}
+=
+60\frac{\text{km}}{\text{h}}.
+$$
+
+The unit rate gives us the distance traveled per hour, averaged over the journey.
+
+<MathBlock type="example" id="unit-rate-example" title="Comparing Unit Prices">
+
+One store sells six notebooks for eighteen dollars, while another sells four notebooks for fourteen dollars.
+
+Which store has the lower unit price?
+
+For the first store,
+
+$$
+\frac{18}{6}=3.
+$$
+
+For the second,
+
+$$
+\frac{14}{4}=3.5.
+$$
+
+The first store charges three dollars per notebook, while the second charges 3.50 dollars per notebook.
+
+Expressing both prices as unit rates allows us to compare them directly.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="unit-rate-practice" title="Unit Rates">
+
+1. A vehicle travels 240 kilometers in four hours. Find its average speed.
+2. Eight identical pens cost twelve dollars. Find the price per pen.
+3. A machine produces 450 objects in fifteen minutes. Find its average production rate.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+\frac{240}{4}&=60,\\
+\frac{12}{8}&=1.5,\\
+\frac{450}{15}&=30.
+\end{aligned}
+$$
+
+The rates are sixty kilometers per hour, 1.50 dollars per pen, and thirty objects per minute.
+
+</details>
+
+</MathBlock>
+
+## Proportions
+
+Suppose we want to prepare a larger version of our original recipe using five cups of flour.
+
+To preserve the relationship between the ingredients, the ratio of flour to milk must remain the same.
+
+If $x$ represents the required amount of milk, we obtain
+
+$$
+\frac{2}{3}=\frac{5}{x}.
+$$
+
+This is an example of a proportion.
+
+<MathBlock type="definition" id="proportion" title="Proportion">
+
+A **proportion** is an equation asserting that two ratios are equal.
+
+It has the general form
+
+$$
+\frac{a}{b}=\frac{c}{d},
+$$
+
+where $b,d\neq0$.
+
+</MathBlock>
+
+There's a particularly useful way to remove the denominators in a proportion.
+
+<MathBlock type="theorem" id="cross-multiplication" title="Cross-Multiplication">
+
+For real numbers $a$, $b$, $c$, and $d$, where $b,d\neq0$,
+
+$$
+\frac{a}{b}=\frac{c}{d}
+\quad\Longleftrightarrow\quad
+ad=bc.
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Multiplying both sides by the nonzero product $bd$ gives
+
+$$
+bd\left(\frac{a}{b}\right)
+=
+bd\left(\frac{c}{d}\right).
+$$
+
+Simplifying yields
+
+$$
+ad=bc.
+$$
+
+Since multiplication by $bd$ is reversible, the equations are equivalent.
+
+</MathBlock>
+
+Cross-multiplication isn't a separate arithmetic trick. It's simply a special case of clearing denominators.
+
+<MathBlock type="example" id="solving-proportion" title="Scaling a Recipe">
+
+Returning to the equation
+
+$$
+\frac{2}{3}=\frac{5}{x},
+$$
+
+we know that the amount of milk must be positive, so $x\neq0$.
+
+Cross-multiplying gives
+
+$$
+2x=15,
+$$
+
+and therefore
+
+$$
+x=\frac{15}{2}=7.5.
+$$
+
+We'll need seven and one-half cups of milk.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="proportions-practice" title="Solving Proportions">
+
+Solve each proportion.
+
+1. $\frac{x}{12}=\frac{2}{3}$
+2. $\frac{5}{8}=\frac{x}{24}$
+3. $\frac{x+1}{4}=\frac{3}{2}$
+4. $\frac{x-2}{3}=\frac{x+1}{5}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Cross-multiplication produces the equations
+
+$$
+\begin{aligned}
+3x&=24,\\
+8x&=120,\\
+2(x+1)&=12,\\
+5(x-2)&=3(x+1).
+\end{aligned}
+$$
+
+Solving gives
+
+$$
+x=8,\qquad x=15,\qquad x=5,\qquad
+x=\frac{13}{2}.
+$$
+
+</details>
+
+</MathBlock>
+
+## Direct Proportionality
+
+Let's look more closely at what happens when two quantities maintain a constant ratio.
+
+Suppose a notebook costs three dollars. The total cost $y$ depends on the number of notebooks $x$.
+
+| $x$ | $y$ |
+| --- | --- |
+| $1$ | $3$ |
+| $2$ | $6$ |
+| $3$ | $9$ |
+| $4$ | $12$ |
+
+For every nonzero quantity of notebooks, the ratio of total cost to number of notebooks is three.
+
+$$
+\frac{y}{x}=3.
+$$
+
+Equivalently,
+
+$$
+y=3x.
+$$
+
+<MathBlock type="definition" id="direct-proportionality" title="Direct Proportionality">
+
+Two quantities $x$ and $y$ are **directly proportional** if
+
+$$
+y=kx
+$$
+
+for a fixed nonzero constant $k$, called the constant of proportionality.
+
+For $x\neq0$,
+
+$$
+\frac{y}{x}=k.
+$$
+
+</MathBlock>
+
+The significance of this relationship becomes particularly clear when we draw its graph.
+
+<MathBlock type="example" id="proportionality-graph" title="Visualizing Proportionality">
+
+The blue line below represents $y=kx$.
+
+Drag the red point vertically to change the constant of proportionality. Then drag the blue point along the horizontal axis to change the input.
+
+<Desmos
+    height={380}
+    description="Exploring the constant of proportionality"
+    expressions={[
+        {
+            id: "k",
+            latex: "k=2",
+            sliderBounds: {
+                min: "0.5",
+                max: "4",
+                step: "0.25"
+            }
+        },
+        {
+            id: "a",
+            latex: "a=2",
+            sliderBounds: {
+                min: "0",
+                max: "4",
+                step: "0.25"
+            }
+        },
+        {
+            id: "line",
+            latex: "y=kx",
+            color: "#2d70b3"
+        },
+        {
+            id: "k-control",
+            latex: "(1,k)",
+            color: "#c74440",
+            dragMode: "Y",
+            label: "k = ${k}",
+            showLabel: true
+        },
+        {
+            id: "a-control",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X"
+        },
+        {
+            id: "value",
+            latex: "(a,ka)",
+            color: "#2d70b3",
+            showLabel: true
+        },
+        {
+            id: "segment",
+            latex: "(a,tka)",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#888888"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -1,
+        right: 6,
+        bottom: -2,
+        top: 18
+    }}
+    caption="Figure 2.8.1. Directly proportional quantities."
+/>
+
+For a fixed value of $k$, doubling $x$ doubles $y$.
+
+Notice also that every line passes through the origin. When $x=0$, the equation requires $y=0$, regardless of the value of $k$.
+
+</MathBlock>
+
+Not every straight-line relationship is proportional. For example,
+
+$$
+y=3x+5
+$$
+
+doesn't pass through the origin. Doubling $x$ does not generally double $y$ because of the additional constant term.
+
+<MathBlock type="exercise" id="proportional-relationships" title="Recognizing Proportionality">
+
+Determine which relationships represent direct proportionality.
+
+1. $y=4x$
+2. $y=2x+3$
+3. $y=\frac{x}{5}$
+4. $y=x^2$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first and third relationships are directly proportional, with constants of proportionality $4$ and $\frac{1}{5}$.
+
+The second contains an additional constant term.
+
+For the fourth, dividing by nonzero $x$ gives
+
+$$
+\frac{y}{x}=x,
+$$
+
+which is not constant.
+
+</details>
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="ratios-practice" title="Simplifying Ratios">
+
+Simplify each ratio.
+
+1. $12:18$
+2. $24:36$
+3. $45:15$
+4. $1.5:2.5$
+5. Two meters to fifty centimeters.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first four ratios simplify to
+
+$$
+2:3,\qquad 2:3,\qquad 3:1,\qquad 3:5.
+$$
+
+For the fifth, convert the quantities to the same units.
+
+$$
+200:50=4:1.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="recipe-proportion" title="Scaling a Recipe">
+
+A recipe requires three cups of flour for twelve servings. How many cups are needed for twenty servings?
+
+<details>
+
+<summary>Show Solution</summary>
+
+Preserving the amount of flour per serving gives
+
+$$
+\frac{3}{12}=\frac{x}{20}.
+$$
+
+Cross-multiplying,
+
+$$
+60=12x,
+$$
+
+so $x=5$ cups.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="proportionality-challenge" title="Recovering a Relationship">
+
+The quantities $x$ and $y$ are directly proportional. When $x=8$, we have $y=12$.
+
+Find the equation relating the quantities, determine $y$ when $x=20$, and determine $x$ when $y=9$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Using $y=kx$,
+
+$$
+12=8k,
+$$
+
+so $k=\frac{3}{2}$.
+
+The relationship is
+
+$$
+y=\frac{3}{2}x.
+$$
+
+When $x=20$, we obtain $y=30$.
+
+When $y=9$,
+
+$$
+9=\frac{3}{2}x,
+$$
+
+so $x=6$.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "2.7. Literal Equations and Formulas",
+        path: "/mathematics/algebra-1/literal-equations-and-formulas/"
+    }}
+    next={{
+        title: "2.9. Applications of Linear Equations",
+        path: "/mathematics/algebra-1/applications-of-linear-equations/"
+    }}
+/>
+
+</NotesLayout>

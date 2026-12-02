@@ -1,0 +1,481 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Multi-Step Linear Equations">
+
+<TableOfContents />
+
+# 2.4. Multi-Step Linear Equations
+
+Suppose we choose a number, multiply it by three, and then add five. The result is twenty.
+
+What was our original number?
+
+We can represent this process with the equation
+
+$$
+3x+5=20.
+$$
+
+Unlike the equations we've been solving, there are now two operations between us and the value of $x$. We'll need to undo both of them.
+
+## Reversing a Sequence of Operations
+
+<MathBlock type="exercise" id="reversing-operations" title="Working Backward">
+
+A number is multiplied by four, and seven is then subtracted from the result. The final value is thirteen.
+
+Without formally solving an equation, work backward to determine the original number.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The final operation was subtracting seven, so we first add seven.
+
+$$
+13+7=20.
+$$
+
+Before that, the number was multiplied by four, so we divide by four.
+
+$$
+20\div4=5.
+$$
+
+The original number was five.
+
+</details>
+
+</MathBlock>
+
+We've just solved an equation without explicitly writing one down! Algebraically, the process looks like this:
+
+$$
+4x-7=13,
+$$
+
+$$
+4x=20,
+$$
+
+$$
+x=5.
+$$
+
+Notice that we reversed the operations in the opposite order from which they were applied.
+
+<MathBlock type="example" id="two-step-equation" title="Solving a Two-Step Equation">
+
+Solve
+
+$$
+3x+5=20.
+$$
+
+We'd like to undo the multiplication by three, but the addition of five is still in our way. Subtracting five gives
+
+$$
+3x=15.
+$$
+
+Now we can divide by three.
+
+$$
+x=5.
+$$
+
+Each step produces an equation equivalent to the original one, so the solution set is $\{5\}$.
+
+</MathBlock>
+
+We can do the same thing with arbitrary coefficients.
+
+<MathBlock type="theorem" id="general-linear-solution" title="Solution of a Linear Equation">
+
+For real constants $a$, $b$, and $c$, with $a\neq0$, the equation
+
+$$
+ax+b=c
+$$
+
+has exactly one solution,
+
+$$
+x=\frac{c-b}{a}.
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Subtract $b$ from both sides.
+
+$$
+ax=c-b.
+$$
+
+Since $a$ is nonzero, division by $a$ is defined and reversible.
+
+$$
+x=\frac{c-b}{a}.
+$$
+
+The resulting equation has exactly one solution and is equivalent to the original equation.
+
+</MathBlock>
+
+The purpose of this result isn't to give us another formula to memorize. It tells us that every equation of this form must have exactly one solution, regardless of the values of its constants, provided that the coefficient of $x$ is nonzero.
+
+<MathBlock type="exercise" id="two-step-practice" title="Two-Step Equations">
+
+Solve each equation.
+
+1. $5x+3=28$
+2. $7x-9=12$
+3. $-3x+4=19$
+4. $8-2x=20$
+5. $\frac{x}{4}+3=8$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+5x=25&\quad\Longrightarrow\quad x=5,\\
+7x=21&\quad\Longrightarrow\quad x=3,\\
+-3x=15&\quad\Longrightarrow\quad x=-5,\\
+-2x=12&\quad\Longrightarrow\quad x=-6,\\
+\frac{x}{4}=5&\quad\Longrightarrow\quad x=20.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+## Simplifying Equations
+
+Not every linear equation immediately resembles $ax+b=c$. Sometimes we need to simplify its expressions before applying the properties of equality.
+
+Recall that the distributive property allows us to combine like terms.
+
+$$
+ax+bx=(a+b)x.
+$$
+
+Since this equality holds for every real value of $x$, replacing one expression with the other does not change an equation's solution set.
+
+<MathBlock type="example" id="combining-terms-equation" title="Combining Like Terms">
+
+Solve
+
+$$
+8x-3x+4=29.
+$$
+
+Rather than treating $8x$ and $-3x$ separately, we can combine them into a single term.
+
+$$
+5x+4=29.
+$$
+
+The equation now has a familiar form.
+
+$$
+\begin{aligned}
+5x&=25\\
+x&=5.
+\end{aligned}
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="combining-equations-practice" title="Simplifying Before Solving">
+
+Solve each equation.
+
+1. $3x+5x-7=25$
+2. $9x-4x+2=32$
+3. $7-2x-3x=-18$
+
+<details>
+
+<summary>Show Solution</summary>
+
+First combine like terms in each equation.
+
+$$
+\begin{aligned}
+8x-7=25&\quad\Longrightarrow\quad x=4,\\
+5x+2=32&\quad\Longrightarrow\quad x=6,\\
+7-5x=-18&\quad\Longrightarrow\quad x=5.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+Grouping symbols introduce another decision. We can either remove them using the distributive property or, in some cases, eliminate the outside factor first.
+
+<MathBlock type="example" id="two-solving-methods" title="Two Ways to Solve an Equation">
+
+Solve
+
+$$
+3(x+2)=21.
+$$
+
+One approach is to distribute the three.
+
+$$
+\begin{aligned}
+3x+6&=21\\
+3x&=15\\
+x&=5.
+\end{aligned}
+$$
+
+Alternatively, we can divide both sides by three before distributing.
+
+$$
+\begin{aligned}
+x+2&=7\\
+x&=5.
+\end{aligned}
+$$
+
+Both approaches are valid, but the second requires fewer operations.
+
+</MathBlock>
+
+We don't need a rigid procedure for every equation. What matters is that each transformation preserves the solution set.
+
+<MathBlock type="example" id="negative-distribution-equation" title="Equations with Negative Factors">
+
+Solve
+
+$$
+-2(3x-4)+5=25.
+$$
+
+Here, dividing by negative two immediately would introduce fractions into some of the terms. It may be more convenient to distribute first.
+
+$$
+\begin{aligned}
+-6x+8+5&=25\\
+-6x+13&=25\\
+-6x&=12\\
+x&=-2.
+\end{aligned}
+$$
+
+To verify our result,
+
+$$
+-2[3(-2)-4]+5=25.
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="distribution-equations-practice" title="Choosing a Method">
+
+Solve each equation using whichever approach you find most convenient.
+
+1. $4(x-3)=20$
+2. $2(3x-5)+4=18$
+3. $-4(x-2)=20$
+4. $5(x+1)-2x=20$
+
+<details>
+
+<summary>Show Solution</summary>
+
+For the first and third equations, dividing before distributing is convenient.
+
+$$
+\begin{aligned}
+x-3=5&\quad\Longrightarrow\quad x=8,\\
+x-2=-5&\quad\Longrightarrow\quad x=-3.
+\end{aligned}
+$$
+
+For the second and fourth equations, simplifying gives
+
+$$
+\begin{aligned}
+6x-6=18&\quad\Longrightarrow\quad x=4,\\
+3x+5=20&\quad\Longrightarrow\quad x=5.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+## Nested Expressions
+
+Even when an equation contains several layers of grouping symbols, the underlying idea remains the same. We're trying to reveal the simpler linear expression hidden inside.
+
+<MathBlock type="example" id="nested-linear-equation" title="Nested Grouping Symbols">
+
+Solve
+
+$$
+2[3x-(x-4)]=24.
+$$
+
+The outside factor of two can be removed immediately by division.
+
+$$
+3x-(x-4)=12.
+$$
+
+The minus sign in front of the parentheses applies to the entire expression inside.
+
+$$
+3x-x+4=12.
+$$
+
+Combining like terms gives
+
+$$
+2x+4=12.
+$$
+
+Finally,
+
+$$
+\begin{aligned}
+2x&=8\\
+x&=4.
+\end{aligned}
+$$
+
+Substituting into the original equation gives
+
+$$
+2[3(4)-(4-4)]=24,
+$$
+
+confirming our solution.
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="nested-equations-practice" title="Nested Equations">
+
+Solve each equation.
+
+1. $2[3(x+1)-x]=22$
+2. $4[2x-(x-3)]=28$
+3. $-3[2(x-1)+4]=18$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Simplifying the first equation gives
+
+$$
+2(2x+3)=22.
+$$
+
+Dividing by two and subtracting three gives $2x=8$, so $x=4$.
+
+For the second equation,
+
+$$
+4(x+3)=28,
+$$
+
+so $x+3=7$ and $x=4$.
+
+For the third equation,
+
+$$
+-3(2x+2)=18,
+$$
+
+so $2x+2=-6$ and $x=-4$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="multi-step-application" title="Admission Fees">
+
+An activity charges an initial fee of ten dollars and an additional six dollars per participant. The total cost is fifty-two dollars.
+
+Determine the number of participants.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $n$ be the number of participants. The cost is represented by
+
+$$
+10+6n=52.
+$$
+
+Subtracting the initial fee leaves forty-two dollars in participant charges.
+
+$$
+6n=42.
+$$
+
+Dividing by six gives $n=7$, so there are seven participants.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="constructing-an-equation" title="Constructing an Equation">
+
+Construct a linear equation that contains parentheses, requires at least two operations to solve, and has the solution $x=-3$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+There are many possible answers.
+
+Starting with $x=-3$, add five to both sides to obtain
+
+$$
+x+5=2.
+$$
+
+Multiplying both sides by four gives
+
+$$
+4(x+5)=8.
+$$
+
+This is equivalent to the original equation and satisfies the requirements.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "2.3. One-Step Linear Equations",
+        path: "/mathematics/algebra-1/one-step-linear-equations/"
+    }}
+    next={{
+        title: "2.5. Equations with Variables on Both Sides",
+        path: "/mathematics/algebra-1/equations-with-variables-on-both-sides/"
+    }}
+/>
+
+</NotesLayout>

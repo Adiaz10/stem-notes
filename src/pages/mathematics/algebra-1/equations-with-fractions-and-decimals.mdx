@@ -1,0 +1,438 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Equations with Fractions and Decimals">
+
+<TableOfContents />
+
+# 2.6. Equations with Fractions and Decimals
+
+Consider the equation
+
+$$
+\frac{x}{3}+\frac{1}{2}=\frac{5}{6}.
+$$
+
+We already have everything we need to solve this equation. We could subtract one-half from both sides, combine the fractions, and multiply by three.
+
+But wouldn't it be more convenient if we could get rid of the fractions altogether?
+
+Notice what happens when we multiply the entire equation by six.
+
+$$
+6\left(\frac{x}{3}+\frac{1}{2}\right)
+=
+6\left(\frac{5}{6}\right).
+$$
+
+Distributing gives
+
+$$
+2x+3=5.
+$$
+
+We've transformed an equation involving several fractions into a much simpler equation involving integers.
+
+## Clearing Denominators
+
+The reason six worked particularly well is that it is divisible by each of the denominators appearing in the equation.
+
+<MathBlock type="definition" id="least-common-multiple" title="Least Common Multiple">
+
+The **least common multiple** of two or more positive integers is the smallest positive integer divisible by all of them.
+
+For two positive integers $a$ and $b$, we denote their least common multiple by
+
+$$
+\operatorname{lcm}(a,b).
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="common-multiples" title="Finding Common Multiples">
+
+Find the least common multiple of each group of numbers.
+
+1. $4$ and $6$.
+2. $3$ and $9$.
+3. $2$, $5$, and $6$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. Twelve is the first positive multiple shared by four and six.
+2. Nine is divisible by both three and nine.
+3. Thirty is the smallest positive integer divisible by two, five, and six.
+
+</details>
+
+</MathBlock>
+
+When the numbers we're considering are denominators, their least common multiple is called the least common denominator.
+
+<MathBlock type="definition" id="clearing-denominators" title="Clearing Denominators">
+
+**Clearing denominators** means multiplying both sides of an equation by a common multiple of its numerical denominators, thereby eliminating the fractions.
+
+</MathBlock>
+
+We aren't required to use the least common denominator. Any nonzero common multiple works, but the smallest positive one generally keeps the arithmetic manageable.
+
+<MathBlock type="example" id="fractional-both-sides" title="Fractional Terms on Both Sides">
+
+Solve
+
+$$
+\frac{x}{4}+\frac{2}{3}
+=
+\frac{x}{6}+\frac{5}{4}.
+$$
+
+The denominators are four, three, and six. Their least common multiple is twelve.
+
+Multiplying both sides by twelve gives
+
+$$
+12\left(\frac{x}{4}+\frac{2}{3}\right)
+=
+12\left(\frac{x}{6}+\frac{5}{4}\right).
+$$
+
+Each denominator cancels with part of the factor of twelve.
+
+$$
+3x+8=2x+15.
+$$
+
+Collecting terms gives
+
+$$
+x=7.
+$$
+
+The fractional coefficients have disappeared, leaving an equation we already know how to solve.
+
+</MathBlock>
+
+One particularly common mistake is forgetting to multiply terms that don't already contain a denominator.
+
+For example,
+
+$$
+\frac{x}{5}+3=7
+$$
+
+becomes
+
+$$
+x+15=35,
+$$
+
+not $x+3=35$.
+
+Multiplication applies to the entire expression on each side of the equation.
+
+<MathBlock type="exercise" id="fractional-equations-practice" title="Clearing Denominators">
+
+Solve each equation.
+
+1. $\frac{x}{3}+2=7$
+2. $\frac{x}{4}-\frac{1}{2}=\frac{3}{4}$
+3. $\frac{2x}{5}+\frac{1}{3}=\frac{7}{3}$
+4. $\frac{x}{2}+\frac{x}{3}=10$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Multiplying by appropriate common denominators gives
+
+$$
+\begin{aligned}
+x+6&=21,\\
+x-2&=3,\\
+6x+5&=35,\\
+3x+2x&=60.
+\end{aligned}
+$$
+
+The corresponding solutions are
+
+$$
+x=15,\qquad x=5,\qquad x=5,\qquad x=12.
+$$
+
+</details>
+
+</MathBlock>
+
+## Fractions with Grouped Numerators
+
+A fraction bar groups its entire numerator and denominator. This grouping needs to remain intact when we clear denominators.
+
+<MathBlock type="example" id="grouped-numerators" title="Preserving Grouping">
+
+Solve
+
+$$
+\frac{x+3}{4}+\frac{x-1}{2}=5.
+$$
+
+Multiplying by four gives
+
+$$
+(x+3)+2(x-1)=20.
+$$
+
+Notice that the factor of two multiplies both terms in the second numerator.
+
+$$
+\begin{aligned}
+x+3+2x-2&=20\\
+3x+1&=20\\
+3x&=19\\
+x&=\frac{19}{3}.
+\end{aligned}
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="grouped-fractions-practice" title="Grouped Numerators">
+
+Solve
+
+$$
+\frac{2x+1}{5}=\frac{x-2}{3}.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Multiplying both sides by fifteen produces
+
+$$
+3(2x+1)=5(x-2).
+$$
+
+Distributing and collecting terms gives
+
+$$
+\begin{aligned}
+6x+3&=5x-10\\
+x&=-13.
+\end{aligned}
+$$
+
+Checking the original equation,
+
+$$
+\frac{2(-13)+1}{5}
+=
+\frac{-25}{5}
+=-5,
+$$
+
+and
+
+$$
+\frac{-13-2}{3}=-5.
+$$
+
+The solution is verified.
+
+</details>
+
+</MathBlock>
+
+So far, all our denominators have been nonzero constants. If a denominator contains a variable, clearing it requires more care because the multiplier could be zero for some values of that variable.
+
+We'll return to this issue when we study rational expressions.
+
+## Decimal Coefficients
+
+The same idea works for terminating decimals, since every terminating decimal can be written as a fraction whose denominator is a power of ten.
+
+For instance,
+
+$$
+0.25=\frac{25}{100}.
+$$
+
+Multiplying by one hundred eliminates the decimal.
+
+<MathBlock type="example" id="clearing-decimals" title="Clearing Decimal Coefficients">
+
+Solve
+
+$$
+0.25x+1.5=0.1x+3.
+$$
+
+There are at most two decimal places in any coefficient, so multiplying by one hundred eliminates them all.
+
+$$
+25x+150=10x+300.
+$$
+
+Collecting terms,
+
+$$
+\begin{aligned}
+15x&=150\\
+x&=10.
+\end{aligned}
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="decimal-equations-practice" title="Decimal Equations">
+
+Solve each equation.
+
+1. $0.5x+3=8$
+2. $0.2x-1.4=2.6$
+3. $1.25x+2.5=10$
+4. $0.4x+1.8=0.1x+3$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Clearing the decimal coefficients gives
+
+$$
+\begin{aligned}
+5x+30&=80,\\
+2x-14&=26,\\
+125x+250&=1000,\\
+4x+18&=x+30.
+\end{aligned}
+$$
+
+Therefore, the solutions are $10$, $20$, $6$, and $4$, respectively.
+
+</details>
+
+</MathBlock>
+
+What if fractions and decimals appear together? We can rewrite the decimals as fractions and then apply the same approach.
+
+<MathBlock type="example" id="mixed-coefficients" title="Mixed Coefficients">
+
+Solve
+
+$$
+\frac{x}{3}+0.5=2.5.
+$$
+
+Rewrite the decimals as fractions.
+
+$$
+\frac{x}{3}+\frac{1}{2}=\frac{5}{2}.
+$$
+
+Multiplying by six gives
+
+$$
+2x+3=15,
+$$
+
+so $x=6$.
+
+Alternatively, we could subtract $0.5$ immediately to obtain $\frac{x}{3}=2$. This is even quicker.
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="mixed-equations-practice" title="Mixed Fractional and Decimal Coefficients">
+
+Solve each equation.
+
+1. $\frac{x}{2}+0.75=3.25$
+2. $0.2x+\frac{1}{5}=1.4$
+3. $\frac{3x}{4}-0.5=2.5$
+4. $\frac{x-1}{4}+\frac{x+3}{2}=6$
+
+<details>
+
+<summary>Show Solution</summary>
+
+After clearing the denominators or subtracting the constant terms, we obtain
+
+$$
+\begin{aligned}
+\frac{x}{2}&=2.5,\\
+0.2x&=1.2,\\
+\frac{3x}{4}&=3,\\
+3x+5&=24.
+\end{aligned}
+$$
+
+Hence,
+
+$$
+x=5,\qquad x=6,\qquad x=4,\qquad x=\frac{19}{3}.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="denominator-error" title="Finding an Error">
+
+A student multiplies
+
+$$
+\frac{x}{3}+4=9
+$$
+
+by three and obtains
+
+$$
+x+4=27.
+$$
+
+Explain the error and solve the original equation.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The factor of three must multiply every term on both sides.
+
+$$
+3\left(\frac{x}{3}+4\right)=3(9).
+$$
+
+Thus,
+
+$$
+x+12=27,
+$$
+
+and $x=15$.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "2.5. Equations with Variables on Both Sides",
+        path: "/mathematics/algebra-1/equations-with-variables-on-both-sides/"
+    }}
+    next={{
+        title: "2.7. Literal Equations and Formulas",
+        path: "/mathematics/algebra-1/literal-equations-and-formulas/"
+    }}
+/>
+
+</NotesLayout>
