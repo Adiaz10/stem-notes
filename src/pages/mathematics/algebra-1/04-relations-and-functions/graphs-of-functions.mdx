@@ -1,0 +1,540 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Graphs of Functions">
+
+<TableOfContents />
+
+# 4.6. Graphs of Functions
+
+We've encountered several different representations of functions.
+
+We can describe a function using an equation, a table of values, a collection of ordered pairs, or a graph.
+
+Each representation emphasizes something different.
+
+An algebraic expression makes exact calculation convenient. A graph allows us to examine how many outputs change together as we vary their corresponding inputs.
+
+<MathBlock type="definition" id="function-graph" title="Graph of a Function">
+
+For a function $f$ with a real domain $D$ and real outputs, its graph is the set
+
+$$
+G_f=\{(x,f(x)):x\in D\}.
+$$
+
+Every point on the graph has a horizontal coordinate corresponding to an input and a vertical coordinate corresponding to its output.
+
+</MathBlock>
+
+The graph of a function is therefore not a separate object unrelated to its formula. It is a geometric representation of the same input-output relationship.
+
+## Constructing a Graph
+
+Suppose we want to construct the graph of
+
+$$
+f(x)=x^2.
+$$
+
+We can begin by evaluating the function at several inputs.
+
+| $x$ | $f(x)$ |
+| --- | --- |
+| $-3$ | $9$ |
+| $-2$ | $4$ |
+| $-1$ | $1$ |
+| $0$ | $0$ |
+| $1$ | $1$ |
+| $2$ | $4$ |
+| $3$ | $9$ |
+
+Plotting the corresponding ordered pairs gives the following collection of points.
+
+<Desmos
+    height={400}
+    description="Constructing the graph of a function from a table"
+    expressions={[
+        {
+            id: "points",
+            latex: "([-3,-2,-1,0,1,2,3],[9,4,1,0,1,4,9])",
+            color: "#2d70b3",
+            pointSize: 11
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -5,
+        right: 5,
+        bottom: -2,
+        top: 12
+    }}
+    caption="Figure 4.6.1. Seven ordered pairs obtained by evaluating the square function."
+/>
+
+These seven points belong to the graph, but they do not constitute the entire graph.
+
+The function is defined at inputs such as $0.5$, $\frac13$, and every other real number.
+
+To obtain a more detailed representation, we can evaluate it at additional inputs.
+
+<Desmos
+    height={410}
+    description="Increasing the number of points used to represent a function"
+    expressions={[
+        {
+            id: "n",
+            latex: "n=6",
+            sliderBounds: {
+                min: "2",
+                max: "60",
+                step: "1"
+            }
+        },
+        {
+            id: "indices",
+            latex: "L=[0...n]"
+        },
+        {
+            id: "inputs",
+            latex: "X=-3+6L/n"
+        },
+        {
+            id: "samples",
+            latex: "(X,X^2)",
+            color: "#2d70b3",
+            pointSize: 5
+        },
+        {
+            id: "control",
+            latex: "(n/10-3,-1)",
+            color: "#c74440",
+            dragMode: "X",
+            showLabel: true,
+            label: "n = ${n}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -5,
+        right: 5,
+        bottom: -2,
+        top: 12
+    }}
+    caption="Figure 4.6.2. Increasing the number of samples reveals more of the graph's shape."
+/>
+
+As the number of sampled inputs increases, the points begin to reveal a smooth curve.
+
+However, no finite collection of samples can specify every point of this function.
+
+The actual graph consists of all ordered pairs satisfying
+
+$$
+y=x^2.
+$$
+
+<Desmos
+    height={390}
+    description="The complete square-function curve"
+    expressions={[
+        {
+            id: "function",
+            latex: "y=x^2",
+            color: "#2d70b3",
+            lineWidth: 3
+        },
+        {
+            id: "samples",
+            latex: "([-3,-2,-1,0,1,2,3],[9,4,1,0,1,4,9])",
+            color: "#c74440",
+            pointSize: 8
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -5,
+        right: 5,
+        bottom: -2,
+        top: 12
+    }}
+    caption="Figure 4.6.3. The curve represents the complete function within the displayed viewing window."
+/>
+
+The red points are the seven samples from our original table.
+
+<MathBlock type="exercise" id="graphing-linear-function" title="Constructing a Table">
+
+Construct a table of values for
+
+$$
+g(x)=2x-1
+$$
+
+using the inputs
+
+$$
+-2,\quad-1,\quad0,\quad1,\quad2.
+$$
+
+Plot the corresponding points.
+
+What geometric pattern do you observe?
+
+<details>
+
+<summary>Show Solution</summary>
+
+| $x$ | $g(x)$ |
+| --- | --- |
+| $-2$ | $-5$ |
+| $-1$ | $-3$ |
+| $0$ | $-1$ |
+| $1$ | $1$ |
+| $2$ | $3$ |
+
+The corresponding points are
+
+$$
+(-2,-5),\quad(-1,-3),\quad(0,-1),
+$$
+
+$$
+(1,1),\quad(2,3).
+$$
+
+They lie along a straight line.
+
+Increasing the input by one increases the output by two.
+
+</details>
+
+</MathBlock>
+
+## Reading Information from a Graph
+
+A graph allows us to investigate both evaluation and the reverse problem of finding inputs corresponding to an output.
+
+Consider
+
+$$
+f(x)=|x-1|.
+$$
+
+<Desmos
+    height={400}
+    description="Reading inputs and outputs from a graph"
+    expressions={[
+        {
+            id: "function",
+            latex: "f(x)=\\left|x-1\\right|",
+            color: "#2d70b3"
+        },
+        {
+            id: "a",
+            latex: "a=-2",
+            sliderBounds: {
+                min: "-4",
+                max: "6",
+                step: "0.25"
+            }
+        },
+        {
+            id: "h",
+            latex: "h=2",
+            sliderBounds: {
+                min: "0",
+                max: "5",
+                step: "0.25"
+            }
+        },
+        {
+            id: "selected-input",
+            latex: "(a,0)",
+            color: "#388c46",
+            dragMode: "X",
+            showLabel: true,
+            label: "Input = ${a}"
+        },
+        {
+            id: "evaluation",
+            latex: "(a,f(a))",
+            color: "#388c46",
+            showLabel: true
+        },
+        {
+            id: "vertical",
+            latex: "(a,tf(a))",
+            parametricDomain: { min: "0", max: "1" },
+            color: "#388c46",
+            lineOpacity: 0.5
+        },
+        {
+            id: "horizontal",
+            latex: "y=h",
+            color: "#c74440"
+        },
+        {
+            id: "height-control",
+            latex: "(0,h)",
+            color: "#c74440",
+            dragMode: "Y",
+            showLabel: true,
+            label: "Output = ${h}"
+        },
+        {
+            id: "left-solution",
+            latex: "(1-h,h)",
+            color: "#c74440"
+        },
+        {
+            id: "right-solution",
+            latex: "(1+h,h)",
+            color: "#c74440"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 8,
+        bottom: -2,
+        top: 8
+    }}
+    caption="Figure 4.6.4. Vertical movement identifies an output; horizontal intersections identify inputs producing a selected output."
+/>
+
+The green control selects an input, allowing us to determine the corresponding output.
+
+The red control selects an output, allowing us to identify every input producing it.
+
+These two operations are mathematically different.
+
+Evaluation always produces exactly one output for a permissible input. Finding inputs corresponding to a selected output may produce several answers.
+
+<MathBlock type="exercise" id="reading-absolute-value-graph" title="Investigating a Graph">
+
+Use the preceding graph to determine:
+
+1. $f(-3)$.
+2. $f(4)$.
+3. Every input satisfying $f(x)=2$.
+4. Every input satisfying $f(x)\leq2$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Since $f(x)=|x-1|$,
+
+$$
+f(-3)=4,\qquad f(4)=3.
+$$
+
+The equation $f(x)=2$ gives
+
+$$
+|x-1|=2,
+$$
+
+so $x=-1$ or $x=3$.
+
+The inequality $f(x)\leq2$ describes the inputs for which the graph lies at or below height two.
+
+Thus,
+
+$$
+-1\leq x\leq3.
+$$
+
+</details>
+
+</MathBlock>
+
+## Discrete and Continuous Models
+
+When constructing a graph, we must pay attention to the domain.
+
+Suppose a theater sells tickets for twelve dollars each.
+
+If $n$ represents the number of tickets sold, the revenue is
+
+$$
+R(n)=12n.
+$$
+
+The number of tickets cannot be fractional, so its natural contextual domain is
+
+$$
+\{0,1,2,3,\ldots\}.
+$$
+
+The graph therefore consists of individual points rather than an uninterrupted line.
+
+Compare this situation with the cost of purchasing a substance priced at twelve dollars per kilogram.
+
+If $m$ is the mass purchased, the cost may be modeled by
+
+$$
+C(m)=12m,
+\qquad m\geq0.
+$$
+
+Fractional values of $m$ are permissible.
+
+Although the two formulas have the same algebraic structure, their graphs are different.
+
+<Desmos
+    height={400}
+    description="Comparing discrete and continuous domains"
+    expressions={[
+        {
+            id: "continuous",
+            latex: "y=12x\\left\\{x\\ge0\\right\\}",
+            color: "#c74440",
+            lineOpacity: 0.5
+        },
+        {
+            id: "discrete",
+            latex: "([0...10],12[0...10])",
+            color: "#2d70b3",
+            pointSize: 10
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        xAxisStep: 1,
+        yAxisStep: 12,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -1,
+        right: 11,
+        bottom: -12,
+        top: 132
+    }}
+    caption="Figure 4.6.5. The discrete model contains only individual points, while the continuous model contains the entire ray."
+/>
+
+Connecting points is not automatically justified.
+
+Whether the points should be connected depends on the function's domain and the behavior of its defining rule.
+
+## Additional Practice
+
+<MathBlock type="exercise" id="restricted-graph-practice" title="A Restricted Graph">
+
+Describe the graph, domain, and range of
+
+$$
+f(x)=x+2,
+\qquad -1<x\leq3.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The graph is the portion of the line $y=x+2$ between the points $(-1,1)$ and $(3,5)$.
+
+The first endpoint is excluded, while the second is included.
+
+Therefore,
+
+$$
+\operatorname{Dom}(f)=(-1,3]
+$$
+
+and
+
+$$
+\operatorname{Ran}(f)=(1,5].
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="finite-sample-ambiguity" title="Can a Table Determine a Function?">
+
+Consider two functions.
+
+$$
+f(x)=x
+$$
+
+and
+
+$$
+g(x)=x^2.
+$$
+
+Compare their outputs at zero and one.
+
+Can a table containing only these two inputs distinguish the functions?
+
+<details>
+
+<summary>Show Solution</summary>
+
+Both functions satisfy
+
+$$
+f(0)=g(0)=0
+$$
+
+and
+
+$$
+f(1)=g(1)=1.
+$$
+
+Nevertheless, the functions are different.
+
+For example,
+
+$$
+f(2)=2
+$$
+
+while
+
+$$
+g(2)=4.
+$$
+
+Agreement at finitely many inputs does not establish that two functions are equal on their entire domains.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "4.5. Domain and Range",
+        path: "/mathematics/algebra-1/04-relations-and-functions/domain-and-range/"
+    }}
+    next={{
+        title: "4.7. Intercepts and Zeros",
+        path: "/mathematics/algebra-1/04-relations-and-functions/intercepts-and-zeros/"
+    }}
+/>
+
+</NotesLayout>

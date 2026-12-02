@@ -1,0 +1,683 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Domain and Range">
+
+<TableOfContents />
+
+# 4.5. Domain and Range
+
+Consider the function
+
+$$
+f(x)=\frac{1}{x}.
+$$
+
+We can evaluate it at two, negative three, or any other nonzero real number.
+
+But attempting to evaluate it at zero gives
+
+$$
+f(0)=\frac10,
+$$
+
+which is undefined.
+
+Therefore, not every real number is a permissible input.
+
+When defining a function, we need to specify not only its rule but also the set of inputs to which that rule applies.
+
+<MathBlock type="definition" id="domain" title="Domain">
+
+The domain of a function is the set of all inputs for which the function is defined.
+
+For a function
+
+$$
+f:A\longrightarrow B,
+$$
+
+we write
+
+$$
+\operatorname{Dom}(f)=A.
+$$
+
+</MathBlock>
+
+Sometimes a function's domain is explicitly specified.
+
+For example,
+
+$$
+f:[0,5]\longrightarrow\mathbb{R},
+\qquad
+f(x)=2x.
+$$
+
+Although the expression $2x$ can be evaluated at any real number, this particular function is defined only on the interval $[0,5]$.
+
+Thus, its domain is not the entire real number system.
+
+When no domain is explicitly specified, we generally adopt the largest subset of the real numbers on which the defining expression produces a real output.
+
+This is called the natural domain of the expression.
+
+## Algebraic Restrictions
+
+Two common restrictions arise from division and square roots.
+
+Division by zero is undefined, so every denominator must be nonzero.
+
+The principal square root $\sqrt{x}$ is the unique nonnegative real number whose square is $x$. Since the square of a real number cannot be negative, a real square root requires a nonnegative input.
+
+<MathBlock type="example" id="rational-domain" title="A Denominator Restriction">
+
+Determine the natural domain of
+
+$$
+f(x)=\frac{3}{x-2}.
+$$
+
+The denominator cannot equal zero.
+
+$$
+x-2\neq0.
+$$
+
+Therefore,
+
+$$
+x\neq2.
+$$
+
+The domain is
+
+$$
+\operatorname{Dom}(f)
+=
+(-\infty,2)\cup(2,\infty).
+$$
+
+</MathBlock>
+
+<Desmos
+    height={400}
+    description="A function whose denominator excludes one input"
+    expressions={[
+        {
+            id: "function",
+            latex: "y=3/(x-2)",
+            color: "#2d70b3"
+        },
+        {
+            id: "excluded",
+            latex: "x=2",
+            color: "#c74440",
+            lineOpacity: 0.6
+        },
+        {
+            id: "domain-left",
+            latex: "y=0\\left\\{x<2\\right\\}",
+            color: "#388c46",
+            lineWidth: 5
+        },
+        {
+            id: "domain-right",
+            latex: "y=0\\left\\{x>2\\right\\}",
+            color: "#388c46",
+            lineWidth: 5
+        },
+        {
+            id: "missing",
+            latex: "(2,0)",
+            color: "#388c46",
+            pointStyle: "OPEN",
+            pointSize: 12
+        },
+        {
+            id: "a",
+            latex: "a=4",
+            sliderBounds: {
+                min: "-5",
+                max: "7",
+                step: "0.25"
+            }
+        },
+        {
+            id: "control",
+            latex: "(a,0)",
+            color: "#888888",
+            dragMode: "X",
+            showLabel: true
+        },
+        {
+            id: "value",
+            latex: "(a,3/(a-2))",
+            color: "#c74440",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 8,
+        bottom: -10,
+        top: 10
+    }}
+    caption="Figure 4.5.1. The graph has no point corresponding to the input x = 2."
+/>
+
+Move the gray point toward two from either side.
+
+As the denominator approaches zero, the magnitude of the output grows. At two itself, there is no defined output.
+
+<MathBlock type="example" id="square-root-domain" title="A Square Root Restriction">
+
+Determine the natural domain of
+
+$$
+g(x)=\sqrt{x-3}.
+$$
+
+For the square root to be real, we require
+
+$$
+x-3\geq0.
+$$
+
+Solving gives
+
+$$
+x\geq3.
+$$
+
+Therefore,
+
+$$
+\operatorname{Dom}(g)=[3,\infty).
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="domain-practice" title="Determining Natural Domains">
+
+Determine the natural domain of each function.
+
+1. $f(x)=4x+7$
+2. $g(x)=\frac{1}{x+5}$
+3. $h(x)=\sqrt{2x-6}$
+4. $p(x)=\sqrt{8-x}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first expression is defined for every real input.
+
+For the second, $x+5\neq0$, so $x\neq-5$.
+
+For the third,
+
+$$
+2x-6\geq0,
+$$
+
+giving $x\geq3$.
+
+For the fourth,
+
+$$
+8-x\geq0,
+$$
+
+giving $x\leq8$.
+
+The domains are therefore
+
+$$
+\mathbb{R},
+$$
+
+$$
+(-\infty,-5)\cup(-5,\infty),
+$$
+
+$$
+[3,\infty),
+$$
+
+and
+
+$$
+(-\infty,8].
+$$
+
+</details>
+
+</MathBlock>
+
+## Range and Codomain
+
+The domain describes the inputs of a function.
+
+We also want to describe the collection of outputs that the function actually produces.
+
+<MathBlock type="definition" id="range" title="Range">
+
+The range of a function
+
+$$
+f:A\longrightarrow B
+$$
+
+is the set of all outputs attained by the function.
+
+$$
+\operatorname{Ran}(f)
+=
+\{f(x):x\in A\}.
+$$
+
+The range is a subset of the codomain.
+
+$$
+\operatorname{Ran}(f)\subseteq B.
+$$
+
+</MathBlock>
+
+Consider
+
+$$
+f:\mathbb{R}\longrightarrow\mathbb{R},
+\qquad
+f(x)=x^2.
+$$
+
+Although its codomain is the entire real number system, its outputs are always nonnegative.
+
+Furthermore, every nonnegative real number $y$ is attained by selecting the input $x=\sqrt y$.
+
+Thus,
+
+$$
+\operatorname{Ran}(f)=[0,\infty).
+$$
+
+The distinction is that the codomain specifies the set in which outputs are allowed to lie, whereas the range specifies which outputs are actually attained.
+
+<Desmos
+    height={410}
+    description="The range of a vertically translated square function"
+    expressions={[
+        {
+            id: "k",
+            latex: "k=1",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "function",
+            latex: "y=x^2+k",
+            color: "#2d70b3"
+        },
+        {
+            id: "range",
+            latex: "x=0\\left\\{y\\ge k\\right\\}",
+            color: "#388c46",
+            lineWidth: 6
+        },
+        {
+            id: "minimum",
+            latex: "(0,k)",
+            color: "#c74440",
+            dragMode: "Y",
+            pointSize: 11,
+            showLabel: true,
+            label: "k = ${k}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -5,
+        right: 5,
+        bottom: -5,
+        top: 10
+    }}
+    caption="Figure 4.5.2. The green ray shows the range of the function."
+/>
+
+Changing $k$ changes the lowest output of the function without restricting its inputs.
+
+For every real number $k$,
+
+$$
+\operatorname{Dom}(f)=\mathbb{R}
+$$
+
+and
+
+$$
+\operatorname{Ran}(f)=[k,\infty).
+$$
+
+<MathBlock type="exercise" id="square-function-range" title="Finding a Range">
+
+Determine the domain and range of
+
+$$
+f(x)=5-x^2.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The function is defined for every real input.
+
+Since $x^2\geq0$,
+
+$$
+5-x^2\leq5.
+$$
+
+The output five is attained at $x=0$.
+
+Every smaller output $y$ is attained by selecting
+
+$$
+x=\sqrt{5-y}.
+$$
+
+Therefore,
+
+$$
+\operatorname{Dom}(f)=\mathbb{R}
+$$
+
+and
+
+$$
+\operatorname{Ran}(f)=(-\infty,5].
+$$
+
+</details>
+
+</MathBlock>
+
+## Reading Domain and Range from a Graph
+
+The domain consists of the horizontal coordinates occupied by a graph.
+
+The range consists of its vertical coordinates.
+
+Geometrically, we can imagine projecting the graph onto each coordinate axis.
+
+Consider the function
+
+$$
+f(x)=2x+1,
+\qquad
+-2\leq x\leq3.
+$$
+
+<Desmos
+    height={410}
+    description="Projecting a restricted graph onto its domain and range"
+    expressions={[
+        {
+            id: "function",
+            latex: "y=2x+1\\left\\{-2\\le x\\le3\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 3
+        },
+        {
+            id: "domain",
+            latex: "y=0\\left\\{-2\\le x\\le3\\right\\}",
+            color: "#388c46",
+            lineWidth: 6
+        },
+        {
+            id: "range",
+            latex: "x=0\\left\\{-3\\le y\\le7\\right\\}",
+            color: "#c74440",
+            lineWidth: 6
+        },
+        {
+            id: "left-endpoint",
+            latex: "(-2,-3)",
+            color: "#2d70b3"
+        },
+        {
+            id: "right-endpoint",
+            latex: "(3,7)",
+            color: "#2d70b3"
+        },
+        {
+            id: "domain-ends",
+            latex: "([-2,3],[0,0])",
+            color: "#388c46"
+        },
+        {
+            id: "range-ends",
+            latex: "([0,0],[-3,7])",
+            color: "#c74440"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -5,
+        right: 5,
+        bottom: -5,
+        top: 9
+    }}
+    caption="Figure 4.5.3. The green interval is the domain, and the red interval is the range."
+/>
+
+The graph extends horizontally from negative two to three and vertically from negative three to seven.
+
+Therefore,
+
+$$
+\operatorname{Dom}(f)=[-2,3]
+$$
+
+and
+
+$$
+\operatorname{Ran}(f)=[-3,7].
+$$
+
+A domain restriction may significantly change a function's range.
+
+<MathBlock type="example" id="restricted-square-function" title="A Restricted Domain">
+
+Consider
+
+$$
+f(x)=x^2,\qquad -2\leq x\leq1.
+$$
+
+The smallest output is zero, attained at $x=0$.
+
+The largest output is four, attained at $x=-2$.
+
+Every value between zero and four is attained by some input in $[-2,0]$.
+
+Consequently,
+
+$$
+\operatorname{Ran}(f)=[0,4].
+$$
+
+Notice that the smallest input does not produce the smallest output.
+
+</MathBlock>
+
+## Contextual Domains
+
+Algebraic expressions sometimes permit inputs that have no meaning in a particular application.
+
+Suppose a square has side length $s$ and area
+
+$$
+A(s)=s^2.
+$$
+
+The expression $s^2$ is defined for every real number.
+
+However, a nondegenerate physical square must have a positive side length.
+
+Its contextual domain is therefore
+
+$$
+(0,\infty).
+$$
+
+<MathBlock type="exercise" id="contextual-domain" title="Physical Restrictions">
+
+A tank initially contains twenty liters of water and drains at a constant rate of two liters per minute.
+
+Its volume is modeled by
+
+$$
+V(t)=20-2t.
+$$
+
+Determine an appropriate domain and range, assuming the model applies until the tank is empty.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Time must satisfy $t\geq0$.
+
+The volume must remain nonnegative.
+
+$$
+20-2t\geq0.
+$$
+
+Solving gives $t\leq10$.
+
+Therefore,
+
+$$
+\operatorname{Dom}(V)=[0,10].
+$$
+
+The volume varies from twenty liters to zero liters.
+
+Thus,
+
+$$
+\operatorname{Ran}(V)=[0,20].
+$$
+
+</details>
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="combined-domain-restrictions" title="Several Domain Restrictions">
+
+Determine the natural domain of
+
+$$
+f(x)=\frac{\sqrt{x-1}}{x-4}.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The square root requires
+
+$$
+x-1\geq0,
+$$
+
+so $x\geq1$.
+
+The denominator requires
+
+$$
+x\neq4.
+$$
+
+Both conditions must hold.
+
+Therefore,
+
+$$
+\operatorname{Dom}(f)
+=
+[1,4)\cup(4,\infty).
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="finite-domain-range" title="Domain and Range of a Finite Function">
+
+Determine the domain and range of
+
+$$
+f=\{(-2,4),(-1,1),(0,0),(1,1),(2,4)\}.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The domain consists of the first coordinates.
+
+$$
+\operatorname{Dom}(f)=\{-2,-1,0,1,2\}.
+$$
+
+The range consists of the second coordinates.
+
+$$
+\operatorname{Ran}(f)=\{0,1,4\}.
+$$
+
+Repeated outputs appear only once in the range.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "4.4. Function Notation and Evaluation",
+        path: "/mathematics/algebra-1/04-relations-and-functions/function-notation-and-evaluation/"
+    }}
+    next={{
+        title: "4.6. Graphs of Functions",
+        path: "/mathematics/algebra-1/04-relations-and-functions/graphs-of-functions/"
+    }}
+/>
+
+</NotesLayout>

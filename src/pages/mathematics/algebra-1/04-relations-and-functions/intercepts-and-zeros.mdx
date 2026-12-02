@@ -1,0 +1,562 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Intercepts and Zeros">
+
+<TableOfContents />
+
+# 4.7. Intercepts and Zeros
+
+When examining the graph of a function, certain points are particularly useful for understanding its behavior.
+
+Consider the function
+
+$$
+f(x)=2x-6.
+$$
+
+Its graph intersects both coordinate axes.
+
+At the horizontal axis, the output is zero.
+
+At the vertical axis, the input is zero.
+
+These two observations allow us to determine the intersections algebraically.
+
+<MathBlock type="definition" id="intercepts" title="Intercepts">
+
+An $x$-intercept is a point at which a graph intersects the $x$-axis.
+
+A $y$-intercept is a point at which a graph intersects the $y$-axis.
+
+Every $x$-intercept has the form $(a,0)$, and every $y$-intercept has the form $(0,b)$.
+
+</MathBlock>
+
+For our function, an $x$-intercept must satisfy
+
+$$
+2x-6=0.
+$$
+
+Solving gives $x=3$.
+
+The $x$-intercept is therefore $(3,0)$.
+
+To determine the $y$-intercept, we evaluate the function at zero.
+
+$$
+f(0)=-6.
+$$
+
+Thus, the $y$-intercept is $(0,-6)$.
+
+<Desmos
+    height={410}
+    description="Exploring the intercepts of a linear function"
+    expressions={[
+        {
+            id: "b",
+            latex: "b=-6",
+            sliderBounds: {
+                min: "-8",
+                max: "8",
+                step: "0.5"
+            }
+        },
+        {
+            id: "function",
+            latex: "y=2x+b",
+            color: "#2d70b3"
+        },
+        {
+            id: "x-intercept",
+            latex: "(-b/2,0)",
+            color: "#388c46",
+            pointSize: 12,
+            showLabel: true
+        },
+        {
+            id: "y-intercept",
+            latex: "(0,b)",
+            color: "#c74440",
+            pointSize: 12,
+            dragMode: "Y",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -7,
+        right: 7,
+        bottom: -10,
+        top: 10
+    }}
+    caption="Figure 4.7.1. The green point is the x-intercept, and the red point is the y-intercept."
+/>
+
+Drag the red point to change the constant term.
+
+Both intercepts move, but the graph remains a straight line.
+
+When the constant term becomes zero, both intercepts coincide at the origin.
+
+## Zeros of a Function
+
+Finding an $x$-intercept requires us to solve the equation
+
+$$
+f(x)=0.
+$$
+
+This gives us another way of interpreting solutions to equations.
+
+<MathBlock type="definition" id="function-zero" title="Zero of a Function">
+
+A zero of a function $f$ is a permissible input $a$ satisfying
+
+$$
+f(a)=0.
+$$
+
+The corresponding point $(a,0)$ is an $x$-intercept of its graph.
+
+Zeros are also commonly called roots.
+
+</MathBlock>
+
+Strictly speaking, the zero is the input itself, while the intercept is the corresponding ordered pair.
+
+For example, the function
+
+$$
+f(x)=2x-6
+$$
+
+has zero three and $x$-intercept $(3,0)$.
+
+<MathBlock type="example" id="finding-zeros" title="Finding a Zero">
+
+Determine the zero of
+
+$$
+f(x)=7-4x.
+$$
+
+We require
+
+$$
+7-4x=0.
+$$
+
+Solving,
+
+$$
+x=\frac74.
+$$
+
+Therefore, the zero is $\frac74$, and the $x$-intercept is
+
+$$
+\left(\frac74,0\right).
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="linear-intercepts-practice" title="Finding Intercepts">
+
+Determine both intercepts of each function.
+
+1. $f(x)=3x+6$
+2. $g(x)=5-2x$
+3. $h(x)=-4x$
+
+<details>
+
+<summary>Show Solution</summary>
+
+For the first function,
+
+$$
+3x+6=0
+$$
+
+gives $x=-2$, while $f(0)=6$.
+
+Its intercepts are $(-2,0)$ and $(0,6)$.
+
+For the second function, $5-2x=0$ gives $x=\frac52$, and $g(0)=5$.
+
+Its intercepts are
+
+$$
+\left(\frac52,0\right)
+\quad\text{and}\quad
+(0,5).
+$$
+
+For the third function, both intercepts coincide at $(0,0)$.
+
+</details>
+
+</MathBlock>
+
+## Functions with Several Zeros
+
+A function cannot have multiple outputs for the same input, but several different inputs may produce an output of zero.
+
+Consider
+
+$$
+f(x)=|x|-2.
+$$
+
+Its zeros satisfy
+
+$$
+|x|-2=0,
+$$
+
+or equivalently,
+
+$$
+|x|=2.
+$$
+
+Therefore, it has two zeros.
+
+$$
+x=-2,\qquad x=2.
+$$
+
+<Desmos
+    height={400}
+    description="Exploring the number of zeros of an absolute value function"
+    expressions={[
+        {
+            id: "k",
+            latex: "k=-2",
+            sliderBounds: {
+                min: "-4",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "function",
+            latex: "y=\\left|x\\right|+k",
+            color: "#2d70b3"
+        },
+        {
+            id: "left-root",
+            latex: "(k,0)\\left\\{k\\le0\\right\\}",
+            color: "#388c46",
+            pointSize: 12,
+            showLabel: true
+        },
+        {
+            id: "right-root",
+            latex: "(-k,0)\\left\\{k\\le0\\right\\}",
+            color: "#388c46",
+            pointSize: 12,
+            showLabel: true
+        },
+        {
+            id: "vertex",
+            latex: "(0,k)",
+            color: "#c74440",
+            dragMode: "Y",
+            showLabel: true,
+            label: "k = ${k}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -7,
+        right: 7,
+        bottom: -5,
+        top: 8
+    }}
+    caption="Figure 4.7.2. Translating an absolute value function changes its number of zeros."
+/>
+
+As we move the red point upward, the two zeros approach one another.
+
+At $k=0$, they coincide at the origin.
+
+For positive $k$, the graph lies entirely above the horizontal axis and has no zeros.
+
+<MathBlock type="exercise" id="zero-classification" title="Classifying Zeros">
+
+Determine the number of real zeros of
+
+$$
+f(x)=|x-3|+k
+$$
+
+for every possible sign of $k$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The zeros satisfy
+
+$$
+|x-3|=-k.
+$$
+
+If $k<0$, the right-hand side is positive, producing two zeros.
+
+If $k=0$, the only zero is three.
+
+If $k>0$, the right-hand side is negative, so no zeros exist.
+
+</details>
+
+</MathBlock>
+
+A function may even have infinitely many zeros.
+
+The function $f(x)=0$, defined on all real numbers, has every real number as a zero.
+
+Its graph coincides with the entire $x$-axis.
+
+## The Sign of a Function
+
+Zeros often separate regions in which a function has different signs.
+
+<MathBlock type="definition" id="sign-of-function" title="Positive and Negative Values">
+
+A function $f$ is positive at an input $x$ if
+
+$$
+f(x)>0.
+$$
+
+It is negative at $x$ if
+
+$$
+f(x)<0.
+$$
+
+Geometrically, positive outputs correspond to points above the $x$-axis, while negative outputs correspond to points below it.
+
+</MathBlock>
+
+Consider
+
+$$
+f(x)=x^2-4.
+$$
+
+Its zeros occur where
+
+$$
+x^2=4,
+$$
+
+giving $x=-2$ and $x=2$.
+
+<Desmos
+    height={410}
+    description="Identifying the sign of a function on different intervals"
+    expressions={[
+        {
+            id: "positive",
+            latex: "y=x^2-4\\left\\{x^2-4>0\\right\\}",
+            color: "#388c46",
+            lineWidth: 3
+        },
+        {
+            id: "negative",
+            latex: "y=x^2-4\\left\\{x^2-4<0\\right\\}",
+            color: "#c74440",
+            lineWidth: 3
+        },
+        {
+            id: "zeros",
+            latex: "([-2,2],[0,0])",
+            color: "#2d70b3",
+            pointSize: 11
+        },
+        {
+            id: "positive-left",
+            latex: "y=0\\left\\{x<-2\\right\\}",
+            color: "#388c46",
+            lineWidth: 4
+        },
+        {
+            id: "positive-right",
+            latex: "y=0\\left\\{x>2\\right\\}",
+            color: "#388c46",
+            lineWidth: 4
+        },
+        {
+            id: "negative-interval",
+            latex: "y=0\\left\\{-2<x<2\\right\\}",
+            color: "#c74440",
+            lineWidth: 4
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -6,
+        top: 12
+    }}
+    caption="Figure 4.7.3. Green indicates positive outputs, red indicates negative outputs, and blue indicates zeros."
+/>
+
+The function is positive on
+
+$$
+(-\infty,-2)\cup(2,\infty)
+$$
+
+and negative on
+
+$$
+(-2,2).
+$$
+
+Notice that determining where a function is positive or negative is equivalent to solving an inequality.
+
+This connects our graphical interpretation of functions with the methods developed in Chapter 3.
+
+## Intercepts and Domain Restrictions
+
+An intercept must belong to the graph of the function.
+
+Suppose
+
+$$
+f(x)=x-2,
+\qquad x>3.
+$$
+
+Solving the equation $x-2=0$ gives $x=2$.
+
+However, two does not belong to the domain of this function.
+
+Consequently, the function has no zeros.
+
+It also has no $y$-intercept because zero is outside its domain.
+
+<MathBlock type="proposition" id="y-intercept-uniqueness" title="Uniqueness of a Y-Intercept">
+
+The graph of a function of $x$ has a $y$-intercept if and only if zero belongs to its domain.
+
+When a $y$-intercept exists, it is unique and is given by
+
+$$
+(0,f(0)).
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Every point on the $y$-axis has first coordinate zero.
+
+If zero belongs to the function's domain, the definition of a function guarantees exactly one output $f(0)$.
+
+If zero does not belong to its domain, there is no corresponding point on its graph.
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="mixed-intercepts" title="Mixed Intercepts">
+
+Determine every intercept of the following functions.
+
+1. $f(x)=|x-4|$
+2. $g(x)=|x+1|-3$
+3. $h(x)=x^2+1$
+4. $p(x)=5$
+
+Assume each has its natural domain.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first function has $x$-intercept $(4,0)$ and $y$-intercept $(0,4)$.
+
+The second function has zeros at negative four and two. Its intercepts are
+
+$$
+(-4,0),\quad(2,0),\quad(0,-2).
+$$
+
+The third function has no real zeros because $x^2+1>0$. Its $y$-intercept is $(0,1)$.
+
+The fourth function has no zeros and has $y$-intercept $(0,5)$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="break-even-zero" title="A Zero in a Mathematical Model">
+
+A business models its profit by
+
+$$
+P(n)=8n-240,
+$$
+
+where $n$ is the number of products sold.
+
+Find the zero of the profit function and interpret its meaning.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The zero satisfies
+
+$$
+8n-240=0.
+$$
+
+Thus, $n=30$.
+
+At thirty products, the business makes neither a profit nor a loss.
+
+This zero represents the break-even quantity.
+
+For fewer than thirty products, the profit is negative. For more than thirty products, the profit is positive.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "4.6. Graphs of Functions",
+        path: "/mathematics/algebra-1/04-relations-and-functions/graphs-of-functions/"
+    }}
+    next={{
+        title: "4.8. Increasing, Decreasing, and Constant Functions",
+        path: "/mathematics/algebra-1/04-relations-and-functions/increasing-decreasing-and-constant-functions/"
+    }}
+/>
+
+</NotesLayout>

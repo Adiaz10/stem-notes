@@ -1,0 +1,681 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Solving Linear Inequalities">
+
+<TableOfContents />
+
+# 3.3. Solving Linear Inequalities
+
+Consider the inequality
+
+$$
+3x+2<14.
+$$
+
+If we replaced the inequality symbol with an equal sign, we'd have an equation that we already know how to solve.
+
+$$
+\begin{aligned}
+3x+2&=14\\
+3x&=12\\
+x&=4.
+\end{aligned}
+$$
+
+The value four is particularly interesting. It separates the values for which $3x+2$ is less than fourteen from the values for which it is greater than fourteen.
+
+We can see this separation geometrically.
+
+<Desmos
+    height={380}
+    description="Comparing a linear expression with a constant"
+    expressions={[
+        {
+            id: "left",
+            latex: "y=3x+2",
+            color: "#2d70b3"
+        },
+        {
+            id: "right",
+            latex: "y=14",
+            color: "#c74440"
+        },
+        {
+            id: "boundary",
+            latex: "(4,14)",
+            color: "#388c46",
+            showLabel: true
+        },
+        {
+            id: "a",
+            latex: "a=2",
+            sliderBounds: {
+                min: "-1",
+                max: "6",
+                step: "0.25"
+            }
+        },
+        {
+            id: "control",
+            latex: "(a,0)",
+            color: "#888888",
+            dragMode: "X",
+            showLabel: true,
+            label: "x = ${a}"
+        },
+        {
+            id: "left-point",
+            latex: "(a,3a+2)",
+            color: "#2d70b3"
+        },
+        {
+            id: "right-point",
+            latex: "(a,14)",
+            color: "#c74440"
+        },
+        {
+            id: "solutions",
+            latex: "y=0\\left\\{x<4\\right\\}",
+            color: "#388c46",
+            lineWidth: 4
+        },
+        {
+            id: "endpoint",
+            latex: "(4,0)",
+            color: "#388c46",
+            pointStyle: "OPEN",
+            pointSize: 11
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -3,
+        right: 8,
+        bottom: -5,
+        top: 24
+    }}
+    caption="Figure 3.3.1. The intersection separates the two regions of comparison."
+/>
+
+Drag the gray point across the intersection.
+
+To its left, the blue line lies below the red line. To its right, the blue line lies above the red line.
+
+The inequality therefore has solution set
+
+$$
+(-\infty,4).
+$$
+
+We'd like to develop a method of obtaining this result without needing to draw the graphs.
+
+## Linear Inequalities
+
+<MathBlock type="definition" id="linear-inequality" title="Linear Inequality in One Variable">
+
+A **linear inequality in one variable** is an inequality involving a first-degree expression that can be written in one of the forms
+
+$$
+ax+b<0,\qquad ax+b>0,
+$$
+
+$$
+ax+b\leq0,\qquad ax+b\geq0,
+$$
+
+where $a$ and $b$ are real constants and $a\neq0$.
+
+</MathBlock>
+
+We will also consider inequalities formed by comparing two linear or constant expressions, even when the variable terms cancel.
+
+The algebraic method for solving inequalities closely resembles the method for solving equations.
+
+<MathBlock type="example" id="positive-coefficient" title="Solving a Linear Inequality">
+
+Solve
+
+$$
+3x+2<14.
+$$
+
+Subtracting two from both sides gives
+
+$$
+3x<12.
+$$
+
+Since three is positive, division preserves the direction of the inequality.
+
+$$
+x<4.
+$$
+
+The solution set is
+
+$$
+S=(-\infty,4).
+$$
+
+</MathBlock>
+
+If the coefficient of the variable is negative, we have to be more careful.
+
+<MathBlock type="example" id="negative-coefficient" title="A Negative Coefficient">
+
+Solve
+
+$$
+-4x+7\geq19.
+$$
+
+Subtracting seven gives
+
+$$
+-4x\geq12.
+$$
+
+Dividing by negative four reverses the inequality.
+
+$$
+x\leq-3.
+$$
+
+Thus,
+
+$$
+S=(-\infty,-3].
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="basic-linear-inequalities" title="Solving Inequalities">
+
+Solve each inequality and express its solution set in interval notation.
+
+1. $x+5<12$
+2. $3x\geq15$
+3. $-2x>8$
+4. $7-3x\leq19$
+
+<details>
+
+<summary>Show Solution</summary>
+
+For the first two inequalities,
+
+$$
+x<7
+$$
+
+and
+
+$$
+x\geq5.
+$$
+
+Their solution sets are $(-\infty,7)$ and $[5,\infty)$.
+
+For the third inequality, dividing by negative two gives
+
+$$
+x<-4.
+$$
+
+For the fourth,
+
+$$
+-3x\leq12,
+$$
+
+so
+
+$$
+x\geq-4.
+$$
+
+Their solution sets are $(-\infty,-4)$ and $[-4,\infty)$.
+
+</details>
+
+</MathBlock>
+
+## The Sign of the Coefficient
+
+We can understand the need to reverse an inequality by comparing the graphs of linear expressions with different slopes.
+
+Consider
+
+$$
+ax<6.
+$$
+
+Change the coefficient $a$ using the red control point.
+
+<Desmos
+    height={390}
+    description="How the sign of a coefficient affects a solution set"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=2",
+            sliderBounds: {
+                min: "-4",
+                max: "4",
+                step: "0.5"
+            }
+        },
+        {
+            id: "linear",
+            latex: "y=ax",
+            color: "#2d70b3"
+        },
+        {
+            id: "constant",
+            latex: "y=6",
+            color: "#c74440"
+        },
+        {
+            id: "solution-set",
+            latex: "y=0\\left\\{ax<6\\right\\}",
+            color: "#388c46",
+            lineWidth: 5
+        },
+        {
+            id: "intersection",
+            latex: "(6/a,6)",
+            color: "#388c46"
+        },
+        {
+            id: "boundary",
+            latex: "(6/a,0)",
+            color: "#388c46",
+            pointStyle: "OPEN",
+            pointSize: 11
+        },
+        {
+            id: "control",
+            latex: "(1,a)",
+            color: "#c74440",
+            dragMode: "Y",
+            showLabel: true,
+            label: "a = ${a}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -8,
+        right: 8,
+        bottom: -7,
+        top: 12
+    }}
+    caption="Figure 3.3.2. The green portion of the horizontal axis represents the solution set."
+/>
+
+For positive $a$, the line rises as $x$ increases. The solution set lies to the left of the boundary.
+
+For negative $a$, the line falls as $x$ increases. The solution set lies to the right.
+
+At $a=0$, the inequality becomes $0<6$, which holds for every real number.
+
+<MathBlock type="theorem" id="general-linear-inequality" title="Solution of a Linear Inequality">
+
+Let $a$, $b$, and $c$ be real constants.
+
+If $a>0$, then
+
+$$
+ax+b<c
+\quad\Longleftrightarrow\quad
+x<\frac{c-b}{a}.
+$$
+
+If $a<0$, then
+
+$$
+ax+b<c
+\quad\Longleftrightarrow\quad
+x>\frac{c-b}{a}.
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Subtracting $b$ gives the equivalent inequality
+
+$$
+ax<c-b.
+$$
+
+When $a$ is positive, division by $a$ preserves order.
+
+When $a$ is negative, division by $a$ reverses order.
+
+The two conclusions follow directly from the division properties of inequalities.
+
+</MathBlock>
+
+The corresponding results for $>$, $\leq$, and $\geq$ follow in the same way.
+
+## Simplifying More Complicated Inequalities
+
+When an inequality contains several variable terms or grouping symbols, we can simplify its expressions just as we did with equations.
+
+<MathBlock type="example" id="distributing-inequalities" title="Using the Distributive Property">
+
+Solve
+
+$$
+3(2x-1)+4\leq19.
+$$
+
+Expanding gives
+
+$$
+6x-3+4\leq19.
+$$
+
+Combining the constants,
+
+$$
+6x+1\leq19.
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+6x&\leq18\\
+x&\leq3.
+\end{aligned}
+$$
+
+The solution set is $(-\infty,3]$.
+
+</MathBlock>
+
+<MathBlock type="example" id="variables-on-both-sides" title="Variables on Both Sides">
+
+Solve
+
+$$
+2x+7>5x-2.
+$$
+
+Subtracting $5x$ from both sides gives
+
+$$
+-3x+7>-2.
+$$
+
+Subtracting seven,
+
+$$
+-3x>-9.
+$$
+
+Since the coefficient is negative, division reverses the inequality.
+
+$$
+x<3.
+$$
+
+The solution set is $(-\infty,3)$.
+
+</MathBlock>
+
+We could have collected the variable terms on the right instead, obtaining
+
+$$
+9>3x.
+$$
+
+Dividing by three gives $3>x$, which is simply another way of writing $x<3$.
+
+<MathBlock type="exercise" id="multi-step-inequalities" title="Multi-Step Inequalities">
+
+Solve each inequality.
+
+1. $4x+3\leq2x+11$
+2. $3(x-2)>2x+4$
+3. $5-2(x+1)\geq9$
+4. $4(x+2)<6(x-1)$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Simplifying gives
+
+$$
+\begin{aligned}
+2x&\leq8,\\
+x&>10,\\
+-2x&\geq6,\\
+-2x&<-14.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+x&\leq4,\\
+x&>10,\\
+x&\leq-3,\\
+x&>7.
+\end{aligned}
+$$
+
+The solution sets are
+
+$$
+(-\infty,4],\quad
+(10,\infty),\quad
+(-\infty,-3],\quad
+(7,\infty).
+$$
+
+</details>
+
+</MathBlock>
+
+Fractional coefficients can also be eliminated by multiplying through by a positive common denominator.
+
+<MathBlock type="example" id="fractional-inequality" title="Clearing Denominators">
+
+Solve
+
+$$
+\frac{x}{3}+\frac12
+\geq
+\frac{x}{6}+\frac32.
+$$
+
+Multiplying by six, which is positive, gives
+
+$$
+2x+3\geq x+9.
+$$
+
+Collecting terms,
+
+$$
+x\geq6.
+$$
+
+Thus,
+
+$$
+S=[6,\infty).
+$$
+
+</MathBlock>
+
+## When the Variable Disappears
+
+What happens if all the variable terms cancel?
+
+<MathBlock type="exercise" id="cancelling-variables" title="Special Solution Sets">
+
+Attempt to solve both inequalities.
+
+$$
+3x+2<3x+5
+$$
+
+and
+
+$$
+4x+7\leq4x+1.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Subtracting $3x$ from both sides of the first inequality gives
+
+$$
+2<5.
+$$
+
+This is true regardless of the value of $x$. Therefore, the solution set is $\mathbb{R}$.
+
+The second inequality reduces to
+
+$$
+7\leq1.
+$$
+
+This is false regardless of the value of $x$. Its solution set is $\varnothing$.
+
+</details>
+
+</MathBlock>
+
+In general, an inequality of the form
+
+$$
+ax+b<cx+d
+$$
+
+can be reduced to
+
+$$
+(a-c)x<d-b.
+$$
+
+If $a-c$ is positive or negative, the solution set is an unbounded interval.
+
+If $a-c=0$, the inequality becomes a comparison between constants, and the solution set is either all real numbers or the empty set.
+
+## Additional Practice
+
+<MathBlock type="exercise" id="mixed-practice" title="Mixed Linear Inequalities">
+
+Solve each inequality and give the solution set in interval notation.
+
+1. $-5x+4>19$
+2. $\frac{x+2}{3}\leq5$
+3. $0.5x+2>0.2x+5$
+4. $3(x+1)\geq3x+3$
+5. $2(x-4)>2x+1$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+x&<-3,\\
+x&\leq13,\\
+x&>10.
+\end{aligned}
+$$
+
+The first three solution sets are
+
+$$
+(-\infty,-3),\qquad
+(-\infty,13],\qquad
+(10,\infty).
+$$
+
+The fourth inequality reduces to $3\geq3$, so its solution set is $\mathbb{R}$.
+
+The fifth reduces to $-8>1$, so its solution set is $\varnothing$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="parameter-inequality" title="An Inequality with a Parameter">
+
+Determine the solution set of
+
+$$
+kx<8
+$$
+
+for each possible sign of the real constant $k$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+If $k>0$,
+
+$$
+x<\frac8k.
+$$
+
+If $k<0$,
+
+$$
+x>\frac8k.
+$$
+
+If $k=0$, the inequality becomes $0<8$, which is always true.
+
+Therefore,
+
+$$
+S=
+\begin{cases}
+(-\infty,8/k),&k>0,\\
+(8/k,\infty),&k<0,\\
+\mathbb{R},&k=0.
+\end{cases}
+$$
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "3.2. Properties of Inequalities",
+        path: "/mathematics/algebra-1/03-inequalities/properties-of-inequalities/"
+    }}
+    next={{
+        title: "3.4. Compound Inequalities",
+        path: "/mathematics/algebra-1/03-inequalities/compound-inequalities/"
+    }}
+/>
+
+</NotesLayout>

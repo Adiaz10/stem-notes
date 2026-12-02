@@ -1,0 +1,1342 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Chapter Summary and Review">
+
+<TableOfContents />
+
+# 4.10. Chapter Summary and Review
+
+## The Cartesian Plane
+
+The Cartesian plane consists of two perpendicular real number lines intersecting at the origin.
+
+Each point is represented by an ordered pair
+
+$$
+(x,y),
+$$
+
+where $x$ describes its horizontal position and $y$ describes its vertical position.
+
+The collection of all such points is
+
+$$
+\mathbb{R}^2=\mathbb{R}\times\mathbb{R}.
+$$
+
+The signs of the coordinates determine the quadrant containing a point, provided neither coordinate is zero.
+
+| Quadrant | Sign of $x$ | Sign of $y$ |
+| --- | --- | --- |
+| I | Positive | Positive |
+| II | Negative | Positive |
+| III | Negative | Negative |
+| IV | Positive | Negative |
+
+A point lies on the $x$-axis precisely when $y=0$, and on the $y$-axis precisely when $x=0$.
+
+Reflections can be expressed as transformations of coordinates.
+
+$$
+\begin{aligned}
+(x,y)&\longmapsto(x,-y),\\
+(x,y)&\longmapsto(-x,y),\\
+(x,y)&\longmapsto(-x,-y).
+\end{aligned}
+$$
+
+These represent reflection across the $x$-axis, reflection across the $y$-axis, and reflection through the origin, respectively.
+
+For two points
+
+$$
+P=(x_1,y_1),\qquad Q=(x_2,y_2),
+$$
+
+the coordinate changes from $P$ to $Q$ are
+
+$$
+\Delta x=x_2-x_1
+$$
+
+and
+
+$$
+\Delta y=y_2-y_1.
+$$
+
+These changes will be particularly important in our study of linear functions.
+
+See [The Cartesian Coordinate System](../cartesian-coordinate-system/).
+
+## Relations and Functions
+
+For sets $A$ and $B$, their Cartesian product is
+
+$$
+A\times B=\{(a,b):a\in A,\ b\in B\}.
+$$
+
+A relation from $A$ to $B$ is any subset of this product.
+
+$$
+R\subseteq A\times B.
+$$
+
+A function is a special kind of relation.
+
+A function
+
+$$
+f:A\longrightarrow B
+$$
+
+assigns exactly one element of $B$ to every element of $A$.
+
+This definition imposes two conditions:
+
+1. Every element of $A$ must have an output.
+2. No element of $A$ may have more than one output.
+
+Different inputs may share the same output.
+
+The graph of a real-valued function of a real variable is
+
+$$
+G_f=\{(x,f(x)):x\in\operatorname{Dom}(f)\}.
+$$
+
+The vertical line test follows from the uniqueness requirement. A relation represents a function on its set of first coordinates precisely when every vertical line intersects its graph at most once.
+
+See [Relations and Ordered Pairs](../relations-and-ordered-pairs/) and [Functions](../functions/).
+
+## Function Notation
+
+The notation $f(x)$ represents the output assigned by the function $f$ to the input $x$.
+
+For example, if
+
+$$
+f(x)=3x-2,
+$$
+
+then
+
+$$
+f(4)=10.
+$$
+
+An input can also be an algebraic expression.
+
+$$
+\begin{aligned}
+f(a+h)
+&=3(a+h)-2\\
+&=3a+3h-2.
+\end{aligned}
+$$
+
+Function evaluation is different from solving an equation involving a function.
+
+Evaluation determines an output from a given input.
+
+Solving
+
+$$
+f(x)=c
+$$
+
+determines every permissible input producing the specified output $c$.
+
+The latter process may have zero, one, or several solutions.
+
+<MathBlock type="example" id="evaluation-and-equations-review" title="Evaluating and Solving">
+
+Let
+
+$$
+f(x)=|x-3|+1.
+$$
+
+Evaluating at five gives
+
+$$
+f(5)=|5-3|+1=3.
+$$
+
+To determine every input producing the output three, we solve
+
+$$
+|x-3|+1=3.
+$$
+
+Thus,
+
+$$
+|x-3|=2,
+$$
+
+which gives
+
+$$
+x=1\quad\text{or}\quad x=5.
+$$
+
+Although evaluation produces a unique output, reversing the process produces two possible inputs.
+
+</MathBlock>
+
+See [Function Notation and Evaluation](../function-notation-and-evaluation/).
+
+## Domain, Codomain, and Range
+
+For a function
+
+$$
+f:A\longrightarrow B,
+$$
+
+the domain is the set $A$ of permissible inputs, while the codomain is the specified set $B$ containing its outputs.
+
+The range is the set of outputs actually attained.
+
+$$
+\operatorname{Ran}(f)
+=
+\{f(x):x\in A\}.
+$$
+
+Consequently,
+
+$$
+\operatorname{Ran}(f)\subseteq B.
+$$
+
+When a real-valued expression is given without an explicitly specified domain, we generally consider its natural domain.
+
+| Expression | Natural domain condition |
+| --- | --- |
+| $ax+b$ | All real numbers |
+| $\lvert x-a\rvert$ | All real numbers |
+| $\frac{1}{x-a}$ | $x\neq a$ |
+| $\sqrt{x-a}$ | $x\geq a$ |
+| $\sqrt{a-x}$ | $x\leq a$ |
+
+If several restrictions apply, all of them must be satisfied simultaneously.
+
+<MathBlock type="example" id="domain-review-example" title="Combining Domain Restrictions">
+
+Determine the natural domain of
+
+$$
+f(x)=\frac{\sqrt{2x+4}}{x-3}.
+$$
+
+The square root requires
+
+$$
+2x+4\geq0,
+$$
+
+so $x\geq-2$.
+
+The denominator requires
+
+$$
+x\neq3.
+$$
+
+Intersecting these restrictions gives
+
+$$
+\operatorname{Dom}(f)
+=
+[-2,3)\cup(3,\infty).
+$$
+
+</MathBlock>
+
+Graphically, the domain consists of the horizontal coordinates occupied by a function's graph, while the range consists of its vertical coordinates.
+
+A function's domain may be restricted by the context of a mathematical model, even when its defining expression is algebraically valid for additional inputs.
+
+See [Domain and Range](../domain-and-range/).
+
+## Graphs and Intercepts
+
+The graph of a function is the collection of all points of the form
+
+$$
+(x,f(x)).
+$$
+
+A table of values represents a finite sample of such points, but ordinarily does not determine the entire graph.
+
+A zero of a function is an input $a$ for which
+
+$$
+f(a)=0.
+$$
+
+The corresponding $x$-intercept is $(a,0)$.
+
+If zero belongs to the domain of a function, its unique $y$-intercept is
+
+$$
+(0,f(0)).
+$$
+
+The sign of a function describes the location of its graph relative to the horizontal axis.
+
+$$
+\begin{aligned}
+f(x)>0&\quad\Longleftrightarrow\quad
+\text{the graph lies above the axis},\\
+f(x)<0&\quad\Longleftrightarrow\quad
+\text{the graph lies below the axis}.
+\end{aligned}
+$$
+
+These comparisons connect the study of functions with equations and inequalities.
+
+<Desmos
+    height={430}
+    description="Reviewing the important features of an absolute value function"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=1",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "b",
+            latex: "b=-2",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "function",
+            latex: "f(x)=\\left|x-a\\right|+b",
+            color: "#2d70b3",
+            lineWidth: 3
+        },
+        {
+            id: "vertex",
+            latex: "(a,b)",
+            color: "#6042a6",
+            pointSize: 12,
+            showLabel: true
+        },
+        {
+            id: "left-zero",
+            latex: "(a+b,0)\\left\\{b\\le0\\right\\}",
+            color: "#388c46",
+            pointSize: 11,
+            showLabel: true
+        },
+        {
+            id: "right-zero",
+            latex: "(a-b,0)\\left\\{b\\le0\\right\\}",
+            color: "#388c46",
+            pointSize: 11,
+            showLabel: true
+        },
+        {
+            id: "y-intercept",
+            latex: "(0,f(0))",
+            color: "#c74440",
+            pointSize: 11,
+            showLabel: true
+        },
+        {
+            id: "range",
+            latex: "x=0\\left\\{y\\ge b\\right\\}",
+            color: "#888888",
+            lineWidth: 4,
+            lineOpacity: 0.35
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -8,
+        right: 8,
+        bottom: -5,
+        top: 9
+    }}
+    caption="Figure 4.10.1. The vertex, range, and intercepts of a movable absolute value function."
+/>
+
+For the function
+
+$$
+f(x)=|x-a|+b,
+$$
+
+the domain is $\mathbb{R}$ and the range is $[b,\infty)$.
+
+Its minimum occurs at the input $a$ and has value $b$.
+
+Its zeros satisfy
+
+$$
+|x-a|=-b.
+$$
+
+Thus, the number of zeros is determined by the sign of $b$.
+
+If $b<0$, there are two zeros, $a+b$ and $a-b$.
+
+If $b=0$, there is one zero, $a$.
+
+If $b>0$, there are no zeros.
+
+See [Graphs of Functions](../graphs-of-functions/) and [Intercepts and Zeros](../intercepts-and-zeros/).
+
+## Increasing and Decreasing Behavior
+
+Let $I$ be an interval contained in the domain of a function.
+
+For every pair of inputs $x_1<x_2$ belonging to $I$, the behavior of the function can be classified by comparing their outputs.
+
+| Behavior | Required comparison |
+| --- | --- |
+| Strictly increasing | $f(x_1)<f(x_2)$ |
+| Strictly decreasing | $f(x_1)>f(x_2)$ |
+| Constant | $f(x_1)=f(x_2)$ |
+| Nondecreasing | $f(x_1)\leq f(x_2)$ |
+| Nonincreasing | $f(x_1)\geq f(x_2)$ |
+
+These conditions must hold for every pair of ordered inputs in the specified interval.
+
+The sign of a function is distinct from its increasing or decreasing behavior.
+
+A function may be increasing while remaining negative, or decreasing while remaining positive.
+
+For a function of the form
+
+$$
+f(x)=mx+b,
+$$
+
+the sign of $m$ completely determines its behavior on the real numbers.
+
+$$
+\begin{cases}
+m>0,&\text{strictly increasing},\\
+m<0,&\text{strictly decreasing},\\
+m=0,&\text{constant}.
+\end{cases}
+$$
+
+An absolute minimum is an attained output that is no greater than any other output.
+
+An absolute maximum is an attained output that is no less than any other output.
+
+<MathBlock type="example" id="monotonicity-review" title="Analyzing an Absolute Value Function">
+
+Consider
+
+$$
+f(x)=3-|x-2|.
+$$
+
+The function increases on $(-\infty,2]$ and decreases on $[2,\infty)$.
+
+It attains its maximum at $x=2$.
+
+$$
+f(2)=3.
+$$
+
+Therefore,
+
+$$
+\operatorname{Ran}(f)=(-\infty,3].
+$$
+
+Its zeros satisfy
+
+$$
+3-|x-2|=0.
+$$
+
+Solving gives $x=-1$ or $x=5$.
+
+Its $y$-intercept is
+
+$$
+(0,f(0))=(0,1).
+$$
+
+</MathBlock>
+
+See [Increasing, Decreasing, and Constant Functions](../increasing-decreasing-and-constant-functions/).
+
+## Piecewise-Defined Functions
+
+A piecewise-defined function uses different expressions on different portions of its domain.
+
+For example,
+
+$$
+f(x)=
+\begin{cases}
+x+2,&x<0,\\
+x^2,&x\geq0.
+\end{cases}
+$$
+
+To evaluate a piecewise-defined function, we select the expression corresponding to the specified input.
+
+The conditions must assign exactly one output to every input in the domain.
+
+Overlapping conditions are allowed only if the corresponding expressions agree on the overlap.
+
+Absolute value is an important example.
+
+$$
+|x|=
+\begin{cases}
+-x,&x<0,\\
+x,&x\geq0.
+\end{cases}
+$$
+
+For equations or inequalities involving a piecewise function, each piece is solved separately, and its solution set must be intersected with the condition defining that piece.
+
+<Desmos
+    height={410}
+    description="Reviewing the boundary between two pieces"
+    expressions={[
+        {
+            id: "k",
+            latex: "k=2",
+            sliderBounds: {
+                min: "-3",
+                max: "5",
+                step: "0.25"
+            }
+        },
+        {
+            id: "first",
+            latex: "y=x+2\\left\\{x<0\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 3
+        },
+        {
+            id: "second",
+            latex: "y=x^2+k\\left\\{x\\ge0\\right\\}",
+            color: "#c74440",
+            lineWidth: 3
+        },
+        {
+            id: "excluded",
+            latex: "(0,2)",
+            color: "#2d70b3",
+            pointStyle: "OPEN",
+            pointSize: 12
+        },
+        {
+            id: "included",
+            latex: "(0,k)",
+            color: "#c74440",
+            dragMode: "Y",
+            pointSize: 12,
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 5,
+        bottom: -5,
+        top: 10
+    }}
+    caption="Figure 4.10.2. The included endpoint determines the output at the boundary."
+/>
+
+The graph's two pieces meet without a jump when $k=2$.
+
+For other values of $k$, the function still assigns exactly one output to each real input, even though its graph has a jump.
+
+See [Piecewise-Defined Functions](../piecewise-defined-functions/).
+
+## Cumulative Exercises
+
+<MathBlock type="exercise" id="coordinates-review" title="Coordinates and Reflections">
+
+Let
+
+$$
+P=(-3,4),\qquad Q=(2,-5).
+$$
+
+1. Identify the quadrant containing each point.
+2. Determine the coordinate changes from $P$ to $Q$.
+3. Reflect $P$ across the $x$-axis.
+4. Reflect $Q$ across the $y$-axis.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The point $P$ lies in Quadrant II, while $Q$ lies in Quadrant IV.
+
+The coordinate changes are
+
+$$
+\Delta x=2-(-3)=5
+$$
+
+and
+
+$$
+\Delta y=-5-4=-9.
+$$
+
+Reflecting $P$ across the horizontal axis gives $(-3,-4)$.
+
+Reflecting $Q$ across the vertical axis gives $(-2,-5)$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="relations-review" title="Relations and Functions">
+
+Let
+
+$$
+A=\{1,2,3\},\qquad B=\{4,5,6\}.
+$$
+
+Determine which relations define functions from $A$ to $B$.
+
+1. $\{(1,4),(2,5),(3,6)\}$
+2. $\{(1,4),(2,4),(3,4)\}$
+3. $\{(1,4),(1,5),(2,6),(3,4)\}$
+4. $\{(1,5),(3,6)\}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first and second relations define functions.
+
+Each input in $A$ has exactly one output in $B$.
+
+The third fails because input one has two outputs.
+
+The fourth fails because input two has no output.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="evaluation-review" title="Function Evaluation">
+
+Let
+
+$$
+f(x)=2x^2-3x+1.
+$$
+
+Evaluate or simplify:
+
+1. $f(0)$
+2. $f(2)$
+3. $f(-2)$
+4. $f(a)$
+5. $f(a+1)$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+f(0)&=1,\\
+f(2)&=8-6+1=3,\\
+f(-2)&=8+6+1=15,\\
+f(a)&=2a^2-3a+1.
+\end{aligned}
+$$
+
+For the final expression,
+
+$$
+\begin{aligned}
+f(a+1)
+&=2(a+1)^2-3(a+1)+1\\
+&=2a^2+4a+2-3a-3+1\\
+&=2a^2+a.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="domain-range-review" title="Domain and Range">
+
+Determine the natural domain and range of each function.
+
+1. $f(x)=3x-2$
+2. $g(x)=|x-4|+2$
+3. $h(x)=\sqrt{x+3}$
+4. $p(x)=\frac1{x-2}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first function has domain and range $\mathbb{R}$.
+
+The second function is defined for every real input and has minimum output two.
+
+$$
+\operatorname{Dom}(g)=\mathbb{R},
+\qquad
+\operatorname{Ran}(g)=[2,\infty).
+$$
+
+The third function requires $x+3\geq0$.
+
+Its outputs are precisely the nonnegative real numbers.
+
+$$
+\operatorname{Dom}(h)=[-3,\infty),
+$$
+
+$$
+\operatorname{Ran}(h)=[0,\infty).
+$$
+
+The fourth function excludes input two and can never produce an output of zero.
+
+Every nonzero output $y$ can be attained by choosing
+
+$$
+x=2+\frac1y.
+$$
+
+Therefore,
+
+$$
+\operatorname{Dom}(p)
+=
+(-\infty,2)\cup(2,\infty)
+$$
+
+and
+
+$$
+\operatorname{Ran}(p)
+=
+(-\infty,0)\cup(0,\infty).
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="intercepts-review" title="Intercepts">
+
+Determine all intercepts of the following functions.
+
+1. $f(x)=4x-12$
+2. $g(x)=|x+2|-5$
+3. $h(x)=x^2-9$
+4. $p(x)=x^2+4$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first function has intercepts $(3,0)$ and $(0,-12)$.
+
+The second function satisfies
+
+$$
+|x+2|=5
+$$
+
+at $x=-7$ and $x=3$.
+
+Its intercepts are $(-7,0)$, $(3,0)$, and $(0,-3)$.
+
+The third function has zeros at negative three and three.
+
+Its intercepts are $(-3,0)$, $(3,0)$, and $(0,-9)$.
+
+The fourth function has no real zeros and has $y$-intercept $(0,4)$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="monotonicity-review-practice" title="Increasing and Decreasing Intervals">
+
+Determine the increasing and decreasing intervals and any absolute maximum or minimum of
+
+$$
+f(x)=|x+3|-2.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The function decreases on $(-\infty,-3]$ and increases on $[-3,\infty)$.
+
+The minimum occurs at $x=-3$.
+
+$$
+f(-3)=-2.
+$$
+
+There is no absolute maximum.
+
+Its range is $[-2,\infty)$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="piecewise-review" title="Evaluating a Piecewise Function">
+
+Let
+
+$$
+f(x)=
+\begin{cases}
+x+3,&x<-1,\\
+2,&-1\leq x\leq2,\\
+x-1,&x>2.
+\end{cases}
+$$
+
+Evaluate
+
+$$
+f(-4),\quad f(-1),\quad f(0),\quad f(2),\quad f(5).
+$$
+
+Determine the domain.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+f(-4)&=-1,\\
+f(-1)&=2,\\
+f(0)&=2,\\
+f(2)&=2,\\
+f(5)&=4.
+\end{aligned}
+$$
+
+The three conditions together cover the entire real number line.
+
+Therefore,
+
+$$
+\operatorname{Dom}(f)=\mathbb{R}.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="piecewise-solving-review" title="Solving Piecewise Equations">
+
+Let
+
+$$
+f(x)=
+\begin{cases}
+-x+1,&x<0,\\
+2x+1,&x\geq0.
+\end{cases}
+$$
+
+Determine every input satisfying $f(x)=5$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+For the first piece,
+
+$$
+-x+1=5,
+$$
+
+so $x=-4$.
+
+This satisfies the condition $x<0$.
+
+For the second piece,
+
+$$
+2x+1=5,
+$$
+
+so $x=2$.
+
+This satisfies the condition $x\geq0$.
+
+Therefore, the solution set is
+
+$$
+S=\{-4,2\}.
+$$
+
+</details>
+
+</MathBlock>
+
+## Applications
+
+<MathBlock type="exercise" id="volume-model-review" title="A Changing Volume">
+
+A tank initially contains sixty liters of water and drains at four liters per minute.
+
+Its volume is modeled by
+
+$$
+V(t)=60-4t.
+$$
+
+1. Determine an appropriate domain.
+2. Determine the range.
+3. Find the intercepts.
+4. Determine whether the function is increasing or decreasing.
+5. Determine when the tank contains at most twenty liters.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The tank becomes empty when
+
+$$
+60-4t=0.
+$$
+
+Thus, $t=15$.
+
+The contextual domain is
+
+$$
+[0,15],
+$$
+
+and the range is
+
+$$
+[0,60].
+$$
+
+The intercepts are $(0,60)$ and $(15,0)$.
+
+The function is strictly decreasing.
+
+For the final condition,
+
+$$
+60-4t\leq20.
+$$
+
+Subtracting sixty and dividing by negative four gives
+
+$$
+t\geq10.
+$$
+
+Intersecting this condition with the contextual domain gives
+
+$$
+t\in[10,15].
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="temperature-model-review" title="Temperature Deviation">
+
+A laboratory instrument has a target operating temperature of twenty-five degrees Celsius.
+
+Define the absolute temperature deviation by
+
+$$
+D(T)=|T-25|.
+$$
+
+1. Evaluate $D(22)$ and $D(28)$.
+2. Determine the zero of $D$.
+3. Find its increasing and decreasing intervals over real inputs.
+4. Determine the temperatures whose deviation is at most two degrees.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+D(22)=3,\qquad D(28)=3.
+$$
+
+The zero is $T=25$.
+
+The function decreases on $(-\infty,25]$ and increases on $[25,\infty)$.
+
+The tolerance condition is
+
+$$
+|T-25|\leq2.
+$$
+
+Therefore,
+
+$$
+23\leq T\leq27.
+$$
+
+The permissible temperature interval is $[23,27]$ degrees Celsius.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="piecewise-application-review" title="A Tiered Payment Model">
+
+An employee earns twenty dollars per hour for the first forty hours worked in a week.
+
+Additional hours are paid at thirty dollars per hour.
+
+Construct a piecewise function describing weekly earnings.
+
+Determine the earnings for thirty-five and forty-six hours, and find how many hours must be worked to earn 1040 dollars.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $h$ represent the number of hours worked.
+
+The first forty hours produce earnings of
+
+$$
+20(40)=800.
+$$
+
+Therefore,
+
+$$
+E(h)=
+\begin{cases}
+20h,&0\leq h\leq40,\\
+800+30(h-40),&h>40.
+\end{cases}
+$$
+
+For thirty-five hours,
+
+$$
+E(35)=700.
+$$
+
+For forty-six hours,
+
+$$
+E(46)=800+30(6)=980.
+$$
+
+Since 1040 dollars exceeds the earnings for forty hours, we use the second expression.
+
+$$
+800+30(h-40)=1040.
+$$
+
+Solving,
+
+$$
+h-40=8,
+$$
+
+so
+
+$$
+h=48.
+$$
+
+</details>
+
+</MathBlock>
+
+## Challenge Problems
+
+<MathBlock type="exercise" id="absolute-function-analysis" title="Complete Analysis of a Function">
+
+Consider
+
+$$
+f(x)=2|x-3|-4.
+$$
+
+Determine:
+
+1. The domain and range.
+2. All intercepts.
+3. The increasing and decreasing intervals.
+4. The absolute minimum.
+5. Every input satisfying $f(x)\leq0$.
+6. An equivalent piecewise definition.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The domain is $\mathbb{R}$.
+
+Since absolute value is nonnegative,
+
+$$
+f(x)\geq-4.
+$$
+
+The minimum value negative four is attained at $x=3$.
+
+The range is therefore
+
+$$
+[-4,\infty).
+$$
+
+To find the zeros, solve
+
+$$
+2|x-3|-4=0.
+$$
+
+This gives
+
+$$
+|x-3|=2,
+$$
+
+so $x=1$ or $x=5$.
+
+The $x$-intercepts are $(1,0)$ and $(5,0)$.
+
+The $y$-intercept is
+
+$$
+(0,f(0))=(0,2).
+$$
+
+The function decreases on $(-\infty,3]$ and increases on $[3,\infty)$.
+
+For the inequality,
+
+$$
+2|x-3|-4\leq0
+$$
+
+is equivalent to
+
+$$
+|x-3|\leq2.
+$$
+
+Thus,
+
+$$
+1\leq x\leq5.
+$$
+
+For $x<3$, we have $|x-3|=3-x$.
+
+For $x\geq3$, we have $|x-3|=x-3$.
+
+Consequently,
+
+$$
+f(x)=
+\begin{cases}
+2-2x,&x<3,\\
+2x-10,&x\geq3.
+\end{cases}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="matching-piecewise-review" title="Constructing a Piecewise Function">
+
+Consider
+
+$$
+f(x)=
+\begin{cases}
+3x+2,&x<4,\\
+2x+k,&x\geq4.
+\end{cases}
+$$
+
+Determine $k$ so that the two pieces meet at the boundary.
+
+For that value of $k$, determine the domain, range, and increasing or decreasing behavior of the resulting function.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first expression approaches
+
+$$
+3(4)+2=14
+$$
+
+at the boundary.
+
+The second expression has value
+
+$$
+2(4)+k=8+k.
+$$
+
+Requiring the pieces to meet gives
+
+$$
+8+k=14,
+$$
+
+so $k=6$.
+
+The resulting function is
+
+$$
+f(x)=
+\begin{cases}
+3x+2,&x<4,\\
+2x+6,&x\geq4.
+\end{cases}
+$$
+
+Both pieces are strictly increasing and meet at the boundary without a jump.
+
+Every output from the first piece is less than fourteen, and every output from the second piece is at least fourteen.
+
+Therefore, the function is strictly increasing on $\mathbb{R}$.
+
+Its domain and range are both $\mathbb{R}$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="function-equality-proof" title="Equality of Linear Functions">
+
+Suppose
+
+$$
+f(x)=ax+b
+$$
+
+and
+
+$$
+g(x)=cx+d
+$$
+
+agree at two distinct inputs $x_1$ and $x_2$.
+
+Show that they agree at every real input.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Since the functions agree at both inputs,
+
+$$
+ax_1+b=cx_1+d
+$$
+
+and
+
+$$
+ax_2+b=cx_2+d.
+$$
+
+Subtracting the first equation from the second gives
+
+$$
+a(x_2-x_1)=c(x_2-x_1).
+$$
+
+Since the inputs are distinct,
+
+$$
+x_2-x_1\neq0.
+$$
+
+Dividing by this nonzero quantity gives
+
+$$
+a=c.
+$$
+
+Substituting into either original equation then gives
+
+$$
+b=d.
+$$
+
+Consequently,
+
+$$
+f(x)=ax+b=cx+d=g(x)
+$$
+
+for every real number $x$.
+
+Thus, two distinct input-output pairs uniquely determine a function of the form $mx+b$, provided their first coordinates are different.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "4.9. Piecewise-Defined Functions",
+        path: "/mathematics/algebra-1/04-relations-and-functions/piecewise-defined-functions/"
+    }}
+/>
+
+</NotesLayout>

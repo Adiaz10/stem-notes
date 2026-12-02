@@ -1,26 +1,71 @@
 
 ---
+import {
+    coursePath as algebraCoursePath,
+    getLessonNavigation,
+    normalizePath
+} from '../data/algebra-1';
+
+interface LessonLink {
+    title: string;
+    path: string;
+}
+
 interface Props {
     course: string;
     coursePath: string;
-    previous?: {
-        title: string;
-        path: string;
-    };
-    next?: {
-        title: string;
-        path: string;
-    };
+    previous?: LessonLink;
+    next?: LessonLink;
 }
 
-const { course, coursePath, previous, next } = Astro.props;
+const {
+    course,
+    coursePath,
+    previous: manualPrevious,
+    next: manualNext
+} = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Remove the GitHub Pages base path from the current URL.
+let currentPath = Astro.url.pathname;
+
+if (
+    base &&
+    (
+        currentPath === base ||
+        currentPath.startsWith(`${base}/`)
+    )
+) {
+    currentPath = currentPath.slice(base.length);
+}
+
+// Determine whether this lesson belongs to Algebra I.
+const isAlgebraOne =
+    normalizePath(coursePath) ===
+    normalizePath(algebraCoursePath);
+
+// Algebra I uses automatic navigation.
+// Other courses can continue using manual navigation.
+const navigation = isAlgebraOne
+    ? getLessonNavigation(currentPath)
+    : {
+        previous: manualPrevious,
+        next: manualNext
+    };
+
+const { previous, next } = navigation;
 ---
 
-<nav class="lesson-navigation" aria-label="Lesson navigation">
+<nav
+class="lesson-navigation"
+aria-label="Lesson navigation"
+>
 
-    <a class="return-to-course" href={`${base}${coursePath}`}>
+    <a
+    class="return-to-course"
+    href={`${base}${coursePath}`}
+    >
         Return to {course}
     </a>
 

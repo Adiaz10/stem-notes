@@ -1,0 +1,524 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="The Cartesian Coordinate System">
+
+<TableOfContents />
+
+# 4.1. The Cartesian Coordinate System
+
+Until now, most of our geometric interpretations of algebra have taken place on the real number line.
+
+Every real number corresponds to a unique point on that line, and every point on the line corresponds to a unique real number.
+
+But suppose we want to describe the location of an object moving across a flat surface. A single number is no longer sufficient. We need a way of describing both its horizontal and vertical positions.
+
+We can accomplish this by introducing a second number line perpendicular to the first.
+
+<MathBlock type="definition" id="cartesian-coordinate-system" title="Cartesian Coordinate System">
+
+The **Cartesian coordinate system** consists of two perpendicular real number lines intersecting at their respective zeros.
+
+The horizontal number line is called the $x$-axis, and the vertical number line is called the $y$-axis.
+
+Their point of intersection is called the origin.
+
+The resulting plane is called the Cartesian plane, or coordinate plane.
+
+</MathBlock>
+
+A point in the plane is described by specifying its position relative to both axes.
+
+<MathBlock type="definition" id="ordered-pair" title="Ordered Pair">
+
+An ordered pair is an expression of the form
+
+$$
+(x,y),
+$$
+
+where the order of the two entries matters.
+
+In the Cartesian plane, $x$ is the horizontal coordinate and $y$ is the vertical coordinate.
+
+The set of all ordered pairs of real numbers is denoted by
+
+$$
+\mathbb{R}^2.
+$$
+
+</MathBlock>
+
+The notation $\mathbb{R}^2$ can be understood as the collection of all possible choices of two real numbers.
+
+More explicitly,
+
+$$
+\mathbb{R}^2
+=
+\{(x,y):x\in\mathbb{R},\ y\in\mathbb{R}\}.
+$$
+
+Consider the point $(3,2)$. Starting at the origin, we move three units to the right and two units upward.
+
+<Desmos
+    height={400}
+    description="Exploring the coordinates of a point"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=3"
+        },
+        {
+            id: "b",
+            latex: "b=2"
+        },
+        {
+            id: "horizontal",
+            latex: "(ta,0)",
+            parametricDomain: { min: "0", max: "1" },
+            color: "#2d70b3",
+            lineWidth: 4
+        },
+        {
+            id: "vertical",
+            latex: "(a,tb)",
+            parametricDomain: { min: "0", max: "1" },
+            color: "#c74440",
+            lineWidth: 4
+        },
+        {
+            id: "projection",
+            latex: "(ta,b)",
+            parametricDomain: { min: "0", max: "1" },
+            color: "#888888",
+            lineOpacity: 0.4
+        },
+        {
+            id: "point",
+            latex: "(a,b)",
+            color: "#388c46",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        xAxisStep: 1,
+        yAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -5,
+        top: 5
+    }}
+    caption="Figure 4.1.1. Horizontal and vertical coordinates determine the location of a point."
+/>
+
+Drag the green point around the plane.
+
+Notice that the horizontal and vertical coordinates can vary independently. Moving horizontally changes the first coordinate, while moving vertically changes the second.
+
+<MathBlock type="exercise" id="coordinate-directions" title="Interpreting Coordinates">
+
+Describe how to reach each point starting at the origin.
+
+1. $(4,3)$
+2. $(-2,5)$
+3. $(-3,-4)$
+4. $(2,-1)$
+5. $(0,6)$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. Move four units right and three units up.
+2. Move two units left and five units up.
+3. Move three units left and four units down.
+4. Move two units right and one unit down.
+5. Move six units up without moving horizontally.
+
+</details>
+
+</MathBlock>
+
+## Quadrants
+
+The coordinate axes divide the plane into four regions.
+
+<MathBlock type="definition" id="quadrants" title="Quadrants">
+
+The four regions determined by the coordinate axes are called quadrants.
+
+They are numbered counterclockwise, beginning with the upper-right region.
+
+| Quadrant | Conditions |
+| --- | --- |
+| I | $x>0,\ y>0$ |
+| II | $x<0,\ y>0$ |
+| III | $x<0,\ y<0$ |
+| IV | $x>0,\ y<0$ |
+
+Points lying on either coordinate axis do not belong to any quadrant.
+
+</MathBlock>
+
+<Desmos
+    height={400}
+    description="The four quadrants of the Cartesian plane"
+    expressions={[
+        {
+            id: "first",
+            latex: "y>0\\left\\{x>0\\right\\}",
+            color: "#2d70b3",
+            fillOpacity: 0.12
+        },
+        {
+            id: "second",
+            latex: "y>0\\left\\{x<0\\right\\}",
+            color: "#388c46",
+            fillOpacity: 0.12
+        },
+        {
+            id: "third",
+            latex: "y<0\\left\\{x<0\\right\\}",
+            color: "#6042a6",
+            fillOpacity: 0.12
+        },
+        {
+            id: "fourth",
+            latex: "y<0\\left\\{x>0\\right\\}",
+            color: "#c74440",
+            fillOpacity: 0.12
+        },
+        {
+            id: "label-one",
+            latex: "(3,3)",
+            pointOpacity: 0,
+            showLabel: true,
+            label: "Quadrant I"
+        },
+        {
+            id: "label-two",
+            latex: "(-3,3)",
+            pointOpacity: 0,
+            showLabel: true,
+            label: "Quadrant II"
+        },
+        {
+            id: "label-three",
+            latex: "(-3,-3)",
+            pointOpacity: 0,
+            showLabel: true,
+            label: "Quadrant III"
+        },
+        {
+            id: "label-four",
+            latex: "(3,-3)",
+            pointOpacity: 0,
+            showLabel: true,
+            label: "Quadrant IV"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -6,
+        top: 6
+    }}
+    caption="Figure 4.1.2. The quadrants are numbered counterclockwise."
+/>
+
+Every point not lying on an axis belongs to exactly one quadrant.
+
+The $x$-axis consists of all points whose vertical coordinate is zero.
+
+$$
+\{(x,0):x\in\mathbb{R}\}.
+$$
+
+Similarly, the $y$-axis consists of all points whose horizontal coordinate is zero.
+
+$$
+\{(0,y):y\in\mathbb{R}\}.
+$$
+
+Their only common point is the origin, $(0,0)$.
+
+<MathBlock type="exercise" id="classifying-points" title="Classifying Points">
+
+Determine the quadrant or axis containing each point.
+
+1. $(-4,2)$
+2. $(5,-3)$
+3. $(0,-7)$
+4. $(-2,-6)$
+5. $(8,0)$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The points lie in Quadrant II, Quadrant IV, the $y$-axis, Quadrant III, and the $x$-axis, respectively.
+
+</details>
+
+</MathBlock>
+
+## Reflections in the Coordinate Plane
+
+Recall that negating a real number reflects its position across the origin of the number line.
+
+In two dimensions, we can independently negate either coordinate.
+
+Consider the point $(a,b)$.
+
+Negating its horizontal coordinate produces $(-a,b)$. Its height remains unchanged, but its horizontal position is reflected across the $y$-axis.
+
+Negating its vertical coordinate produces $(a,-b)$, reflecting the point across the $x$-axis.
+
+<Desmos
+    height={410}
+    description="Reflections of a movable point"
+    expressions={[
+        { id: "a", latex: "a=3" },
+        { id: "b", latex: "b=2" },
+        {
+            id: "original",
+            latex: "(a,b)",
+            color: "#2d70b3",
+            showLabel: true,
+            label: "Original"
+        },
+        {
+            id: "reflect-x",
+            latex: "(a,-b)",
+            color: "#c74440",
+            showLabel: true,
+            label: "Across x-axis"
+        },
+        {
+            id: "reflect-y",
+            latex: "(-a,b)",
+            color: "#388c46",
+            showLabel: true,
+            label: "Across y-axis"
+        },
+        {
+            id: "reflect-origin",
+            latex: "(-a,-b)",
+            color: "#6042a6",
+            showLabel: true,
+            label: "Across origin"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -7,
+        right: 7,
+        bottom: -6,
+        top: 6
+    }}
+    caption="Figure 4.1.3. Negating coordinates produces reflections."
+/>
+
+Drag the original blue point and observe how the three reflected points respond.
+
+<MathBlock type="proposition" id="coordinate-reflections" title="Coordinate Reflections">
+
+For a point $(x,y)$, the following transformations produce reflections.
+
+$$
+\begin{aligned}
+(x,y)&\longmapsto(x,-y)
+&&\text{across the }x\text{-axis},\\
+(x,y)&\longmapsto(-x,y)
+&&\text{across the }y\text{-axis},\\
+(x,y)&\longmapsto(-x,-y)
+&&\text{through the origin}.
+\end{aligned}
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="reflection-practice" title="Reflecting Points">
+
+Determine the three reflections of $(-4,3)$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Reflecting across the $x$-axis gives $(-4,-3)$.
+
+Reflecting across the $y$-axis gives $(4,3)$.
+
+Reflecting through the origin gives $(4,-3)$.
+
+</details>
+
+</MathBlock>
+
+## Horizontal and Vertical Separation
+
+We can use coordinates to describe the displacement between two points.
+
+Suppose
+
+$$
+P=(x_1,y_1)
+$$
+
+and
+
+$$
+Q=(x_2,y_2).
+$$
+
+Moving from $P$ to $Q$ requires a horizontal change of
+
+$$
+\Delta x=x_2-x_1
+$$
+
+and a vertical change of
+
+$$
+\Delta y=y_2-y_1.
+$$
+
+The Greek letter $\Delta$, pronounced delta, indicates a change in a quantity.
+
+These changes may be positive, negative, or zero.
+
+<MathBlock type="example" id="coordinate-displacement" title="Changes in Coordinates">
+
+Let $P=(-2,4)$ and $Q=(5,-1)$.
+
+The horizontal change is
+
+$$
+\Delta x=5-(-2)=7.
+$$
+
+The vertical change is
+
+$$
+\Delta y=-1-4=-5.
+$$
+
+Thus, moving from $P$ to $Q$ requires traveling seven units right and five units down.
+
+</MathBlock>
+
+The corresponding horizontal and vertical separations are $|\Delta x|$ and $|\Delta y|$.
+
+These two separations are not generally equal to the direct distance between the points.
+
+## Additional Practice
+
+<MathBlock type="exercise" id="ordered-pair-equality" title="Equality of Ordered Pairs">
+
+Suppose
+
+$$
+(2a,b+1)=(8,-3).
+$$
+
+Determine $a$ and $b$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Two ordered pairs are equal precisely when their corresponding coordinates are equal.
+
+Therefore,
+
+$$
+2a=8
+$$
+
+and
+
+$$
+b+1=-3.
+$$
+
+Hence,
+
+$$
+a=4,\qquad b=-4.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="rectangle-coordinates" title="Constructing a Rectangle">
+
+Three vertices of an axis-aligned rectangle are
+
+$$
+(-2,1),\quad(-2,5),\quad(4,5).
+$$
+
+Determine the fourth vertex, the width, the height, and the area.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The fourth vertex must have horizontal coordinate four and vertical coordinate one.
+
+Thus, it is $(4,1)$.
+
+The width is
+
+$$
+4-(-2)=6,
+$$
+
+and the height is
+
+$$
+5-1=4.
+$$
+
+The area is therefore
+
+$$
+A=6(4)=24.
+$$
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "3.8. Chapter Summary and Review",
+        path: "/mathematics/algebra-1/03-inequalities/chapter-3-review/"
+    }}
+    next={{
+        title: "4.2. Relations and Ordered Pairs",
+        path: "/mathematics/algebra-1/04-relations-and-functions/relations-and-ordered-pairs/"
+    }}
+/>
+
+</NotesLayout>

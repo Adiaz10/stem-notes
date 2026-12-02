@@ -1,0 +1,833 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Absolute Value Inequalities">
+
+<TableOfContents />
+
+# 3.6. Absolute Value Inequalities
+
+In the previous section, we were interested in numbers at a specified distance from a fixed point.
+
+For example,
+
+$$
+|x-2|=3
+$$
+
+describes the numbers whose distance from two is exactly three.
+
+But suppose we are interested in numbers whose distance from two is less than three.
+
+Instead of looking for two particular numbers, we're now looking for an entire interval.
+
+## Numbers Within a Given Distance
+
+<MathBlock type="exercise" id="exploring-distance-constraints" title="Exploring a Distance Constraint">
+
+Which of the following numbers are strictly less than three units away from two?
+
+$$
+-2,\qquad -1,\qquad 0,\qquad 2,\qquad 4,\qquad 5,\qquad 6.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Their respective distances from two are
+
+$$
+4,\quad3,\quad2,\quad0,\quad2,\quad3,\quad4.
+$$
+
+Only zero, two, and four have distances strictly less than three.
+
+The numbers negative one and five are exactly three units away, so they do not satisfy the strict inequality.
+
+</details>
+
+</MathBlock>
+
+The complete solution set consists of every real number between negative one and five, excluding both endpoints.
+
+$$
+|x-2|<3
+\quad\Longleftrightarrow\quad
+-1<x<5.
+$$
+
+Let's generalize this idea by allowing the center and the maximum distance to vary.
+
+<Desmos
+    height={280}
+    description="An interval determined by distance from a center"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=1",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "r",
+            latex: "r=2",
+            sliderBounds: {
+                min: "0.25",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "solution",
+            latex: "y=0\\left\\{\\left|x-a\\right|<r\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 6
+        },
+        {
+            id: "left",
+            latex: "(a-r,0)",
+            color: "#2d70b3",
+            pointStyle: "OPEN",
+            pointSize: 11,
+            showLabel: true,
+            label: "a - r"
+        },
+        {
+            id: "right",
+            latex: "(a+r,0)",
+            color: "#2d70b3",
+            pointStyle: "OPEN",
+            pointSize: 11,
+            showLabel: true,
+            label: "a + r"
+        },
+        {
+            id: "center",
+            latex: "(a,0)",
+            color: "#c74440",
+            dragMode: "X",
+            showLabel: true,
+            label: "a = ${a}"
+        },
+        {
+            id: "radius-control",
+            latex: "(r,-1.5)",
+            color: "#388c46",
+            dragMode: "X",
+            showLabel: true,
+            label: "r = ${r}"
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -7,
+        right: 7,
+        bottom: -3,
+        top: 3
+    }}
+    caption="Figure 3.6.1. The blue interval contains all points strictly within distance r of a."
+/>
+
+Changing $a$ translates the interval without changing its length.
+
+Changing $r$ expands or contracts the interval around its center.
+
+The endpoints are always $a-r$ and $a+r$, so the total length is
+
+$$
+(a+r)-(a-r)=2r.
+$$
+
+<MathBlock type="theorem" id="absolute-value-less-than" title="Absolute Value and Interior Intervals">
+
+For a real number $u$ and a positive real number $r$,
+
+$$
+|u|<r
+\quad\Longleftrightarrow\quad
+-r<u<r.
+$$
+
+Similarly,
+
+$$
+|u|\leq r
+\quad\Longleftrightarrow\quad
+-r\leq u\leq r.
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Suppose first that $|u|<r$.
+
+If $u\geq0$, then $|u|=u$. Consequently, $u<r$.
+
+Since $r>0$ and $u\geq0$, we also have $-r<u$.
+
+If $u<0$, then $|u|=-u$. Thus,
+
+$$
+-u<r.
+$$
+
+Multiplying by negative one gives $u>-r$. Since $u<0<r$, we again obtain
+
+$$
+-r<u<r.
+$$
+
+Conversely, suppose $-r<u<r$.
+
+If $u\geq0$, then $|u|=u<r$.
+
+If $u<0$, then $u>-r$, which implies $-u<r$. Therefore, $|u|<r$.
+
+The proof for non-strict inequalities is analogous.
+
+</MathBlock>
+
+The result gives us a particularly convenient method of solving absolute value inequalities.
+
+<MathBlock type="example" id="interior-inequality-example" title="An Interior Solution Set">
+
+Solve
+
+$$
+|2x-5|<7.
+$$
+
+The quantity $2x-5$ must lie strictly between negative seven and seven.
+
+$$
+-7<2x-5<7.
+$$
+
+Adding five gives
+
+$$
+-2<2x<12.
+$$
+
+Dividing by two,
+
+$$
+-1<x<6.
+$$
+
+Therefore,
+
+$$
+S=(-1,6).
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="interior-practice" title="Interior Intervals">
+
+Solve each inequality.
+
+1. $|x-4|\leq3$
+2. $|3x+2|<8$
+3. $|2-x|\leq5$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first inequality gives
+
+$$
+-3\leq x-4\leq3,
+$$
+
+so
+
+$$
+1\leq x\leq7.
+$$
+
+For the second,
+
+$$
+-8<3x+2<8,
+$$
+
+so
+
+$$
+-\frac{10}{3}<x<2.
+$$
+
+For the third,
+
+$$
+-5\leq2-x\leq5.
+$$
+
+Subtracting two and multiplying by negative one gives
+
+$$
+-3\leq x\leq7.
+$$
+
+The solution sets are
+
+$$
+[1,7],\qquad
+\left(-\frac{10}{3},2\right),\qquad
+[-3,7].
+$$
+
+</details>
+
+</MathBlock>
+
+## Numbers Outside a Given Distance
+
+What if we reverse the comparison?
+
+Consider
+
+$$
+|x-2|>3.
+$$
+
+We're now interested in all numbers more than three units away from two.
+
+The points between negative one and five are too close to the center. The permissible points lie outside this interval.
+
+<Desmos
+    height={280}
+    description="Numbers outside a specified distance from a center"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=1",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "r",
+            latex: "r=2",
+            sliderBounds: {
+                min: "0.25",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "left-ray",
+            latex: "y=0\\left\\{x<a-r\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 6
+        },
+        {
+            id: "right-ray",
+            latex: "y=0\\left\\{x>a+r\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 6
+        },
+        {
+            id: "left-boundary",
+            latex: "(a-r,0)",
+            color: "#2d70b3",
+            pointStyle: "OPEN",
+            pointSize: 11,
+            showLabel: true,
+            label: "a - r"
+        },
+        {
+            id: "right-boundary",
+            latex: "(a+r,0)",
+            color: "#2d70b3",
+            pointStyle: "OPEN",
+            pointSize: 11,
+            showLabel: true,
+            label: "a + r"
+        },
+        {
+            id: "center",
+            latex: "(a,0)",
+            color: "#c74440",
+            dragMode: "X",
+            showLabel: true,
+            label: "a = ${a}"
+        },
+        {
+            id: "radius-control",
+            latex: "(r,-1.5)",
+            color: "#388c46",
+            dragMode: "X",
+            showLabel: true,
+            label: "r = ${r}"
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -7,
+        right: 7,
+        bottom: -3,
+        top: 3
+    }}
+    caption="Figure 3.6.2. The solution set lies outside the central interval."
+/>
+
+There are now two disjoint parts of the solution set. A number may lie sufficiently far to the left or sufficiently far to the right.
+
+<MathBlock type="theorem" id="absolute-value-greater-than" title="Absolute Value and Exterior Intervals">
+
+For a real number $u$ and a positive real number $r$,
+
+$$
+|u|>r
+\quad\Longleftrightarrow\quad
+u<-r\text{ or }u>r.
+$$
+
+Similarly,
+
+$$
+|u|\geq r
+\quad\Longleftrightarrow\quad
+u\leq-r\text{ or }u\geq r.
+$$
+
+</MathBlock>
+
+One way to understand the first statement is to start from the result we already proved.
+
+The condition $|u|\leq r$ describes the closed interval $[-r,r]$.
+
+The condition $|u|>r$ describes every point not belonging to that interval.
+
+Consequently, its solution set consists of the two rays
+
+$$
+(-\infty,-r)\cup(r,\infty).
+$$
+
+<MathBlock type="example" id="exterior-inequality-example" title="An Exterior Solution Set">
+
+Solve
+
+$$
+|3x+1|\geq10.
+$$
+
+We require
+
+$$
+3x+1\leq-10
+$$
+
+or
+
+$$
+3x+1\geq10.
+$$
+
+Solving the two inequalities gives
+
+$$
+x\leq-\frac{11}{3}
+$$
+
+or
+
+$$
+x\geq3.
+$$
+
+Therefore,
+
+$$
+S=
+\left(-\infty,-\frac{11}{3}\right]
+\cup[3,\infty).
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="exterior-practice" title="Exterior Intervals">
+
+Solve each inequality.
+
+1. $|x-2|>4$
+2. $|2x+1|\geq5$
+3. $|4-x|>3$
+
+<details>
+
+<summary>Show Solution</summary>
+
+For the first,
+
+$$
+x-2<-4
+\quad\text{or}\quad
+x-2>4.
+$$
+
+Thus, $x<-2$ or $x>6$.
+
+For the second,
+
+$$
+2x+1\leq-5
+\quad\text{or}\quad
+2x+1\geq5.
+$$
+
+Thus, $x\leq-3$ or $x\geq2$.
+
+For the third,
+
+$$
+4-x<-3
+\quad\text{or}\quad
+4-x>3.
+$$
+
+Thus, $x>7$ or $x<1$.
+
+The solution sets are
+
+$$
+(-\infty,-2)\cup(6,\infty),
+$$
+
+$$
+(-\infty,-3]\cup[2,\infty),
+$$
+
+and
+
+$$
+(-\infty,1)\cup(7,\infty).
+$$
+
+</details>
+
+</MathBlock>
+
+## A Graphical Interpretation
+
+Both kinds of absolute value inequalities can be understood by comparing a V-shaped graph with a horizontal line.
+
+<Desmos
+    height={410}
+    description="Comparing an absolute value graph with a horizontal boundary"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=1",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "r",
+            latex: "r=2",
+            sliderBounds: {
+                min: "-2",
+                max: "5",
+                step: "0.25"
+            }
+        },
+        {
+            id: "absolute-graph",
+            latex: "y=\\left|x-a\\right|",
+            color: "#2d70b3"
+        },
+        {
+            id: "horizontal",
+            latex: "y=r",
+            color: "#c74440"
+        },
+        {
+            id: "interior",
+            latex: "y=-1\\left\\{\\left|x-a\\right|\\le r\\right\\}",
+            color: "#388c46",
+            lineWidth: 5
+        },
+        {
+            id: "exterior",
+            latex: "y=-2\\left\\{\\left|x-a\\right|>r\\right\\}",
+            color: "#fa7e19",
+            lineWidth: 5
+        },
+        {
+            id: "interior-left",
+            latex: "(a-r,-1)\\left\\{r\\ge0\\right\\}",
+            color: "#388c46"
+        },
+        {
+            id: "interior-right",
+            latex: "(a+r,-1)\\left\\{r\\ge0\\right\\}",
+            color: "#388c46"
+        },
+        {
+            id: "exterior-left",
+            latex: "(a-r,-2)\\left\\{r\\ge0\\right\\}",
+            color: "#fa7e19",
+            pointStyle: "OPEN"
+        },
+        {
+            id: "exterior-right",
+            latex: "(a+r,-2)\\left\\{r\\ge0\\right\\}",
+            color: "#fa7e19",
+            pointStyle: "OPEN"
+        },
+        {
+            id: "center",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X"
+        },
+        {
+            id: "control",
+            latex: "(0,r)",
+            color: "#c74440",
+            dragMode: "Y",
+            showLabel: true,
+            label: "r = ${r}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -8,
+        right: 8,
+        bottom: -4,
+        top: 9
+    }}
+    caption="Figure 3.6.3. Green represents the interior solution set, while orange represents the exterior solution set."
+/>
+
+The green solution set corresponds to the region where the absolute value graph is at or below the red line.
+
+The orange solution set corresponds to the region where it lies strictly above the red line.
+
+Together, these two solution sets cover every real number without overlapping.
+
+## Zero and Negative Bounds
+
+Our earlier theorems assumed that $r$ was positive. This restriction is important.
+
+What happens when we lower the red line in the preceding graph until $r=0$? What happens if we lower it further?
+
+Since an absolute value is always nonnegative, we obtain the following special cases.
+
+<MathBlock type="proposition" id="special-absolute-value-inequalities" title="Nonpositive Absolute Value Bounds">
+
+For real numbers $u$ and $r$, if $r<0$, then
+
+$$
+|u|<r
+$$
+
+and
+
+$$
+|u|\leq r
+$$
+
+are always false, while
+
+$$
+|u|>r
+$$
+
+and
+
+$$
+|u|\geq r
+$$
+
+are always true.
+
+When $r=0$,
+
+$$
+|u|\leq0
+\quad\Longleftrightarrow\quad
+u=0,
+$$
+
+and
+
+$$
+|u|>0
+\quad\Longleftrightarrow\quad
+u\neq0.
+$$
+
+Furthermore, $|u|<0$ is always false and $|u|\geq0$ is always true.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="special-bounds-practice" title="Special Solution Sets">
+
+Determine the solution sets.
+
+1. $|x-3|\leq0$
+2. $|x+2|>0$
+3. $|2x-1|<-4$
+4. $|x+7|\geq-2$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first inequality requires $x-3=0$, giving $\{3\}$.
+
+The second requires $x+2\neq0$, giving
+
+$$
+(-\infty,-2)\cup(-2,\infty).
+$$
+
+The third is impossible, giving $\varnothing$.
+
+The fourth is true for every real number, giving $\mathbb{R}$.
+
+</details>
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="isolating-inequalities" title="Isolating Absolute Value Expressions">
+
+Solve each inequality.
+
+1. $2|x-3|+1<9$
+2. $5-|x+2|\geq1$
+3. $3|2x-1|-4>8$
+
+<details>
+
+<summary>Show Solution</summary>
+
+For the first,
+
+$$
+|x-3|<4.
+$$
+
+Therefore, $-1<x<7$.
+
+For the second,
+
+$$
+-|x+2|\geq-4.
+$$
+
+Multiplying by negative one reverses the inequality.
+
+$$
+|x+2|\leq4.
+$$
+
+Thus, $-6\leq x\leq2$.
+
+For the third,
+
+$$
+|2x-1|>4.
+$$
+
+Therefore,
+
+$$
+2x-1<-4
+\quad\text{or}\quad
+2x-1>4.
+$$
+
+The solution set is
+
+$$
+\left(-\infty,-\frac32\right)
+\cup
+\left(\frac52,\infty\right).
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="constructing-distance-constraints" title="Constructing an Inequality">
+
+Write an absolute value inequality whose solution set is
+
+$$
+[-4,8].
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The center of the interval is
+
+$$
+a=\frac{-4+8}{2}=2.
+$$
+
+The distance from the center to either endpoint is
+
+$$
+r=\frac{8-(-4)}{2}=6.
+$$
+
+Since both endpoints are included, the desired inequality is
+
+$$
+|x-2|\leq6.
+$$
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "3.5. Absolute Value Equations",
+        path: "/mathematics/algebra-1/03-inequalities/absolute-value-equations/"
+    }}
+    next={{
+        title: "3.7. Applications of Inequalities",
+        path: "/mathematics/algebra-1/03-inequalities/applications-of-inequalities/"
+    }}
+/>
+
+</NotesLayout>

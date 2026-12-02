@@ -1,0 +1,567 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Inequalities and Solution Sets">
+
+<TableOfContents />
+
+# 3.1. Inequalities and Solution Sets
+
+Throughout the previous chapter, we were interested in determining when two expressions had the same value. But equality isn't always the relationship we're interested in.
+
+Suppose we have thirty dollars to spend, and each item we want to purchase costs four dollars. If $x$ represents the number of items purchased, then
+
+$$
+4x=30
+$$
+
+would describe a purchase that uses exactly thirty dollars.
+
+There's no reason we need to spend all our money, though. We might instead be interested in every purchase that costs no more than thirty dollars.
+
+We can express this relationship by writing
+
+$$
+4x\leq30.
+$$
+
+Rather than searching for a particular value of $x$, we're now looking for an entire collection of permissible values.
+
+## Inequalities
+
+<MathBlock type="definition" id="inequality" title="Inequality">
+
+An **inequality** is a mathematical statement comparing the relative values of two expressions.
+
+The four principal inequality symbols are
+
+| Symbol | Meaning |
+| --- | --- |
+| $<$ | Less than |
+| $>$ | Greater than |
+| $\leq$ | Less than or equal to |
+| $\geq$ | Greater than or equal to |
+
+Inequalities involving $<$ or $>$ are called strict inequalities.
+
+Inequalities involving $\leq$ or $\geq$ are called non-strict inequalities.
+
+</MathBlock>
+
+The difference between strict and non-strict inequalities is particularly important at the boundary between their solution sets.
+
+For instance, $x=3$ satisfies $x\leq3$, but it does not satisfy $x<3$.
+
+We can explore this distinction on the real number line.
+
+<MathBlock type="example" id="comparing-on-number-line" title="Comparing Real Numbers">
+
+The red point represents the fixed number two. Drag the blue point to change the value of $a$.
+
+<Desmos
+    height={220}
+    description="Comparing a variable number with a fixed number"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=-2",
+            sliderBounds: {
+                min: "-5",
+                max: "5",
+                step: "0.25"
+            }
+        },
+        {
+            id: "fixed",
+            latex: "(2,0)",
+            color: "#c74440",
+            showLabel: true,
+            label: "2"
+        },
+        {
+            id: "variable",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X",
+            showLabel: true,
+            label: "a = ${a}"
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -2,
+        top: 2
+    }}
+    caption="Figure 3.1.1. Order on the real number line."
+/>
+
+When the blue point lies to the left of the red point, $a<2$.
+
+When it lies to the right, $a>2$.
+
+If the points coincide, $a=2$.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="interpreting-inequalities" title="Interpreting Inequalities">
+
+Determine which of the following statements are true.
+
+1. $-4<-1$
+2. $-3>-2$
+3. $5\leq5$
+4. $0>-7$
+5. $-2<-2$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Statements 1, 3, and 4 are true.
+
+Statement 2 is false because negative three lies to the left of negative two on the number line.
+
+Statement 5 is false because a number cannot be strictly less than itself.
+
+</details>
+
+</MathBlock>
+
+## Solution Sets
+
+As with equations, an inequality involving a variable may be true for some values of the variable and false for others.
+
+<MathBlock type="definition" id="inequality-solution" title="Solution of an Inequality">
+
+A **solution** of an inequality is an assignment of values to its variables for which both expressions are defined and the stated comparison is true.
+
+The solution set contains all such assignments.
+
+</MathBlock>
+
+Consider the inequality
+
+$$
+x+2<5.
+$$
+
+The values zero, one, and two all satisfy it.
+
+The value three does not, since
+
+$$
+3+2=5.
+$$
+
+In fact, every real number strictly less than three is a solution.
+
+There are infinitely many such numbers, so listing them individually would be impossible.
+
+Instead, we can describe their common property.
+
+$$
+S=\{x\in\mathbb{R}:x<3\}.
+$$
+
+This is called set-builder notation. We read it as the set of all real numbers $x$ such that $x$ is less than three.
+
+We can also represent the same set geometrically.
+
+<Desmos
+    height={220}
+    description="The solution set of x less than three"
+    expressions={[
+        {
+            id: "solution",
+            latex: "y=0\\left\\{x<3\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 5
+        },
+        {
+            id: "boundary",
+            latex: "(3,0)",
+            color: "#2d70b3",
+            pointStyle: "OPEN",
+            pointSize: 12,
+            showLabel: true,
+            label: "3"
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 7,
+        bottom: -2,
+        top: 2
+    }}
+    caption="Figure 3.1.2. The solution set extends to the left of three."
+/>
+
+The open circle indicates that three itself is not included in the solution set.
+
+For the inequality $x\leq3$, we would use a closed circle instead.
+
+<MathBlock type="exercise" id="verifying-inequalities" title="Checking Solutions">
+
+Which of the values
+
+$$
+-3,\quad -1,\quad 0,\quad 2,\quad 4
+$$
+
+satisfy the inequality
+
+$$
+2x-1\geq3?
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Evaluating the left-hand side gives
+
+$$
+\begin{aligned}
+2(-3)-1&=-7,\\
+2(-1)-1&=-3,\\
+2(0)-1&=-1,\\
+2(2)-1&=3,\\
+2(4)-1&=7.
+\end{aligned}
+$$
+
+Only two and four satisfy the inequality.
+
+The boundary value two is included because the inequality permits equality.
+
+</details>
+
+</MathBlock>
+
+## Interval Notation
+
+Many solution sets consist of uninterrupted portions of the real number line. Rather than repeatedly describing such sets using set-builder notation, we can introduce a shorter notation.
+
+<MathBlock type="definition" id="bounded-intervals" title="Bounded Intervals">
+
+Let $a$ and $b$ be real numbers with $a<b$.
+
+The open interval $(a,b)$ is
+
+$$
+(a,b)=\{x\in\mathbb{R}:a<x<b\}.
+$$
+
+The closed interval $[a,b]$ is
+
+$$
+[a,b]=\{x\in\mathbb{R}:a\leq x\leq b\}.
+$$
+
+We also define the half-open intervals
+
+$$
+[a,b)=\{x\in\mathbb{R}:a\leq x<b\}
+$$
+
+and
+
+$$
+(a,b]=\{x\in\mathbb{R}:a<x\leq b\}.
+$$
+
+</MathBlock>
+
+Parentheses indicate that an endpoint is excluded, while square brackets indicate that it is included.
+
+Drag the two colored endpoints of the interval below.
+
+<Desmos
+    height={240}
+    description="Exploring the boundaries of a closed interval"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=-2",
+            sliderBounds: {
+                min: "-5",
+                max: "0",
+                step: "0.25"
+            }
+        },
+        {
+            id: "b",
+            latex: "b=3",
+            sliderBounds: {
+                min: "0.5",
+                max: "5",
+                step: "0.25"
+            }
+        },
+        {
+            id: "interval",
+            latex: "y=0\\left\\{a\\le x\\le b\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 5
+        },
+        {
+            id: "left",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X",
+            showLabel: true,
+            label: "a = ${a}"
+        },
+        {
+            id: "right",
+            latex: "(b,0)",
+            color: "#c74440",
+            dragMode: "X",
+            showLabel: true,
+            label: "b = ${b}"
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -2,
+        top: 2
+    }}
+    caption="Figure 3.1.3. A closed interval with adjustable endpoints."
+/>
+
+Every point between the two endpoints belongs to the interval $[a,b]$.
+
+The length of this interval is $b-a$. Changing either endpoint changes both the interval itself and its length.
+
+<MathBlock type="exercise" id="bounded-intervals-practice" title="Interpreting Intervals">
+
+Express each interval using inequalities.
+
+1. $(2,7)$
+2. $[-3,4]$
+3. $(-5,0]$
+4. $[1,6)$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+2&<x<7,\\
+-3&\leq x\leq4,\\
+-5&<x\leq0,\\
+1&\leq x<6.
+\end{aligned}
+$$
+
+Pay particular attention to which endpoints are included.
+
+</details>
+
+</MathBlock>
+
+Not every interval has two finite endpoints. The solution set of $x>2$, for example, continues indefinitely to the right.
+
+We use the symbols $\infty$ and $-\infty$ to describe this unbounded behavior.
+
+<MathBlock type="definition" id="unbounded-intervals" title="Unbounded Intervals">
+
+For a real number $a$,
+
+$$
+(a,\infty)=\{x\in\mathbb{R}:x>a\},
+$$
+
+$$
+[a,\infty)=\{x\in\mathbb{R}:x\geq a\},
+$$
+
+$$
+(-\infty,a)=\{x\in\mathbb{R}:x<a\},
+$$
+
+and
+
+$$
+(-\infty,a]=\{x\in\mathbb{R}:x\leq a\}.
+$$
+
+The entire real number system can be written as
+
+$$
+\mathbb{R}=(-\infty,\infty).
+$$
+
+</MathBlock>
+
+Infinity is not a real number, so it is never included as an endpoint. We always use parentheses next to infinity.
+
+<MathBlock type="example" id="converting-notation" title="Describing the Same Set">
+
+The following three expressions describe exactly the same collection of real numbers.
+
+$$
+x\geq-2,
+$$
+
+$$
+\{x\in\mathbb{R}:x\geq-2\},
+$$
+
+$$
+[-2,\infty).
+$$
+
+The first uses an inequality, the second uses set-builder notation, and the third uses interval notation.
+
+<Desmos
+    height={210}
+    description="An unbounded interval including negative two"
+    expressions={[
+        {
+            id: "ray",
+            latex: "y=0\\left\\{x\\ge -2\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 5
+        },
+        {
+            id: "endpoint",
+            latex: "(-2,0)",
+            color: "#2d70b3",
+            pointSize: 12,
+            showLabel: true,
+            label: "-2"
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -2,
+        top: 2
+    }}
+    caption="Figure 3.1.4. The interval includes negative two and extends indefinitely to the right."
+/>
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="interval-notation-practice" title="Interval Notation">
+
+Express each inequality in interval notation.
+
+1. $x>5$
+2. $x\leq-3$
+3. $-4<x\leq2$
+4. $0\leq x<8$
+5. $-1<x<1$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+&(5,\infty),\\
+&(-\infty,-3],\\
+&(-4,2],\\
+&[0,8),\\
+&(-1,1).
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="context-restrictions" title="Permissible Values">
+
+A student has enough money to purchase at most seven notebooks.
+
+Why does the interval $[0,7]$ not completely describe the possible numbers of notebooks the student can purchase?
+
+<details>
+
+<summary>Show Solution</summary>
+
+The interval $[0,7]$ contains every real number between zero and seven, including fractions.
+
+Since notebooks are purchased individually, the permissible values are nonnegative integers.
+
+The appropriate solution set is
+
+$$
+\{0,1,2,3,4,5,6,7\}.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="empty-and-singleton-sets" title="Special Solution Sets">
+
+Determine the solution sets of the following inequalities.
+
+1. $x^2\geq0$
+2. $x^2<0$
+3. $x^2\leq0$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The square of every real number is nonnegative.
+
+Consequently, the first inequality has solution set $\mathbb{R}$, and the second has solution set $\varnothing$.
+
+The square of a real number equals zero only when the number itself is zero. Therefore, the third inequality has solution set $\{0\}$.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "2.10. Chapter Summary and Review",
+        path: "/mathematics/algebra-1/02-linear-equations/chapter-2-review/"
+    }}
+    next={{
+        title: "3.2. Properties of Inequalities",
+        path: "/mathematics/algebra-1/03-inequalities/properties-of-inequalities/"
+    }}
+/>
+
+</NotesLayout>

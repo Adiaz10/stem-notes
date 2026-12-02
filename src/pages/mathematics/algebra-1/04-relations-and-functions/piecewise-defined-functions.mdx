@@ -1,0 +1,831 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Piecewise-Defined Functions">
+
+<TableOfContents />
+
+# 4.9. Piecewise-Defined Functions
+
+Suppose a parking garage charges three dollars per hour, with a maximum daily charge of fifteen dollars.
+
+For the first five hours, the cost increases by three dollars for each additional hour.
+
+After five hours, the cost remains constant.
+
+We cannot describe the entire relationship using the formula
+
+$$
+C(t)=3t
+$$
+
+because this formula continues increasing beyond the daily maximum.
+
+Instead, we can use one expression for parking durations up to five hours and another expression for longer durations.
+
+$$
+C(t)=
+\begin{cases}
+3t,&0\leq t\leq5,\\
+15,&5<t\leq24.
+\end{cases}
+$$
+
+This is an example of a piecewise-defined function.
+
+<MathBlock type="definition" id="piecewise-function" title="Piecewise-Defined Function">
+
+A piecewise-defined function is a function whose defining rule is specified by different expressions on different portions of its domain.
+
+A function defined by two pieces can be written as
+
+$$
+f(x)=
+\begin{cases}
+f_1(x),&x\in A,\\
+f_2(x),&x\in B,
+\end{cases}
+$$
+
+where $A$ and $B$ describe the portions of the domain on which the corresponding expressions apply.
+
+If the conditions overlap, the corresponding expressions must agree on the overlap for the rule to define a function.
+
+</MathBlock>
+
+The domain consists of all permissible inputs covered by the conditions.
+
+For the parking model,
+
+$$
+\operatorname{Dom}(C)=[0,24].
+$$
+
+Every input determines exactly one cost, even though the rule changes at five hours.
+
+<Desmos
+    height={410}
+    description="A parking cost function with an adjustable maximum charge"
+    expressions={[
+        {
+            id: "m",
+            latex: "m=15",
+            sliderBounds: {
+                min: "6",
+                max: "30",
+                step: "3"
+            }
+        },
+        {
+            id: "first-piece",
+            latex: "y=3x\\left\\{0\\le x\\le m/3\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 3
+        },
+        {
+            id: "second-piece",
+            latex: "y=m\\left\\{m/3<x\\le24\\right\\}",
+            color: "#c74440",
+            lineWidth: 3
+        },
+        {
+            id: "boundary",
+            latex: "(m/3,m)",
+            color: "#388c46",
+            pointSize: 12,
+            showLabel: true
+        },
+        {
+            id: "control",
+            latex: "(0,m)",
+            color: "#c74440",
+            dragMode: "Y",
+            showLabel: true,
+            label: "Maximum = ${m}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        xAxisStep: 2,
+        yAxisStep: 5,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -2,
+        right: 26,
+        bottom: -4,
+        top: 35
+    }}
+    caption="Figure 4.9.1. The cost increases until it reaches the maximum daily charge."
+/>
+
+Change the maximum charge using the red control.
+
+Notice that the location at which the rule changes depends on the maximum charge.
+
+If the maximum is $m$, the first piece reaches that value when
+
+$$
+3t=m.
+$$
+
+Therefore, the transition occurs at
+
+$$
+t=\frac m3.
+$$
+
+## Evaluating Piecewise-Defined Functions
+
+To evaluate a piecewise-defined function, we must first determine which condition the input satisfies.
+
+Only then can we choose the appropriate expression.
+
+<MathBlock type="example" id="evaluating-piecewise" title="Evaluating Different Pieces">
+
+Let
+
+$$
+f(x)=
+\begin{cases}
+2x+1,&x<0,\\
+x^2,&x\geq0.
+\end{cases}
+$$
+
+Evaluate $f(-3)$, $f(0)$, and $f(2)$.
+
+Since negative three is less than zero, the first expression applies.
+
+$$
+f(-3)=2(-3)+1=-5.
+$$
+
+Zero satisfies the second condition.
+
+$$
+f(0)=0^2=0.
+$$
+
+Finally, two also satisfies the second condition.
+
+$$
+f(2)=2^2=4.
+$$
+
+</MathBlock>
+
+The conditions are not optional instructions. They determine which expression defines the output at each input.
+
+<MathBlock type="exercise" id="evaluating-piecewise-practice" title="Choosing the Appropriate Rule">
+
+Let
+
+$$
+g(x)=
+\begin{cases}
+x+4,&x<-2,\\
+3,&-2\leq x\leq2,\\
+2x-1,&x>2.
+\end{cases}
+$$
+
+Determine
+
+$$
+g(-5),\quad g(-2),\quad g(0),\quad g(2),\quad g(4).
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The input negative five belongs to the first piece.
+
+$$
+g(-5)=-5+4=-1.
+$$
+
+The inputs negative two, zero, and two belong to the second piece.
+
+$$
+g(-2)=g(0)=g(2)=3.
+$$
+
+The input four belongs to the third piece.
+
+$$
+g(4)=2(4)-1=7.
+$$
+
+</details>
+
+</MathBlock>
+
+## Graphing Piecewise-Defined Functions
+
+To construct the graph of a piecewise-defined function, we graph each expression only on the portion of the domain where it applies.
+
+Return to the function
+
+$$
+f(x)=
+\begin{cases}
+2x+1,&x<0,\\
+x^2,&x\geq0.
+\end{cases}
+$$
+
+The first expression describes a line, while the second describes part of a quadratic curve.
+
+At zero, the first expression would produce one, but zero is excluded from its condition.
+
+The second expression produces zero, and zero is included.
+
+<Desmos
+    height={410}
+    description="Graphing a function with an open and a closed endpoint"
+    expressions={[
+        {
+            id: "left",
+            latex: "y=2x+1\\left\\{x<0\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 3
+        },
+        {
+            id: "right",
+            latex: "y=x^2\\left\\{x\\ge0\\right\\}",
+            color: "#c74440",
+            lineWidth: 3
+        },
+        {
+            id: "excluded",
+            latex: "(0,1)",
+            color: "#2d70b3",
+            pointStyle: "OPEN",
+            pointSize: 12,
+            showLabel: true
+        },
+        {
+            id: "included",
+            latex: "(0,0)",
+            color: "#c74440",
+            pointSize: 12,
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -5,
+        right: 5,
+        bottom: -8,
+        top: 10
+    }}
+    caption="Figure 4.9.2. The open circle excludes (0,1), while the closed circle includes (0,0)."
+/>
+
+The graph has a jump at zero.
+
+A function does not need to have an uninterrupted graph.
+
+The only requirement is that each input in its domain has exactly one output.
+
+<MathBlock type="exercise" id="piecewise-range" title="Reading a Piecewise Graph">
+
+Determine the domain and range of
+
+$$
+f(x)=
+\begin{cases}
+2x+1,&x<0,\\
+x^2,&x\geq0.
+\end{cases}
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The two conditions together include every real number, so
+
+$$
+\operatorname{Dom}(f)=\mathbb{R}.
+$$
+
+The first piece produces every output less than one.
+
+Its range is
+
+$$
+(-\infty,1).
+$$
+
+The second piece produces every nonnegative output.
+
+Its range is
+
+$$
+[0,\infty).
+$$
+
+The range of the entire function is their union.
+
+$$
+(-\infty,1)\cup[0,\infty)=\mathbb{R}.
+$$
+
+</details>
+
+</MathBlock>
+
+Notice that a jump in the graph does not necessarily imply a gap in its range.
+
+## Absolute Value as a Piecewise Function
+
+We've already encountered an important piecewise-defined function in Chapter 1.
+
+$$
+|x|=
+\begin{cases}
+x,&x\geq0,\\
+-x,&x<0.
+\end{cases}
+$$
+
+This definition explains why the graph of absolute value consists of two straight pieces.
+
+More generally, consider
+
+$$
+f(x)=|x-a|+b.
+$$
+
+When $x\geq a$, the expression $x-a$ is nonnegative.
+
+Thus,
+
+$$
+f(x)=x-a+b.
+$$
+
+When $x<a$, the expression is negative, so
+
+$$
+f(x)=-(x-a)+b=-x+a+b.
+$$
+
+Consequently,
+
+$$
+f(x)=
+\begin{cases}
+-x+a+b,&x<a,\\
+x-a+b,&x\geq a.
+\end{cases}
+$$
+
+<Desmos
+    height={420}
+    description="The two linear pieces of an absolute value function"
+    expressions={[
+        { id: "a", latex: "a=1" },
+        { id: "b", latex: "b=2" },
+        {
+            id: "left",
+            latex: "y=-x+a+b\\left\\{x<a\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 3
+        },
+        {
+            id: "right",
+            latex: "y=x-a+b\\left\\{x\\ge a\\right\\}",
+            color: "#c74440",
+            lineWidth: 3
+        },
+        {
+            id: "vertex",
+            latex: "(a,b)",
+            color: "#388c46",
+            pointSize: 12,
+            showLabel: true
+        },
+        {
+            id: "boundary",
+            latex: "x=a",
+            color: "#888888",
+            lineOpacity: 0.4
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -7,
+        right: 7,
+        bottom: -5,
+        top: 9
+    }}
+    caption="Figure 4.9.3. The two expressions meet at the vertex of the absolute value graph."
+/>
+
+Drag the green vertex to change $a$ and $b$.
+
+The rule always changes at the input $x=a$, where the expression inside the absolute value changes sign.
+
+<MathBlock type="exercise" id="absolute-piecewise-conversion" title="Rewriting Absolute Value">
+
+Rewrite
+
+$$
+f(x)=|2x-6|
+$$
+
+as a piecewise-defined function without using absolute value.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The expression inside the absolute value changes sign at
+
+$$
+2x-6=0.
+$$
+
+Thus, the boundary occurs at $x=3$.
+
+When $x<3$, the expression is negative, so
+
+$$
+|2x-6|=-(2x-6)=6-2x.
+$$
+
+When $x\geq3$, the expression is nonnegative, so
+
+$$
+|2x-6|=2x-6.
+$$
+
+Therefore,
+
+$$
+f(x)=
+\begin{cases}
+6-2x,&x<3,\\
+2x-6,&x\geq3.
+\end{cases}
+$$
+
+</details>
+
+</MathBlock>
+
+## Boundary Conditions
+
+The conditions of a piecewise definition must be examined carefully.
+
+Consider
+
+$$
+f(x)=
+\begin{cases}
+x+1,&x\leq2,\\
+2x,&x\geq2.
+\end{cases}
+$$
+
+Both conditions include the input two.
+
+However, the first expression produces
+
+$$
+2+1=3,
+$$
+
+while the second produces
+
+$$
+2(2)=4.
+$$
+
+Consequently, this rule does not define a function as written.
+
+We can resolve the conflict by excluding two from one of the conditions.
+
+Alternatively, overlapping conditions are permissible if their expressions produce the same output wherever they overlap.
+
+<MathBlock type="example" id="matching-boundaries" title="Matching Two Pieces">
+
+Consider
+
+$$
+f(x)=
+\begin{cases}
+2x+1,&x<3,\\
+x+k,&x\geq3.
+\end{cases}
+$$
+
+Determine $k$ so that the two pieces meet at $x=3$.
+
+The height approached by the first piece at the boundary is
+
+$$
+2(3)+1=7.
+$$
+
+The second piece begins at
+
+$$
+f(3)=3+k.
+$$
+
+For the pieces to meet, we require
+
+$$
+3+k=7.
+$$
+
+Therefore,
+
+$$
+k=4.
+$$
+
+</MathBlock>
+
+<Desmos
+    height={400}
+    description="Adjusting a parameter to make two pieces meet"
+    expressions={[
+        {
+            id: "k",
+            latex: "k=1",
+            sliderBounds: {
+                min: "-2",
+                max: "7",
+                step: "0.25"
+            }
+        },
+        {
+            id: "first",
+            latex: "y=2x+1\\left\\{x<3\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 3
+        },
+        {
+            id: "second",
+            latex: "y=x+k\\left\\{x\\ge3\\right\\}",
+            color: "#c74440",
+            lineWidth: 3
+        },
+        {
+            id: "excluded",
+            latex: "(3,7)",
+            color: "#2d70b3",
+            pointStyle: "OPEN",
+            pointSize: 12
+        },
+        {
+            id: "included",
+            latex: "(3,3+k)",
+            color: "#c74440",
+            dragMode: "Y",
+            pointSize: 12,
+            showLabel: true,
+            label: "k = ${k}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -4,
+        right: 10,
+        bottom: -6,
+        top: 15
+    }}
+    caption="Figure 4.9.4. The graph has no jump at the boundary when k = 4."
+/>
+
+Try moving the red endpoint until it coincides with the open blue endpoint.
+
+This produces a graph whose pieces meet without a jump at the boundary.
+
+We'll develop a more precise mathematical description of continuity in a later course.
+
+## Applications of Piecewise Functions
+
+Piecewise functions are useful whenever a relationship changes according to specified conditions.
+
+<MathBlock type="example" id="tiered-shipping-cost" title="A Shipping Cost Model">
+
+An online store charges eight dollars for shipping on orders costing less than fifty dollars.
+
+Orders costing fifty dollars or more qualify for free shipping.
+
+If $x$ represents the subtotal, the total cost is
+
+$$
+T(x)=
+\begin{cases}
+x+8,&0\leq x<50,\\
+x,&x\geq50.
+\end{cases}
+$$
+
+For an order of forty-nine dollars,
+
+$$
+T(49)=57.
+$$
+
+For an order of fifty dollars,
+
+$$
+T(50)=50.
+$$
+
+Although the subtotal increases, the total cost decreases at the shipping threshold.
+
+</MathBlock>
+
+<Desmos
+    height={400}
+    description="A piecewise cost model with a shipping threshold"
+    expressions={[
+        {
+            id: "shipping",
+            latex: "y=x+8\\left\\{0\\le x<50\\right\\}",
+            color: "#2d70b3"
+        },
+        {
+            id: "free-shipping",
+            latex: "y=x\\left\\{x\\ge50\\right\\}",
+            color: "#c74440"
+        },
+        {
+            id: "excluded",
+            latex: "(50,58)",
+            color: "#2d70b3",
+            pointStyle: "OPEN",
+            pointSize: 12
+        },
+        {
+            id: "included",
+            latex: "(50,50)",
+            color: "#c74440",
+            pointSize: 12,
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        xAxisStep: 10,
+        yAxisStep: 10,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -5,
+        right: 85,
+        bottom: -5,
+        top: 90
+    }}
+    caption="Figure 4.9.5. The total cost drops when the order qualifies for free shipping."
+/>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="piecewise-inequality" title="Solving a Piecewise Inequality">
+
+Let
+
+$$
+f(x)=
+\begin{cases}
+-x,&x<0,\\
+2x,&x\geq0.
+\end{cases}
+$$
+
+Determine every input satisfying $f(x)\leq4$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+For the first piece,
+
+$$
+-x\leq4,
+$$
+
+so $x\geq-4$.
+
+Intersecting with the condition $x<0$ gives
+
+$$
+[-4,0).
+$$
+
+For the second piece,
+
+$$
+2x\leq4,
+$$
+
+so $x\leq2$.
+
+Intersecting with the condition $x\geq0$ gives
+
+$$
+[0,2].
+$$
+
+Combining the two solution sets,
+
+$$
+[-4,0)\cup[0,2]=[-4,2].
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="tiered-electricity-model" title="Constructing a Piecewise Model">
+
+An electricity provider charges twelve cents per kilowatt-hour for the first one hundred kilowatt-hours of usage.
+
+Additional usage costs eighteen cents per kilowatt-hour.
+
+Construct a piecewise function describing the total cost in dollars and evaluate the cost of using 150 kilowatt-hours.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $x$ denote electricity usage in kilowatt-hours.
+
+For usage up to one hundred,
+
+$$
+C(x)=0.12x.
+$$
+
+The first one hundred kilowatt-hours cost twelve dollars.
+
+Additional usage therefore gives
+
+$$
+C(x)=12+0.18(x-100).
+$$
+
+The complete model is
+
+$$
+C(x)=
+\begin{cases}
+0.12x,&0\leq x\leq100,\\
+12+0.18(x-100),&x>100.
+\end{cases}
+$$
+
+At 150 kilowatt-hours,
+
+$$
+\begin{aligned}
+C(150)
+&=12+0.18(50)\\
+&=21.
+\end{aligned}
+$$
+
+The total cost is twenty-one dollars.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "4.8. Increasing, Decreasing, and Constant Functions",
+        path: "/mathematics/algebra-1/04-relations-and-functions/increasing-decreasing-and-constant-functions/"
+    }}
+    next={{
+        title: "4.10. Chapter Summary and Review",
+        path: "/mathematics/algebra-1/04-relations-and-functions/chapter-4-review/"
+    }}
+/>
+
+</NotesLayout>

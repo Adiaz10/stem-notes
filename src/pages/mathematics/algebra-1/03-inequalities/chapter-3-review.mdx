@@ -1,0 +1,1464 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Chapter Summary and Review">
+
+<TableOfContents />
+
+# 3.8. Chapter Summary and Review
+
+## Inequalities and Solution Sets
+
+An inequality compares the relative values of two expressions.
+
+$$
+a<b,\qquad a>b,\qquad
+a\leq b,\qquad a\geq b.
+$$
+
+Strict inequalities exclude equality, while non-strict inequalities permit it.
+
+The solution set of an inequality consists of every permissible value of its variables for which the comparison is true.
+
+A linear equation with a nonzero variable coefficient has exactly one real solution. A linear inequality with a nonzero variable coefficient instead describes an unbounded interval of real numbers.
+
+Solution sets can be represented using inequality notation, set-builder notation, interval notation, or geometrically on the real number line.
+
+For example,
+
+$$
+x\geq-2,
+$$
+
+$$
+\{x\in\mathbb{R}:x\geq-2\},
+$$
+
+and
+
+$$
+[-2,\infty)
+$$
+
+all describe the same collection of real numbers.
+
+| Inequality | Interval notation |
+| --- | --- |
+| $x>a$ | $(a,\infty)$ |
+| $x\geq a$ | $[a,\infty)$ |
+| $x<a$ | $(-\infty,a)$ |
+| $x\leq a$ | $(-\infty,a]$ |
+| $a<x<b$ | $(a,b)$ |
+| $a\leq x\leq b$ | $[a,b]$ |
+| $a<x\leq b$ | $(a,b]$ |
+| $a\leq x<b$ | $[a,b)$ |
+
+Parentheses exclude endpoints, while square brackets include them.
+
+Since infinity is not a real number, parentheses are always used next to $\infty$ and $-\infty$.
+
+The entire real number system is
+
+$$
+\mathbb{R}=(-\infty,\infty),
+$$
+
+while the empty set is denoted by $\varnothing$.
+
+See [Inequalities and Solution Sets](../inequalities-and-solution-sets/).
+
+## Properties of Inequalities
+
+The trichotomy property states that for any two real numbers $a$ and $b$, exactly one of the following comparisons is true.
+
+$$
+a<b,\qquad a=b,\qquad a>b.
+$$
+
+The transitive property allows us to combine comparisons.
+
+$$
+a<b,\quad b<c
+\quad\Longrightarrow\quad
+a<c.
+$$
+
+Arithmetic operations affect inequalities according to the following properties.
+
+| Operation | Condition | Result when $a<b$ |
+| --- | --- | --- |
+| Addition | Any real $c$ | $a+c<b+c$ |
+| Subtraction | Any real $c$ | $a-c<b-c$ |
+| Multiplication | $c>0$ | $ac<bc$ |
+| Multiplication | $c<0$ | $ac>bc$ |
+| Division | $c>0$ | $\frac ac<\frac bc$ |
+| Division | $c<0$ | $\frac ac>\frac bc$ |
+
+Corresponding results hold for non-strict inequalities.
+
+Multiplication by zero destroys strict order because both products become zero. Division by zero is undefined.
+
+Geometrically, multiplying by a positive number preserves the orientation of the number line. Multiplying by a negative number reverses its orientation.
+
+<MathBlock type="example" id="negative-coefficient-review" title="Reversing an Inequality">
+
+Solve
+
+$$
+-3x+5\geq17.
+$$
+
+Subtracting five gives
+
+$$
+-3x\geq12.
+$$
+
+Dividing by negative three reverses the inequality.
+
+$$
+x\leq-4.
+$$
+
+Therefore,
+
+$$
+S=(-\infty,-4].
+$$
+
+</MathBlock>
+
+See [Properties of Inequalities](../properties-of-inequalities/).
+
+## Linear Inequalities
+
+The general linear comparison
+
+$$
+ax+b<cx+d
+$$
+
+can be reduced to
+
+$$
+(a-c)x<d-b.
+$$
+
+The sign of $a-c$ determines which direction the inequality takes when we isolate $x$.
+
+If $a>c$, then
+
+$$
+x<\frac{d-b}{a-c}.
+$$
+
+If $a<c$, then
+
+$$
+x>\frac{d-b}{a-c}.
+$$
+
+If $a=c$, the variable terms cancel, leaving a comparison between constants.
+
+The complete classification is
+
+$$
+S=
+\begin{cases}
+\left(-\infty,\dfrac{d-b}{a-c}\right),
+& a>c,\\[8pt]
+\left(\dfrac{d-b}{a-c},\infty\right),
+& a<c,\\[8pt]
+\mathbb{R},
+& a=c,\ b<d,\\
+\varnothing,
+& a=c,\ b\geq d.
+\end{cases}
+$$
+
+For a non-strict inequality, the finite boundary is included whenever one exists. If the variable terms cancel, the truth of the remaining comparison determines the solution set.
+
+These possibilities can be understood geometrically by comparing two lines.
+
+<Desmos
+    height={410}
+    description="Reviewing the solution sets of linear inequalities"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=2",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "b",
+            latex: "b=1",
+            sliderBounds: {
+                min: "-4",
+                max: "4",
+                step: "0.25"
+            }
+        },
+        {
+            id: "first",
+            latex: "y=ax+b",
+            color: "#2d70b3"
+        },
+        {
+            id: "second",
+            latex: "y=x+3",
+            color: "#c74440"
+        },
+        {
+            id: "solution",
+            latex: "y=0\\left\\{ax+b<x+3\\right\\}",
+            color: "#388c46",
+            lineWidth: 5
+        },
+        {
+            id: "intersection",
+            latex: "((3-b)/(a-1),(3-b)/(a-1)+3)",
+            color: "#388c46"
+        },
+        {
+            id: "boundary",
+            latex: "((3-b)/(a-1),0)",
+            color: "#388c46",
+            pointStyle: "OPEN",
+            pointSize: 12
+        },
+        {
+            id: "intercept-control",
+            latex: "(0,b)",
+            color: "#2d70b3",
+            dragMode: "Y",
+            showLabel: true,
+            label: "b = ${b}"
+        },
+        {
+            id: "slope-control",
+            latex: "(2,a)",
+            color: "#6042a6",
+            dragMode: "Y",
+            showLabel: true,
+            label: "a = ${a}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -7,
+        right: 7,
+        bottom: -8,
+        top: 10
+    }}
+    caption="Figure 3.8.1. The green portion of the horizontal axis represents the solution set of ax+b<x+3."
+/>
+
+Change $a$ and $b$ using the control points.
+
+When the lines have different slopes, their intersection separates two regions of comparison.
+
+When their slopes are equal, the inequality is either true for every real number or false for every real number.
+
+<MathBlock type="exercise" id="parallel-comparisons" title="Equal Variable Coefficients">
+
+Determine the solution set of each inequality.
+
+1. $2x+1<2x+5$
+2. $2x+5<2x+1$
+3. $2x+5\leq2x+5$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Subtracting $2x$ from both sides reduces the inequalities to
+
+$$
+1<5,\qquad 5<1,\qquad 5\leq5.
+$$
+
+The first and third statements are true for every real input, while the second is always false.
+
+The solution sets are
+
+$$
+\mathbb{R},\qquad\varnothing,\qquad\mathbb{R}.
+$$
+
+</details>
+
+</MathBlock>
+
+See [Solving Linear Inequalities](../solving-linear-inequalities/).
+
+## Compound Inequalities
+
+The intersection of two sets contains the elements belonging to both sets.
+
+$$
+A\cap B=\{x:x\in A\text{ and }x\in B\}.
+$$
+
+Their union contains every element belonging to at least one of the sets.
+
+$$
+A\cup B=\{x:x\in A\text{ or }x\in B\}.
+$$
+
+These operations allow us to combine the solution sets of multiple inequalities.
+
+For example,
+
+$$
+x>-2
+\quad\text{and}\quad
+x\leq5
+$$
+
+has solution set
+
+$$
+(-2,\infty)\cap(-\infty,5]
+=
+(-2,5].
+$$
+
+On the other hand,
+
+$$
+x<-2
+\quad\text{or}\quad
+x\geq5
+$$
+
+has solution set
+
+$$
+(-\infty,-2)\cup[5,\infty).
+$$
+
+<MathBlock type="example" id="compound-inequality-review" title="Simultaneous Comparisons">
+
+Solve
+
+$$
+-4\leq2-3x<11.
+$$
+
+Subtracting two from all three expressions gives
+
+$$
+-6\leq-3x<9.
+$$
+
+Dividing by negative three reverses both comparisons.
+
+$$
+2\geq x>-3.
+$$
+
+Rearranging the expressions in increasing order,
+
+$$
+-3<x\leq2.
+$$
+
+Therefore,
+
+$$
+S=(-3,2].
+$$
+
+</MathBlock>
+
+See [Compound Inequalities](../compound-inequalities/).
+
+## Absolute Value and Distance
+
+Absolute value is defined by
+
+$$
+|x|=
+\begin{cases}
+x,&x\geq0,\\
+-x,&x<0.
+\end{cases}
+$$
+
+Geometrically, $|x|$ is the distance between $x$ and zero.
+
+More generally, the distance between two real numbers $a$ and $b$ is
+
+$$
+d(a,b)=|a-b|.
+$$
+
+Absolute value is nonnegative and satisfies
+
+$$
+|x|=|-x|.
+$$
+
+The equation
+
+$$
+|x-a|=r
+$$
+
+describes the numbers located exactly $r$ units from the center $a$.
+
+Its solution set is
+
+$$
+S=
+\begin{cases}
+\{a-r,a+r\},&r>0,\\
+\{a\},&r=0,\\
+\varnothing,&r<0.
+\end{cases}
+$$
+
+For $r>0$, we have the equivalence
+
+$$
+|u|=r
+\quad\Longleftrightarrow\quad
+u=r\text{ or }u=-r.
+$$
+
+This result allows us to replace an absolute value equation with two simpler equations.
+
+<MathBlock type="example" id="absolute-equation-example" title="Solving an Absolute Value Equation">
+
+Solve
+
+$$
+2|3x-1|+4=18.
+$$
+
+First isolate the absolute value.
+
+$$
+\begin{aligned}
+2|3x-1|&=14\\
+|3x-1|&=7.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+3x-1=7
+\quad\text{or}\quad
+3x-1=-7.
+$$
+
+Solving the two equations gives
+
+$$
+x=\frac83
+\quad\text{or}\quad
+x=-2.
+$$
+
+Thus,
+
+$$
+S=\left\{-2,\frac83\right\}.
+$$
+
+</MathBlock>
+
+See [Absolute Value Equations](../absolute-value-equations/).
+
+## Absolute Value Inequalities
+
+For a positive real number $r$, the following equivalences hold.
+
+| Inequality | Equivalent condition |
+| --- | --- |
+| $\lvert u\rvert<r$ | $-r<u<r$ |
+| $\lvert u\rvert\leq r$ | $-r\leq u\leq r$ |
+| $\lvert u\rvert>r$ | $u<-r$ or $u>r$ |
+| $\lvert u\rvert\geq r$ | $u\leq-r$ or $u\geq r$ |
+
+For a distance from a fixed center $a$,
+
+$$
+|x-a|<r
+\quad\Longleftrightarrow\quad
+x\in(a-r,a+r)
+$$
+
+and
+
+$$
+|x-a|>r
+\quad\Longleftrightarrow\quad
+x\in(-\infty,a-r)\cup(a+r,\infty).
+$$
+
+One condition describes numbers inside an interval, while the other describes numbers outside it.
+
+<Desmos
+    height={340}
+    description="Interior and exterior absolute value solution sets"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=0",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "r",
+            latex: "r=2",
+            sliderBounds: {
+                min: "0.25",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "upper-axis",
+            latex: "y=1",
+            color: "#888888"
+        },
+        {
+            id: "lower-axis",
+            latex: "y=-1",
+            color: "#888888"
+        },
+        {
+            id: "interior",
+            latex: "y=1\\left\\{a-r\\le x\\le a+r\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 5
+        },
+        {
+            id: "exterior-left",
+            latex: "y=-1\\left\\{x<a-r\\right\\}",
+            color: "#c74440",
+            lineWidth: 5
+        },
+        {
+            id: "exterior-right",
+            latex: "y=-1\\left\\{x>a+r\\right\\}",
+            color: "#c74440",
+            lineWidth: 5
+        },
+        {
+            id: "closed-left",
+            latex: "(a-r,1)",
+            color: "#2d70b3"
+        },
+        {
+            id: "closed-right",
+            latex: "(a+r,1)",
+            color: "#2d70b3"
+        },
+        {
+            id: "open-left",
+            latex: "(a-r,-1)",
+            color: "#c74440",
+            pointStyle: "OPEN",
+            pointSize: 11
+        },
+        {
+            id: "open-right",
+            latex: "(a+r,-1)",
+            color: "#c74440",
+            pointStyle: "OPEN",
+            pointSize: 11
+        },
+        {
+            id: "center",
+            latex: "(a,1)",
+            color: "#388c46",
+            dragMode: "X",
+            showLabel: true,
+            label: "a = ${a}"
+        },
+        {
+            id: "radius-control",
+            latex: "(r,-2.5)",
+            color: "#388c46",
+            dragMode: "X",
+            showLabel: true,
+            label: "r = ${r}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        showYAxis: false,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -7,
+        right: 7,
+        bottom: -4,
+        top: 3
+    }}
+    caption="Figure 3.8.2. The blue interval represents |x-a|≤r, while the red rays represent |x-a|>r."
+/>
+
+Every real number belongs to exactly one of the two displayed solution sets.
+
+The center $a$ determines the location of the interval, while $r$ determines its radius.
+
+### Nonpositive Bounds
+
+The preceding equivalences assume $r>0$.
+
+If $r<0$, the inequalities
+
+$$
+|u|<r
+\qquad\text{and}\qquad
+|u|\leq r
+$$
+
+are always false.
+
+The inequalities
+
+$$
+|u|>r
+\qquad\text{and}\qquad
+|u|\geq r
+$$
+
+are always true for every real $u$.
+
+When $r=0$,
+
+$$
+|u|\leq0
+\quad\Longleftrightarrow\quad
+u=0
+$$
+
+and
+
+$$
+|u|>0
+\quad\Longleftrightarrow\quad
+u\neq0.
+$$
+
+<MathBlock type="example" id="absolute-inequality-review" title="Combining Absolute Value and Linear Inequalities">
+
+Solve
+
+$$
+7-2|3x-1|\geq-3.
+$$
+
+Subtracting seven gives
+
+$$
+-2|3x-1|\geq-10.
+$$
+
+Dividing by negative two reverses the comparison.
+
+$$
+|3x-1|\leq5.
+$$
+
+Therefore,
+
+$$
+-5\leq3x-1\leq5.
+$$
+
+Adding one and dividing by three gives
+
+$$
+-\frac43\leq x\leq2.
+$$
+
+The solution set is
+
+$$
+S=\left[-\frac43,2\right].
+$$
+
+</MathBlock>
+
+See [Absolute Value Inequalities](../absolute-value-inequalities/).
+
+## Mathematical Constraints
+
+In mathematical models, inequalities describe permissible values of quantities.
+
+A budget imposes an upper bound on cost.
+
+$$
+C(x)\leq B.
+$$
+
+A positive profit requires revenue to exceed cost.
+
+$$
+R(x)>C(x).
+$$
+
+An operating range may impose both lower and upper bounds.
+
+$$
+a\leq x\leq b.
+$$
+
+A measurement tolerance restricts the deviation from a target value.
+
+$$
+|x-a|\leq\varepsilon.
+$$
+
+Equivalently,
+
+$$
+a-\varepsilon\leq x\leq a+\varepsilon.
+$$
+
+The mathematical solution set must also be interpreted within the context of the model.
+
+Quantities such as elapsed time and mass may require nonnegative inputs. Quantities such as the number of manufactured objects may permit only integer inputs.
+
+See [Applications of Inequalities](../applications-of-inequalities/).
+
+## Cumulative Exercises
+
+<MathBlock type="exercise" id="notation-review" title="Interval Notation">
+
+Express each solution set in interval notation.
+
+1. $x<-5$
+2. $x\geq2$
+3. $-3<x\leq7$
+4. $x<-2$ or $x>4$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The respective solution sets are
+
+$$
+(-\infty,-5),
+$$
+
+$$
+[2,\infty),
+$$
+
+$$
+(-3,7],
+$$
+
+and
+
+$$
+(-\infty,-2)\cup(4,\infty).
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="linear-review" title="Linear Inequalities">
+
+Solve each inequality.
+
+1. $5x-7<18$
+2. $-3x+4\geq16$
+3. $2(x+3)>4x-2$
+4. $\frac{x+1}{3}\leq5$
+5. $0.4x-1>0.1x+2$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Simplifying each inequality gives
+
+$$
+\begin{aligned}
+5x&<25,\\
+-3x&\geq12,\\
+-2x&>-8,\\
+x+1&\leq15,\\
+0.3x&>3.
+\end{aligned}
+$$
+
+Isolating the variable gives
+
+$$
+\begin{aligned}
+x&<5,\\
+x&\leq-4,\\
+x&<4,\\
+x&\leq14,\\
+x&>10.
+\end{aligned}
+$$
+
+The second and third inequalities reverse when dividing by their negative coefficients.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="special-linear-review" title="Classifying Solution Sets">
+
+Determine the solution set of each inequality.
+
+1. $3(x+2)>3x+1$
+2. $2x+5<2x-1$
+3. $4(x-2)\leq4x-8$
+4. $5x+3>5x+3$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The variable terms cancel in every inequality.
+
+The remaining statements are
+
+$$
+6>1,\qquad
+5<-1,\qquad
+-8\leq-8,\qquad
+3>3.
+$$
+
+Their respective solution sets are
+
+$$
+\mathbb{R},\quad
+\varnothing,\quad
+\mathbb{R},\quad
+\varnothing.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="compound-review" title="Compound Inequalities">
+
+Solve each compound inequality.
+
+1. $-3<2x+1\leq9$
+2. $1\leq5-2x<9$
+3. $2x+1<5$ or $3x-2\geq10$
+4. $x-2\geq0$ and $x+1<6$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first inequality becomes
+
+$$
+-4<2x\leq8,
+$$
+
+so
+
+$$
+-2<x\leq4.
+$$
+
+The second becomes
+
+$$
+-4\leq-2x<4.
+$$
+
+Dividing by negative two and rearranging gives
+
+$$
+-2<x\leq2.
+$$
+
+The third gives $x<2$ or $x\geq4$.
+
+The fourth requires $x\geq2$ and $x<5$.
+
+The corresponding solution sets are
+
+$$
+(-2,4],
+$$
+
+$$
+(-2,2],
+$$
+
+$$
+(-\infty,2)\cup[4,\infty),
+$$
+
+and
+
+$$
+[2,5).
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="absolute-equation-review" title="Absolute Value Equations">
+
+Solve each equation.
+
+1. $|x+3|=5$
+2. $|2x-1|=7$
+3. $3|x-2|+1=13$
+4. $|4x+8|=0$
+5. $2|x-5|=-6$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first equation gives
+
+$$
+x+3=\pm5,
+$$
+
+so $x=-8$ or $x=2$.
+
+The second gives
+
+$$
+2x-1=\pm7,
+$$
+
+so $x=-3$ or $x=4$.
+
+The third simplifies to
+
+$$
+|x-2|=4,
+$$
+
+giving $x=-2$ or $x=6$.
+
+The fourth requires
+
+$$
+4x+8=0,
+$$
+
+so $x=-2$.
+
+The fifth has no real solutions because an absolute value cannot be negative.
+
+The solution sets are
+
+$$
+\{-8,2\},\quad
+\{-3,4\},\quad
+\{-2,6\},\quad
+\{-2\},\quad
+\varnothing.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="absolute-inequality-practice" title="Absolute Value Inequalities">
+
+Solve each inequality.
+
+1. $|x-3|<5$
+2. $|2x+1|\geq7$
+3. $2|x+4|-3\leq9$
+4. $5-|x-2|<1$
+5. $|x+1|>0$
+
+<details>
+
+<summary>Show Solution</summary>
+
+For the first,
+
+$$
+-5<x-3<5,
+$$
+
+so
+
+$$
+S=(-2,8).
+$$
+
+For the second,
+
+$$
+2x+1\leq-7
+\quad\text{or}\quad
+2x+1\geq7.
+$$
+
+Therefore,
+
+$$
+S=(-\infty,-4]\cup[3,\infty).
+$$
+
+The third simplifies to
+
+$$
+|x+4|\leq6,
+$$
+
+giving
+
+$$
+S=[-10,2].
+$$
+
+The fourth simplifies to
+
+$$
+-|x-2|<-4.
+$$
+
+Multiplying by negative one gives
+
+$$
+|x-2|>4.
+$$
+
+Therefore,
+
+$$
+S=(-\infty,-2)\cup(6,\infty).
+$$
+
+For the fifth, every real number except negative one is a solution.
+
+$$
+S=(-\infty,-1)\cup(-1,\infty).
+$$
+
+</details>
+
+</MathBlock>
+
+## Applications
+
+<MathBlock type="exercise" id="budget-review" title="A Budget Constraint">
+
+A service charges twenty-five dollars initially and eight dollars per hour.
+
+Determine the maximum number of whole hours that can be purchased with a budget of one hundred dollars.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $h$ represent the number of hours.
+
+$$
+25+8h\leq100.
+$$
+
+Solving,
+
+$$
+8h\leq75,
+$$
+
+so
+
+$$
+h\leq\frac{75}{8}=9.375.
+$$
+
+Since the number of hours must be a nonnegative integer, the maximum permissible duration is nine hours.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="tolerance-review" title="Manufacturing Tolerances">
+
+A component has a target length of twenty centimeters with a permissible tolerance of one and one-half percent.
+
+Determine the acceptable interval of lengths.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The absolute tolerance is
+
+$$
+\varepsilon=0.015(20)=0.3.
+$$
+
+The acceptance condition is
+
+$$
+|L-20|\leq0.3.
+$$
+
+Equivalently,
+
+$$
+19.7\leq L\leq20.3.
+$$
+
+The acceptable interval is $[19.7,20.3]$ centimeters.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="profit-review" title="Production and Profit">
+
+A business has fixed costs of 450 dollars and a production cost of six dollars per item.
+
+Each item sells for sixteen dollars.
+
+Assuming all produced items are sold, determine the minimum number of items that must be sold to make a profit of at least 150 dollars.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Profit is revenue minus cost.
+
+$$
+P=16n-(450+6n).
+$$
+
+The profit constraint is
+
+$$
+10n-450\geq150.
+$$
+
+Adding 450 gives
+
+$$
+10n\geq600.
+$$
+
+Therefore,
+
+$$
+n\geq60.
+$$
+
+At least sixty items must be sold.
+
+</details>
+
+</MathBlock>
+
+## Challenge Problems
+
+<MathBlock type="exercise" id="parameter-review" title="A Parameter-Dependent Inequality">
+
+Determine the solution set of
+
+$$
+(k-2)x\geq6
+$$
+
+for every real value of $k$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The solution depends on the sign of $k-2$.
+
+If $k>2$, division preserves the inequality.
+
+$$
+x\geq\frac6{k-2}.
+$$
+
+If $k<2$, division reverses the inequality.
+
+$$
+x\leq\frac6{k-2}.
+$$
+
+If $k=2$, the inequality becomes $0\geq6$, which is false.
+
+Therefore,
+
+$$
+S=
+\begin{cases}
+\left[\dfrac6{k-2},\infty\right),
+&k>2,\\[8pt]
+\left(-\infty,\dfrac6{k-2}\right],
+&k<2,\\[8pt]
+\varnothing,
+&k=2.
+\end{cases}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="intersection-challenge" title="Combining Distance Constraints">
+
+Determine all real numbers satisfying both
+
+$$
+|x-2|\leq4
+$$
+
+and
+
+$$
+|x+1|<3.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first inequality gives
+
+$$
+-4\leq x-2\leq4,
+$$
+
+so
+
+$$
+-2\leq x\leq6.
+$$
+
+The second gives
+
+$$
+-3<x+1<3,
+$$
+
+so
+
+$$
+-4<x<2.
+$$
+
+Both conditions must hold, so we take their intersection.
+
+$$
+S=[-2,6]\cap(-4,2)
+=
+[-2,2).
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="nested-absolute-value" title="Nested Absolute Values">
+
+Solve
+
+$$
+\left||x|-3\right|\leq1.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The outer absolute value gives
+
+$$
+-1\leq|x|-3\leq1.
+$$
+
+Adding three,
+
+$$
+2\leq|x|\leq4.
+$$
+
+We require all numbers whose distance from zero is at least two and at most four.
+
+Therefore,
+
+$$
+-4\leq x\leq-2
+$$
+
+or
+
+$$
+2\leq x\leq4.
+$$
+
+The solution set is
+
+$$
+S=[-4,-2]\cup[2,4].
+$$
+
+</details>
+
+</MathBlock>
+
+<Desmos
+    height={400}
+    description="Graphical interpretation of a nested absolute value inequality"
+    expressions={[
+        {
+            id: "nested",
+            latex: "y=\\left|\\left|x\\right|-3\\right|",
+            color: "#2d70b3",
+            lineWidth: 3
+        },
+        {
+            id: "boundary",
+            latex: "y=1",
+            color: "#c74440"
+        },
+        {
+            id: "left-solutions",
+            latex: "y=0\\left\\{-4\\le x\\le-2\\right\\}",
+            color: "#388c46",
+            lineWidth: 5
+        },
+        {
+            id: "right-solutions",
+            latex: "y=0\\left\\{2\\le x\\le4\\right\\}",
+            color: "#388c46",
+            lineWidth: 5
+        },
+        {
+            id: "endpoints",
+            latex: "([-4,-2,2,4],[0,0,0,0])",
+            color: "#388c46",
+            pointSize: 10
+        },
+        {
+            id: "intersections",
+            latex: "([-4,-2,2,4],[1,1,1,1])",
+            color: "#c74440",
+            pointSize: 9
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -7,
+        right: 7,
+        bottom: -2,
+        top: 5
+    }}
+    caption="Figure 3.8.3. The nested absolute value expression lies at or below one on two disjoint intervals."
+/>
+
+<MathBlock type="exercise" id="triangle-inequality-challenge" title="The Triangle Inequality">
+
+Show that for any real numbers $a$ and $b$,
+
+$$
+|a+b|\leq|a|+|b|.
+$$
+
+Hint: Begin with
+
+$$
+-|a|\leq a\leq|a|
+$$
+
+and the corresponding inequalities for $b$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+From the definition of absolute value,
+
+$$
+-|a|\leq a\leq|a|
+$$
+
+and
+
+$$
+-|b|\leq b\leq|b|.
+$$
+
+Adding the corresponding inequalities gives
+
+$$
+-|a|-|b|\leq a+b\leq|a|+|b|.
+$$
+
+Equivalently,
+
+$$
+-(|a|+|b|)
+\leq a+b
+\leq|a|+|b|.
+$$
+
+If $|a|+|b|>0$, the characterization of absolute value inequalities gives
+
+$$
+|a+b|\leq|a|+|b|.
+$$
+
+If $|a|+|b|=0$, then both $a$ and $b$ must be zero, so the inequality also holds.
+
+This establishes the triangle inequality for real numbers.
+
+Geometrically, the result expresses the fact that traveling directly between two points cannot require more distance than traveling through an intermediate point.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "3.7. Applications of Inequalities",
+        path: "/mathematics/algebra-1/03-inequalities/applications-of-inequalities/"
+    }}
+    next={{
+        title: "4.1. The Cartesian Coordinate System",
+        path: "/mathematics/algebra-1/04-relations-and-functions/cartesian-coordinate-system/"
+    }}
+/>
+
+</NotesLayout>

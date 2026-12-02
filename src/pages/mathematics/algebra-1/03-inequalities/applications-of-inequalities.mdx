@@ -1,0 +1,735 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Applications of Inequalities">
+
+<TableOfContents />
+
+# 3.7. Applications of Inequalities
+
+An equation describes a condition that must hold exactly. In many applications, however, exact equality is either unnecessary or impossible.
+
+A manufacturer might require a component to have a length within a certain tolerance. A business might need its revenue to exceed its operating costs. A chemical process might require a temperature to remain within a specified range.
+
+Each of these problems involves a constraint.
+
+<MathBlock type="definition" id="constraint" title="Constraint">
+
+A **constraint** is a condition restricting the permissible values of one or more quantities in a mathematical model.
+
+A value satisfying every applicable constraint is called a feasible value.
+
+</MathBlock>
+
+Constraints may arise from physical limitations, financial requirements, or other conditions imposed by the problem.
+
+## Maximum and Minimum Requirements
+
+Suppose we have a budget of fifty dollars. A service charges an initial fee of fourteen dollars and an additional six dollars per hour.
+
+If $h$ represents the number of hours, the total cost is
+
+$$
+C=14+6h.
+$$
+
+We don't necessarily want to spend exactly fifty dollars. We want the cost to remain within our budget.
+
+$$
+14+6h\leq50.
+$$
+
+<MathBlock type="example" id="budget-constraint" title="Working Within a Budget">
+
+Solving the inequality gives
+
+$$
+\begin{aligned}
+6h&\leq36\\
+h&\leq6.
+\end{aligned}
+$$
+
+But the number of hours cannot be negative, so there is another constraint.
+
+$$
+h\geq0.
+$$
+
+Combining the two conditions, the feasible values are
+
+$$
+0\leq h\leq6.
+$$
+
+The maximum rental duration is six hours.
+
+</MathBlock>
+
+<Desmos
+    height={370}
+    description="Comparing a service cost with an adjustable budget"
+    expressions={[
+        {
+            id: "b",
+            latex: "b=50",
+            sliderBounds: {
+                min: "0",
+                max: "80",
+                step: "2"
+            }
+        },
+        {
+            id: "cost",
+            latex: "y=14+6x\\left\\{x\\ge0\\right\\}",
+            color: "#2d70b3"
+        },
+        {
+            id: "budget",
+            latex: "y=b",
+            color: "#c74440"
+        },
+        {
+            id: "feasible",
+            latex: "y=0\\left\\{x\\ge0\\right\\}\\left\\{14+6x\\le b\\right\\}",
+            color: "#388c46",
+            lineWidth: 5
+        },
+        {
+            id: "endpoint",
+            latex: "((b-14)/6,0)\\left\\{b\\ge14\\right\\}",
+            color: "#388c46"
+        },
+        {
+            id: "control",
+            latex: "(0,b)",
+            color: "#c74440",
+            dragMode: "Y",
+            showLabel: true,
+            label: "Budget = ${b}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        xAxisStep: 1,
+        yAxisStep: 10,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -1,
+        right: 12,
+        bottom: -10,
+        top: 95
+    }}
+    caption="Figure 3.7.1. The green interval represents affordable rental durations."
+/>
+
+Try reducing the budget below fourteen dollars.
+
+Even a rental duration of zero hours would exceed the budget because of the initial fee. The feasible solution set becomes empty.
+
+<MathBlock type="exercise" id="integer-budget" title="Purchasing Whole Items">
+
+You have thirty dollars to purchase notebooks costing four dollars each.
+
+How many notebooks can you purchase without exceeding your budget?
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $n$ represent the number of notebooks.
+
+$$
+4n\leq30.
+$$
+
+Dividing by four gives
+
+$$
+n\leq7.5.
+$$
+
+Since $n$ must be a nonnegative integer, its feasible values are
+
+$$
+\{0,1,2,3,4,5,6,7\}.
+$$
+
+At most seven notebooks can be purchased.
+
+</details>
+
+</MathBlock>
+
+Notice that rounding to the nearest integer would give eight, which violates the budget. The direction in which we round depends on the constraint.
+
+## Comparing Mathematical Models
+
+In Chapter 2, we compared two pricing plans by determining when their costs were equal.
+
+Inequalities allow us to answer a more useful question: over what range of values is one plan less expensive than the other?
+
+<MathBlock type="example" id="comparing-pricing-plans" title="Choosing Between Pricing Plans">
+
+Plan A charges forty dollars initially and twenty dollars per month.
+
+Plan B charges thirty dollars per month, with no initial fee.
+
+We want to determine when Plan A is less expensive.
+
+Let $m$ represent the number of months.
+
+$$
+40+20m<30m.
+$$
+
+Subtracting $20m$ gives
+
+$$
+40<10m.
+$$
+
+Therefore,
+
+$$
+m>4.
+$$
+
+Plan A becomes less expensive after four months.
+
+If billing occurs in whole months, Plan A is cheaper beginning in month five.
+
+</MathBlock>
+
+<Desmos
+    height={400}
+    description="Identifying when one pricing model is less expensive"
+    expressions={[
+        {
+            id: "plan-a",
+            latex: "y=40+20x\\left\\{x\\ge0\\right\\}",
+            color: "#2d70b3"
+        },
+        {
+            id: "plan-b",
+            latex: "y=30x\\left\\{x\\ge0\\right\\}",
+            color: "#c74440"
+        },
+        {
+            id: "intersection",
+            latex: "(4,120)",
+            color: "#888888",
+            showLabel: true
+        },
+        {
+            id: "a-cheaper",
+            latex: "y=0\\left\\{x>4\\right\\}",
+            color: "#2d70b3",
+            lineWidth: 5
+        },
+        {
+            id: "b-cheaper",
+            latex: "y=0\\left\\{0\\le x<4\\right\\}",
+            color: "#c74440",
+            lineWidth: 5
+        },
+        {
+            id: "boundary",
+            latex: "(4,0)",
+            color: "#888888",
+            pointStyle: "OPEN"
+        },
+        {
+            id: "m",
+            latex: "m=2",
+            sliderBounds: {
+                min: "0",
+                max: "10",
+                step: "0.5"
+            }
+        },
+        {
+            id: "control",
+            latex: "(m,-20)",
+            color: "#888888",
+            dragMode: "X",
+            showLabel: true,
+            label: "Months = ${m}"
+        },
+        {
+            id: "cost-a",
+            latex: "(m,40+20m)",
+            color: "#2d70b3"
+        },
+        {
+            id: "cost-b",
+            latex: "(m,30m)",
+            color: "#c74440"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        xAxisStep: 1,
+        yAxisStep: 40,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -1,
+        right: 11,
+        bottom: -40,
+        top: 340
+    }}
+    caption="Figure 3.7.2. The intersection separates the regions where each plan is cheaper."
+/>
+
+The point of equality is important because it separates two different regions of comparison.
+
+<MathBlock type="exercise" id="profit-constraint" title="Making a Profit">
+
+A business has fixed operating costs of 200 dollars. Each item costs five dollars to produce and sells for thirteen dollars.
+
+How many items must the business sell to make a strictly positive profit, assuming every item produced is sold?
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $n$ represent the number of items.
+
+Revenue is
+
+$$
+R=13n,
+$$
+
+and total cost is
+
+$$
+C=200+5n.
+$$
+
+A positive profit requires $R>C$.
+
+$$
+13n>200+5n.
+$$
+
+Thus,
+
+$$
+8n>200,
+$$
+
+so $n>25$.
+
+Since the number of items must be an integer, the business must sell at least twenty-six items.
+
+At twenty-five items, it breaks even.
+
+</details>
+
+</MathBlock>
+
+## Constraints on Several Quantities
+
+Sometimes a mathematical model requires more than one inequality.
+
+<MathBlock type="example" id="temperature-constraints" title="An Operating Temperature Range">
+
+A laboratory instrument operates reliably between eighteen and twenty-six degrees Celsius, including both endpoints.
+
+The current temperature is twenty-one degrees Celsius. Let $\Delta T$ represent a change in temperature.
+
+The final temperature is
+
+$$
+21+\Delta T.
+$$
+
+The operating constraint is therefore
+
+$$
+18\leq21+\Delta T\leq26.
+$$
+
+Subtracting twenty-one from all three expressions gives
+
+$$
+-3\leq\Delta T\leq5.
+$$
+
+The temperature may decrease by at most three degrees or increase by at most five degrees.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="score-range" title="A Required Average">
+
+A student has received scores of eighty, eighty-five, and ninety on three equally weighted examinations.
+
+What score on a fourth examination is required for an average of at least eighty-five?
+
+Assume examination scores range from zero to one hundred.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $x$ represent the fourth score.
+
+The average must satisfy
+
+$$
+\frac{80+85+90+x}{4}\geq85.
+$$
+
+Multiplying by four gives
+
+$$
+255+x\geq340,
+$$
+
+so
+
+$$
+x\geq85.
+$$
+
+The examination score cannot exceed one hundred.
+
+Combining the two constraints gives the feasible interval
+
+$$
+[85,100].
+$$
+
+</details>
+
+</MathBlock>
+
+## Measurement and Tolerance
+
+Physical measurements are rarely exact. Instruments have finite precision, and manufactured objects may differ slightly from their intended dimensions.
+
+Suppose a metal rod is intended to have a length of ten centimeters, with a permissible deviation of $0.2$ centimeters in either direction.
+
+If $L$ is its actual length, then the deviation from its intended length is
+
+$$
+L-10.
+$$
+
+This quantity is signed. A positive value indicates a rod that is too long, while a negative value indicates one that is too short.
+
+To measure the magnitude of the deviation, we use absolute value.
+
+$$
+|L-10|.
+$$
+
+<MathBlock type="definition" id="absolute-tolerance" title="Absolute Tolerance">
+
+A quantity $x$ lies within an absolute tolerance $\varepsilon\geq0$ of a target value $a$ if
+
+$$
+|x-a|\leq\varepsilon.
+$$
+
+Equivalently,
+
+$$
+a-\varepsilon\leq x\leq a+\varepsilon.
+$$
+
+</MathBlock>
+
+The Greek letter $\varepsilon$, pronounced epsilon, is often used to represent a small positive quantity.
+
+<Desmos
+    height={290}
+    description="An adjustable measurement tolerance"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=10",
+            sliderBounds: {
+                min: "9.5",
+                max: "10.5",
+                step: "0.05"
+            }
+        },
+        {
+            id: "r",
+            latex: "r=0.2",
+            sliderBounds: {
+                min: "0",
+                max: "0.5",
+                step: "0.05"
+            }
+        },
+        {
+            id: "accepted",
+            latex: "y=0\\left\\{\\left|x-a\\right|\\le r\\right\\}",
+            color: "#388c46",
+            lineWidth: 7
+        },
+        {
+            id: "lower",
+            latex: "(a-r,0)",
+            color: "#388c46",
+            showLabel: true,
+            label: "Lower limit"
+        },
+        {
+            id: "upper",
+            latex: "(a+r,0)",
+            color: "#388c46",
+            showLabel: true,
+            label: "Upper limit"
+        },
+        {
+            id: "target",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X",
+            showLabel: true,
+            label: "Target = ${a}"
+        },
+        {
+            id: "tolerance-control",
+            latex: "(9+4r,-0.4)",
+            color: "#c74440",
+            dragMode: "X",
+            showLabel: true,
+            label: "Tolerance = ${r}"
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 0.2,
+        lockViewport: true
+    }}
+    bounds={{
+        left: 8.8,
+        right: 11.2,
+        bottom: -0.8,
+        top: 0.8
+    }}
+    caption="Figure 3.7.3. Acceptable measurements form an interval around the target."
+/>
+
+<MathBlock type="example" id="manufacturing-tolerance" title="Manufacturing Tolerances">
+
+For our metal rod, the acceptance condition is
+
+$$
+|L-10|\leq0.2.
+$$
+
+Converting to a compound inequality,
+
+$$
+-0.2\leq L-10\leq0.2.
+$$
+
+Adding ten gives
+
+$$
+9.8\leq L\leq10.2.
+$$
+
+Any rod with a length in the interval $[9.8,10.2]$ centimeters satisfies the specified tolerance.
+
+</MathBlock>
+
+Sometimes tolerances are specified as percentages rather than absolute quantities.
+
+If a positive target value $a$ has a permissible deviation of $p\%$, then the corresponding absolute tolerance is
+
+$$
+\varepsilon=\frac{p}{100}a.
+$$
+
+<MathBlock type="exercise" id="relative-tolerance" title="Percentage Tolerance">
+
+A chemical solution is intended to have a concentration of $0.50$ moles per liter, with a tolerance of two percent of the target concentration.
+
+Determine the permissible concentration range.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The absolute tolerance is
+
+$$
+0.02(0.50)=0.01
+$$
+
+moles per liter.
+
+If $c$ represents the actual concentration,
+
+$$
+|c-0.50|\leq0.01.
+$$
+
+Therefore,
+
+$$
+0.49\leq c\leq0.51.
+$$
+
+The permissible concentration interval is
+
+$$
+[0.49,0.51]
+$$
+
+moles per liter.
+
+</details>
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="capacity-constraint" title="Weight Restrictions">
+
+An elevator has a maximum load of 800 kilograms.
+
+It currently carries equipment weighing 240 kilograms. Suppose each additional passenger has a mass of eighty kilograms.
+
+Determine the maximum number of additional passengers.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $n$ be the number of additional passengers.
+
+$$
+240+80n\leq800.
+$$
+
+Thus,
+
+$$
+80n\leq560,
+$$
+
+so $n\leq7$.
+
+Under the stated assumptions, at most seven additional passengers can enter.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="experimental-measurement" title="Measurement Agreement">
+
+An accepted reference value is 25.0 grams.
+
+An experimental measurement is considered acceptable if its absolute deviation from the reference value is at most $0.3$ grams.
+
+Determine the acceptable range and decide whether measurements of $24.6$, $25.2$, and $25.3$ grams are acceptable.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The measurement $m$ must satisfy
+
+$$
+|m-25.0|\leq0.3.
+$$
+
+Thus,
+
+$$
+24.7\leq m\leq25.3.
+$$
+
+The measurement $24.6$ is outside the acceptable range.
+
+Both $25.2$ and $25.3$ are inside the range, including its upper endpoint.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="combined-model-challenge" title="Production Constraints">
+
+A factory must produce at least one hundred units to fulfill an order.
+
+Its production cost is
+
+$$
+C=150+4n,
+$$
+
+where $n$ is the number of units produced and $C$ is measured in dollars.
+
+The production budget is 630 dollars.
+
+Determine every feasible production quantity.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The order requires
+
+$$
+n\geq100.
+$$
+
+The budget requires
+
+$$
+150+4n\leq630.
+$$
+
+Solving the second inequality gives
+
+$$
+4n\leq480,
+$$
+
+so $n\leq120$.
+
+Combining both constraints,
+
+$$
+100\leq n\leq120.
+$$
+
+Since the production quantity must be an integer, the feasible set is
+
+$$
+\{100,101,\ldots,120\}.
+$$
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "3.6. Absolute Value Inequalities",
+        path: "/mathematics/algebra-1/03-inequalities/absolute-value-inequalities/"
+    }}
+    next={{
+        title: "3.8. Chapter Summary and Review",
+        path: "/mathematics/algebra-1/03-inequalities/chapter-3-review/"
+    }}
+/>
+
+</NotesLayout>

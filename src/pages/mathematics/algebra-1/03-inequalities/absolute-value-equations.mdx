@@ -1,0 +1,661 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Absolute Value Equations">
+
+<TableOfContents />
+
+# 3.5. Absolute Value Equations
+
+Recall that the absolute value of a real number measures its distance from zero.
+
+$$
+|x|=
+\begin{cases}
+x,&x\geq0,\\
+-x,&x<0.
+\end{cases}
+$$
+
+For instance,
+
+$$
+|3|=|-3|=3.
+$$
+
+The numbers three and negative three occupy different positions on the number line, but they are the same distance from the origin.
+
+What if we want to describe all numbers a certain distance away from a point other than zero?
+
+## Absolute Value and Distance
+
+Consider the numbers two and five.
+
+Their separation is three, which can be calculated by subtracting the smaller number from the larger.
+
+$$
+5-2=3.
+$$
+
+But if we don't know which of two numbers is larger, subtraction alone might produce a negative result.
+
+Absolute value removes this difficulty.
+
+<MathBlock type="definition" id="distance-between-real-numbers" title="Distance Between Real Numbers">
+
+The distance between two real numbers $a$ and $b$ is
+
+$$
+d(a,b)=|a-b|.
+$$
+
+</MathBlock>
+
+Notice that
+
+$$
+|a-b|=|b-a|.
+$$
+
+The distance from $a$ to $b$ is the same as the distance from $b$ to $a$.
+
+<Desmos
+    height={270}
+    description="Absolute value as distance between two real numbers"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=-2",
+            sliderBounds: {
+                min: "-5",
+                max: "5",
+                step: "0.25"
+            }
+        },
+        {
+            id: "b",
+            latex: "b=3",
+            sliderBounds: {
+                min: "-5",
+                max: "5",
+                step: "0.25"
+            }
+        },
+        {
+            id: "segment",
+            latex: "(a+t(b-a),0)",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#388c46",
+            lineWidth: 5
+        },
+        {
+            id: "first",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X",
+            showLabel: true,
+            label: "a = ${a}"
+        },
+        {
+            id: "second",
+            latex: "(b,0)",
+            color: "#c74440",
+            dragMode: "X",
+            showLabel: true,
+            label: "b = ${b}"
+        },
+        {
+            id: "d",
+            latex: "d=\\left|a-b\\right|"
+        },
+        {
+            id: "distance-label",
+            latex: "((a+b)/2,0.8)",
+            color: "#388c46",
+            pointOpacity: 0,
+            showLabel: true,
+            label: "Distance = ${d}"
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -2,
+        top: 2
+    }}
+    caption="Figure 3.5.1. Distance is independent of the order of the two points."
+/>
+
+Try dragging the blue point past the red point.
+
+Although the sign of $a-b$ changes, the distance remains nonnegative.
+
+<MathBlock type="exercise" id="distance-practice" title="Distances on the Number Line">
+
+Determine the distance between each pair of real numbers.
+
+1. $-3$ and $5$.
+2. $-7$ and $-2$.
+3. $\frac12$ and $\frac72$.
+4. $a$ and $a+4$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+|-3-5|&=8,\\
+|-7-(-2)|&=5,\\
+\left|\frac12-\frac72\right|&=3,\\
+|a-(a+4)|&=4.
+\end{aligned}
+$$
+
+In the final expression, the value of $a$ does not affect the distance.
+
+</details>
+
+</MathBlock>
+
+## Equations Describing Distance
+
+Suppose we want to find every number whose distance from three is exactly two.
+
+We can represent this condition with the equation
+
+$$
+|x-3|=2.
+$$
+
+Before attempting any algebra, think about where those numbers must lie.
+
+There is one number two units to the left of three and another number two units to its right.
+
+<Desmos
+    height={260}
+    description="Numbers at a fixed distance from an adjustable center"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=1",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "r",
+            latex: "r=2",
+            sliderBounds: {
+                min: "0",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "center",
+            latex: "(a,0)",
+            color: "#c74440",
+            dragMode: "X",
+            showLabel: true,
+            label: "a = ${a}"
+        },
+        {
+            id: "left",
+            latex: "(a-r,0)",
+            color: "#2d70b3",
+            showLabel: true,
+            label: "a - r"
+        },
+        {
+            id: "right",
+            latex: "(a+r,0)",
+            color: "#2d70b3",
+            showLabel: true,
+            label: "a + r"
+        },
+        {
+            id: "left-distance",
+            latex: "(a-rt,0.6)",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#388c46",
+            lineWidth: 3
+        },
+        {
+            id: "right-distance",
+            latex: "(a+rt,0.6)",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#388c46",
+            lineWidth: 3
+        },
+        {
+            id: "radius-control",
+            latex: "(r,-1.5)",
+            color: "#388c46",
+            dragMode: "X",
+            showLabel: true,
+            label: "r = ${r}"
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -7,
+        right: 7,
+        bottom: -3,
+        top: 3
+    }}
+    caption="Figure 3.5.2. The two blue points are equally distant from the red center."
+/>
+
+The equation
+
+$$
+|x-a|=r
+$$
+
+asks for the numbers at distance $r$ from the center $a$.
+
+When $r>0$, there are exactly two such numbers:
+
+$$
+x=a-r
+$$
+
+and
+
+$$
+x=a+r.
+$$
+
+When $r=0$, those two numbers coincide at $a$.
+
+A negative value of $r$ is impossible because distance cannot be negative.
+
+<MathBlock type="theorem" id="absolute-value-equation" title="Solutions of an Absolute Value Equation">
+
+Let $u$ be a real number and let $r>0$.
+
+Then
+
+$$
+|u|=r
+\quad\Longleftrightarrow\quad
+u=r\text{ or }u=-r.
+$$
+
+If $r=0$, then $|u|=r$ precisely when $u=0$.
+
+If $r<0$, there are no real solutions.
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+By the definition of absolute value, either $u\geq0$ or $u<0$.
+
+If $u\geq0$, then $|u|=u$. Therefore, $|u|=r$ requires $u=r$.
+
+If $u<0$, then $|u|=-u$. Therefore, $|u|=r$ requires $u=-r$.
+
+Conversely, both $r$ and $-r$ have absolute value $r$ when $r>0$.
+
+The remaining cases follow from the nonnegativity of absolute value.
+
+</MathBlock>
+
+<MathBlock type="example" id="solving-absolute-value" title="Solving an Absolute Value Equation">
+
+Solve
+
+$$
+|2x-5|=7.
+$$
+
+The expression inside the absolute value must equal either seven or negative seven.
+
+$$
+2x-5=7
+$$
+
+or
+
+$$
+2x-5=-7.
+$$
+
+Solving the first equation gives
+
+$$
+x=6.
+$$
+
+Solving the second gives
+
+$$
+x=-1.
+$$
+
+Therefore,
+
+$$
+S=\{-1,6\}.
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="absolute-equations-practice" title="Solving Absolute Value Equations">
+
+Solve each equation.
+
+1. $|x-4|=3$
+2. $|3x+1|=10$
+3. $|2x-8|=0$
+4. $|x+5|=-2$
+
+<details>
+
+<summary>Show Solution</summary>
+
+For the first equation,
+
+$$
+x-4=\pm3,
+$$
+
+so $x=1$ or $x=7$.
+
+For the second,
+
+$$
+3x+1=\pm10.
+$$
+
+Hence, $x=3$ or $x=-\frac{11}{3}$.
+
+For the third, the expression inside the absolute value must equal zero, so $x=4$.
+
+The fourth equation has no solutions because an absolute value cannot be negative.
+
+</details>
+
+</MathBlock>
+
+## The Graph of Absolute Value
+
+We can also understand these equations by examining the graph of
+
+$$
+y=|x|.
+$$
+
+For nonnegative values of $x$, the graph agrees with $y=x$.
+
+For negative values, it agrees with $y=-x$.
+
+The two pieces meet at the origin, forming a V-shaped graph.
+
+<Desmos
+    height={400}
+    description="The graph of an absolute value and a horizontal line"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=1",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "r",
+            latex: "r=3",
+            sliderBounds: {
+                min: "-2",
+                max: "5",
+                step: "0.25"
+            }
+        },
+        {
+            id: "absolute-value",
+            latex: "y=\\left|x-a\\right|",
+            color: "#2d70b3"
+        },
+        {
+            id: "horizontal",
+            latex: "y=r",
+            color: "#c74440"
+        },
+        {
+            id: "vertex",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X",
+            showLabel: true,
+            label: "a = ${a}"
+        },
+        {
+            id: "height-control",
+            latex: "(0,r)",
+            color: "#c74440",
+            dragMode: "Y",
+            showLabel: true,
+            label: "r = ${r}"
+        },
+        {
+            id: "left-intersection",
+            latex: "(a-r,r)\\left\\{r\\ge0\\right\\}",
+            color: "#388c46",
+            showLabel: true
+        },
+        {
+            id: "right-intersection",
+            latex: "(a+r,r)\\left\\{r\\ge0\\right\\}",
+            color: "#388c46",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -8,
+        right: 8,
+        bottom: -3,
+        top: 8
+    }}
+    caption="Figure 3.5.3. Intersections represent solutions of the equation |x-a|=r."
+/>
+
+Changing the height of the red line allows us to observe all three possibilities.
+
+A positive height produces two intersections, a height of zero produces one intersection, and a negative height produces no intersections.
+
+## Isolating an Absolute Value Expression
+
+Sometimes an absolute value is part of a larger expression.
+
+<MathBlock type="example" id="isolating-absolute-value" title="Isolating the Absolute Value">
+
+Solve
+
+$$
+2|x-3|+4=14.
+$$
+
+We first need to isolate the absolute value itself.
+
+$$
+\begin{aligned}
+2|x-3|&=10\\
+|x-3|&=5.
+\end{aligned}
+$$
+
+Now the expression inside the absolute value must equal five or negative five.
+
+$$
+x-3=5
+\quad\text{or}\quad
+x-3=-5.
+$$
+
+Therefore,
+
+$$
+S=\{-2,8\}.
+$$
+
+</MathBlock>
+
+Notice that we didn't split the original equation into two cases until the absolute value expression was isolated.
+
+<MathBlock type="exercise" id="isolating-absolute-value-practice" title="Isolating Before Solving">
+
+Solve each equation.
+
+1. $3|x+1|-2=10$
+2. $5-2|x-4|=1$
+3. $2|x+3|+7=3$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first equation simplifies to
+
+$$
+|x+1|=4,
+$$
+
+giving $x=-5$ or $x=3$.
+
+The second simplifies to
+
+$$
+|x-4|=2,
+$$
+
+giving $x=2$ or $x=6$.
+
+The third simplifies to
+
+$$
+|x+3|=-2.
+$$
+
+Since absolute values are nonnegative, there are no solutions.
+
+</details>
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="midpoint-equation" title="Equidistant Points">
+
+Find the real number that is equally distant from negative two and six.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The point must satisfy
+
+$$
+|x+2|=|x-6|.
+$$
+
+Geometrically, the only such point lies halfway between negative two and six.
+
+$$
+x=\frac{-2+6}{2}=2.
+$$
+
+Indeed,
+
+$$
+|2+2|=|2-6|=4.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="constructing-absolute-equations" title="Constructing an Absolute Value Equation">
+
+Construct an equation of the form
+
+$$
+|x-a|=r
+$$
+
+whose solution set is $\{-4,10\}$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The center must be the midpoint of the two solutions.
+
+$$
+a=\frac{-4+10}{2}=3.
+$$
+
+Their distance from the center is seven.
+
+$$
+r=|10-3|=7.
+$$
+
+Thus, the required equation is
+
+$$
+|x-3|=7.
+$$
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "3.4. Compound Inequalities",
+        path: "/mathematics/algebra-1/03-inequalities/compound-inequalities/"
+    }}
+    next={{
+        title: "3.6. Absolute Value Inequalities",
+        path: "/mathematics/algebra-1/03-inequalities/absolute-value-inequalities/"
+    }}
+/>
+
+</NotesLayout>

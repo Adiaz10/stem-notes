@@ -1,0 +1,682 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Properties of Inequalities">
+
+<TableOfContents />
+
+# 3.2. Properties of Inequalities
+
+When we solved equations, we relied on the fact that certain operations preserve equality. Adding the same number to two equal quantities, for instance, leaves them equal.
+
+What happens when the two quantities aren't equal?
+
+Suppose
+
+$$
+2<5.
+$$
+
+Adding four to both sides gives
+
+$$
+6<9.
+$$
+
+The numbers themselves have changed, but their relative order hasn't.
+
+Will every operation behave this way?
+
+## Order on the Real Numbers
+
+Before investigating arithmetic operations, let's establish a few fundamental properties of order.
+
+<MathBlock type="axiom" id="trichotomy-property" title="Trichotomy">
+
+For any real numbers $a$ and $b$, exactly one of the following statements is true.
+
+$$
+a<b,\qquad a=b,\qquad a>b.
+$$
+
+</MathBlock>
+
+In terms of the number line, this means that $a$ must lie to the left of $b$, coincide with $b$, or lie to its right.
+
+<MathBlock type="axiom" id="transitive-property" title="Transitive Property of Order">
+
+If $a<b$ and $b<c$, then
+
+$$
+a<c.
+$$
+
+</MathBlock>
+
+We often combine the original two inequalities into a single statement.
+
+$$
+a<b<c.
+$$
+
+This notation means that both $a<b$ and $b<c$ hold.
+
+<MathBlock type="exercise" id="order-reasoning" title="Reasoning About Order">
+
+Suppose
+
+$$
+a<b,\qquad c<a,\qquad b<d.
+$$
+
+Arrange the four quantities from least to greatest.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Combining the given inequalities gives
+
+$$
+c<a<b<d.
+$$
+
+The transitive property also tells us that $c<b$, $c<d$, and $a<d$.
+
+</details>
+
+</MathBlock>
+
+## Addition and Subtraction
+
+Let's return to the inequality $2<5$.
+
+Adding a constant to both sides can be interpreted geometrically as translating both points along the number line by the same distance.
+
+<Desmos
+    height={290}
+    description="Translating two ordered numbers"
+    expressions={[
+        {
+            id: "c",
+            latex: "c=0",
+            sliderBounds: {
+                min: "-6",
+                max: "3",
+                step: "0.5"
+            }
+        },
+        {
+            id: "original-axis",
+            latex: "y=2",
+            color: "#888888"
+        },
+        {
+            id: "new-axis",
+            latex: "y=-1",
+            color: "#888888"
+        },
+        {
+            id: "a",
+            latex: "(2,2)",
+            color: "#2d70b3",
+            showLabel: true,
+            label: "2"
+        },
+        {
+            id: "b",
+            latex: "(5,2)",
+            color: "#c74440",
+            showLabel: true,
+            label: "5"
+        },
+        {
+            id: "translated-a",
+            latex: "(2+c,-1)",
+            color: "#2d70b3",
+            showLabel: true,
+            label: "2 + c"
+        },
+        {
+            id: "translated-b",
+            latex: "(5+c,-1)",
+            color: "#c74440",
+            showLabel: true,
+            label: "5 + c"
+        },
+        {
+            id: "control",
+            latex: "(c,-3)",
+            color: "#388c46",
+            dragMode: "X",
+            showLabel: true,
+            label: "c = ${c}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        showYAxis: false,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 9,
+        bottom: -4,
+        top: 4
+    }}
+    caption="Figure 3.2.1. Translation preserves the order of two numbers."
+/>
+
+No matter how far we translate the points, the blue point remains to the left of the red point.
+
+<MathBlock type="axiom" id="addition-property" title="Addition Property of Inequalities">
+
+For real numbers $a$, $b$, and $c$, if $a<b$, then
+
+$$
+a+c<b+c.
+$$
+
+</MathBlock>
+
+As subtraction is simply addition of the additive inverse, we immediately obtain the corresponding subtraction property.
+
+<MathBlock type="theorem" id="subtraction-property" title="Subtraction Property of Inequalities">
+
+If $a<b$, then
+
+$$
+a-c<b-c
+$$
+
+for every real number $c$.
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+By the addition property,
+
+$$
+a+(-c)<b+(-c).
+$$
+
+Writing addition of the opposite as subtraction gives
+
+$$
+a-c<b-c.
+$$
+
+</MathBlock>
+
+Both results also apply to non-strict inequalities.
+
+<MathBlock type="exercise" id="addition-subtraction-practice" title="Translating Inequalities">
+
+Perform the indicated operation on both sides.
+
+1. Add seven to $-3<2$.
+2. Subtract four from $1<6$.
+3. Add negative five to $2\leq8$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+4&<9,\\
+-3&<2,\\
+-3&\leq3.
+\end{aligned}
+$$
+
+The order of the two quantities is preserved in every case.
+
+</details>
+
+</MathBlock>
+
+## Multiplication
+
+Multiplication has a slightly more complicated relationship with order.
+
+<MathBlock type="exercise" id="exploring-multiplication" title="Exploring Multiplication">
+
+Begin with the inequality
+
+$$
+2<5.
+$$
+
+Multiply both numbers by each of the following constants and determine their new order.
+
+$$
+3,\qquad \frac12,\qquad -1,\qquad -2,\qquad 0.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+6&<15,\\
+1&<\frac52,\\
+-2&>-5,\\
+-4&>-10,\\
+0&=0.
+\end{aligned}
+$$
+
+Positive factors preserve strict order.
+
+Negative factors reverse strict order.
+
+Multiplication by zero makes both numbers equal.
+
+</details>
+
+</MathBlock>
+
+Let's visualize what happened. The upper number line represents two original numbers, while the lower number line represents their products with a variable constant $k$.
+
+<Desmos
+    height={340}
+    description="Investigating multiplication by positive and negative factors"
+    expressions={[
+        {
+            id: "k",
+            latex: "k=1",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "upper",
+            latex: "y=2",
+            color: "#888888"
+        },
+        {
+            id: "lower",
+            latex: "y=-1",
+            color: "#888888"
+        },
+        {
+            id: "original-a",
+            latex: "(1,2)",
+            color: "#2d70b3",
+            showLabel: true,
+            label: "1"
+        },
+        {
+            id: "original-b",
+            latex: "(3,2)",
+            color: "#c74440",
+            showLabel: true,
+            label: "3"
+        },
+        {
+            id: "connection-a",
+            latex: "(1+t(k-1),2-3t)",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#2d70b3",
+            lineOpacity: 0.4
+        },
+        {
+            id: "connection-b",
+            latex: "(3+t(3k-3),2-3t)",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#c74440",
+            lineOpacity: 0.4
+        },
+        {
+            id: "product-a",
+            latex: "(k,-1)",
+            color: "#2d70b3",
+            showLabel: true,
+            label: "${k}"
+        },
+        {
+            id: "product-b",
+            latex: "(3k,-1)",
+            color: "#c74440",
+            showLabel: true,
+            label: "3k"
+        },
+        {
+            id: "control",
+            latex: "(k,-3)",
+            color: "#388c46",
+            dragMode: "X",
+            showLabel: true,
+            label: "k = ${k}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -10,
+        right: 10,
+        bottom: -4,
+        top: 4
+    }}
+    caption="Figure 3.2.2. Multiplication changes order according to the sign of the multiplier."
+/>
+
+Try moving $k$ gradually from a positive value to a negative value.
+
+At zero, the two points collapse into the same point. Once $k$ becomes negative, their order reverses.
+
+<MathBlock type="axiom" id="positive-multiplication" title="Multiplication by a Positive Number">
+
+If $a<b$ and $c>0$, then
+
+$$
+ac<bc.
+$$
+
+</MathBlock>
+
+The behavior of negative factors can be derived from the addition and positive multiplication properties.
+
+<MathBlock type="theorem" id="negative-multiplication" title="Multiplication by a Negative Number">
+
+If $a<b$ and $c<0$, then
+
+$$
+ac>bc.
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Since $a<b$, adding $-a-b$ to both sides gives
+
+$$
+-b<-a.
+$$
+
+Because $c<0$, the number $-c$ is positive.
+
+We may therefore multiply both sides by $-c$ without reversing the inequality.
+
+$$
+(-b)(-c)<(-a)(-c).
+$$
+
+Simplifying,
+
+$$
+bc<ac.
+$$
+
+Equivalently,
+
+$$
+ac>bc.
+$$
+
+</MathBlock>
+
+In particular, multiplying by negative one reverses the order of two numbers.
+
+$$
+a<b
+\quad\Longleftrightarrow\quad
+-a>-b.
+$$
+
+Geometrically, negation reflects the number line across the origin.
+
+<Desmos
+    height={280}
+    description="Reflection across the origin"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=1",
+            sliderBounds: {
+                min: "-4",
+                max: "3",
+                step: "0.25"
+            }
+        },
+        {
+            id: "b",
+            latex: "b=a+2"
+        },
+        {
+            id: "axis-one",
+            latex: "y=1",
+            color: "#888888"
+        },
+        {
+            id: "axis-two",
+            latex: "y=-1",
+            color: "#888888"
+        },
+        {
+            id: "original-a",
+            latex: "(a,1)",
+            color: "#2d70b3",
+            dragMode: "X",
+            showLabel: true,
+            label: "a"
+        },
+        {
+            id: "original-b",
+            latex: "(b,1)",
+            color: "#c74440",
+            showLabel: true,
+            label: "b"
+        },
+        {
+            id: "reflected-a",
+            latex: "(-a,-1)",
+            color: "#2d70b3",
+            showLabel: true,
+            label: "-a"
+        },
+        {
+            id: "reflected-b",
+            latex: "(-b,-1)",
+            color: "#c74440",
+            showLabel: true,
+            label: "-b"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -3,
+        top: 3
+    }}
+    caption="Figure 3.2.3. Negation reverses the order of the original points."
+/>
+
+## Division
+
+Division by a nonzero number is equivalent to multiplication by its reciprocal.
+
+The sign of the reciprocal is the same as the sign of the original number. Consequently, division obeys the same order rules as multiplication.
+
+<MathBlock type="theorem" id="division-property" title="Division Properties of Inequalities">
+
+If $a<b$ and $c>0$, then
+
+$$
+\frac{a}{c}<\frac{b}{c}.
+$$
+
+If $a<b$ and $c<0$, then
+
+$$
+\frac{a}{c}>\frac{b}{c}.
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="division-practice" title="Dividing Inequalities">
+
+Divide both sides of each inequality by the specified number.
+
+1. $6<18$, divided by three.
+2. $-12<8$, divided by negative four.
+3. $-15\geq-25$, divided by negative five.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+2&<6,\\
+3&>-2,\\
+3&\leq5.
+\end{aligned}
+$$
+
+The final two inequality symbols reverse because the divisors are negative.
+
+</details>
+
+</MathBlock>
+
+## Equivalent Inequalities
+
+Two inequalities are equivalent if they have identical solution sets.
+
+Just as with equations, reversible transformations allow us to replace a complicated inequality with a simpler one.
+
+The important difference is that multiplying or dividing by a negative quantity requires us to reverse the inequality symbol.
+
+<MathBlock type="example" id="equivalence-example" title="Preserving a Solution Set">
+
+Consider
+
+$$
+-2x<6.
+$$
+
+Dividing by negative two gives the equivalent inequality
+
+$$
+x>-3.
+$$
+
+To see why reversing the symbol matters, consider $x=0$.
+
+The original inequality becomes
+
+$$
+0<6,
+$$
+
+which is true.
+
+Our transformed inequality also holds:
+
+$$
+0>-3.
+$$
+
+Had we forgotten to reverse the symbol, we would have obtained $x<-3$, incorrectly excluding zero from the solution set.
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="order-properties-practice" title="Applying Properties of Order">
+
+Suppose $a<b$. Determine the correct inequality symbol between the following pairs.
+
+1. $a+7$ and $b+7$
+2. $4a$ and $4b$
+3. $-3a$ and $-3b$
+4. $a-12$ and $b-12$
+5. $\frac{a}{-5}$ and $\frac{b}{-5}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+a+7&<b+7,\\
+4a&<4b,\\
+-3a&>-3b,\\
+a-12&<b-12,\\
+\frac{a}{-5}&>\frac{b}{-5}.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="unknown-multiplier" title="Multiplication by an Unknown Quantity">
+
+Suppose $a<b$.
+
+Can we conclude that
+
+$$
+ax<bx
+$$
+
+for every real number $x$?
+
+<details>
+
+<summary>Show Solution</summary>
+
+No. The relationship depends on the sign of $x$.
+
+If $x>0$, then $ax<bx$.
+
+If $x<0$, then $ax>bx$.
+
+If $x=0$, then $ax=bx=0$.
+
+Without knowing the sign of the multiplier, we cannot determine a single inequality that holds in every case.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "3.1. Inequalities and Solution Sets",
+        path: "/mathematics/algebra-1/03-inequalities/inequalities-and-solution-sets/"
+    }}
+    next={{
+        title: "3.3. Solving Linear Inequalities",
+        path: "/mathematics/algebra-1/03-inequalities/solving-linear-inequalities/"
+    }}
+/>
+
+</NotesLayout>

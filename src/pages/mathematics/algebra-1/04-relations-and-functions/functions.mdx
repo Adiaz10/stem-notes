@@ -1,0 +1,505 @@
+
+import NotesLayout from '../../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../../components/MathBlock.astro';
+import Desmos from '../../../../components/Desmos.astro';
+import TableOfContents from '../../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Functions">
+
+<TableOfContents />
+
+# 4.3. Functions
+
+Suppose we want to describe the relationship between the side length of a square and its area.
+
+If the side length is $s$, then its area is
+
+$$
+A=s^2.
+$$
+
+Every permissible side length determines exactly one area.
+
+A square with side length three has area nine. It cannot simultaneously have an area of sixteen.
+
+This uniqueness is the distinguishing feature of a function.
+
+Before introducing a formal definition, let's compare several relations.
+
+<MathBlock type="exercise" id="exploring-function-uniqueness" title="Comparing Relations">
+
+Consider the relations
+
+$$
+R_1=\{(1,2),(2,4),(3,6)\},
+$$
+
+$$
+R_2=\{(1,4),(2,4),(3,4)\},
+$$
+
+and
+
+$$
+R_3=\{(1,2),(1,5),(2,4)\}.
+$$
+
+In which relations does each first coordinate appearing in the relation have exactly one corresponding second coordinate?
+
+<details>
+
+<summary>Show Solution</summary>
+
+In $R_1$, each first coordinate has exactly one corresponding second coordinate.
+
+The same is true in $R_2$, even though several first coordinates share the same second coordinate.
+
+In $R_3$, the first coordinate one corresponds to both two and five.
+
+Thus, $R_1$ and $R_2$ satisfy the stated condition, while $R_3$ does not.
+
+</details>
+
+</MathBlock>
+
+The important distinction is not whether different inputs can share an output. They certainly can.
+
+The restriction is that a single input cannot be assigned multiple outputs.
+
+<MathBlock type="definition" id="function" title="Function">
+
+Let $A$ and $B$ be sets.
+
+A function from $A$ to $B$ is a relation assigning exactly one element of $B$ to every element of $A$.
+
+We denote a function by
+
+$$
+f:A\longrightarrow B.
+$$
+
+The set $A$ is called the domain of the function, and the set $B$ is called its codomain.
+
+For an input $x\in A$, the unique output assigned to $x$ is denoted by $f(x)$.
+
+</MathBlock>
+
+There are two requirements hidden in the phrase "exactly one."
+
+First, every element of the domain must have an output. Second, no element of the domain may have more than one output.
+
+<MathBlock type="example" id="function-from-finite-sets" title="A Function Between Finite Sets">
+
+Let
+
+$$
+A=\{1,2,3\}
+$$
+
+and
+
+$$
+B=\{2,4,6,8\}.
+$$
+
+The relation
+
+$$
+f=\{(1,2),(2,4),(3,6)\}
+$$
+
+defines a function from $A$ to $B$.
+
+Each element of $A$ is assigned exactly one element of $B$.
+
+Notice that eight belongs to the codomain even though it is not assigned to any input.
+
+A function is not required to use every element of its codomain.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="function-existence-uniqueness" title="Identifying Functions">
+
+Let
+
+$$
+A=\{1,2,3\},\qquad B=\{4,5,6\}.
+$$
+
+Determine which relations define functions from $A$ to $B$.
+
+1. $R_1=\{(1,4),(2,4),(3,5)\}$
+2. $R_2=\{(1,4),(2,5)\}$
+3. $R_3=\{(1,4),(1,5),(2,5),(3,6)\}$
+4. $R_4=\{(1,4),(2,6),(3,7)\}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Only $R_1$ defines a function from $A$ to $B$.
+
+The relation $R_2$ does not assign an output to three.
+
+The relation $R_3$ assigns two outputs to one.
+
+The relation $R_4$ assigns seven to three, but seven does not belong to the specified codomain.
+
+</details>
+
+</MathBlock>
+
+## Functions and Their Graphs
+
+Recall that the graph of a relation consists of its ordered pairs represented as points in the coordinate plane.
+
+For a real-valued function $f$ of a real variable, these ordered pairs have the form
+
+$$
+(x,f(x)).
+$$
+
+Consider the function
+
+$$
+f(x)=x^2.
+$$
+
+For every real input, there is exactly one output.
+
+<Desmos
+    height={410}
+    description="Every input of the square function has exactly one output"
+    expressions={[
+        {
+            id: "function",
+            latex: "y=x^2",
+            color: "#2d70b3"
+        },
+        {
+            id: "a",
+            latex: "a=2",
+            sliderBounds: {
+                min: "-3",
+                max: "3",
+                step: "0.1"
+            }
+        },
+        {
+            id: "vertical",
+            latex: "x=a",
+            color: "#888888"
+        },
+        {
+            id: "output",
+            latex: "(a,a^2)",
+            color: "#c74440",
+            pointSize: 12,
+            showLabel: true
+        },
+        {
+            id: "input",
+            latex: "(a,0)",
+            color: "#388c46",
+            dragMode: "X",
+            showLabel: true,
+            label: "x = ${a}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -5,
+        right: 5,
+        bottom: -2,
+        top: 12
+    }}
+    caption="Figure 4.3.1. Every vertical line intersects the graph of the square function exactly once."
+/>
+
+Drag the green point horizontally.
+
+Regardless of which input we select, the vertical line intersects the blue graph at exactly one point.
+
+Now consider the relation
+
+$$
+x^2+y^2=9.
+$$
+
+<Desmos
+    height={400}
+    description="A circular relation failing the vertical line test"
+    expressions={[
+        {
+            id: "circle",
+            latex: "x^2+y^2=9",
+            color: "#2d70b3"
+        },
+        {
+            id: "a",
+            latex: "a=0",
+            sliderBounds: {
+                min: "-4",
+                max: "4",
+                step: "0.1"
+            }
+        },
+        {
+            id: "vertical",
+            latex: "x=a",
+            color: "#888888"
+        },
+        {
+            id: "upper",
+            latex: "(a,\\sqrt{9-a^2})",
+            color: "#c74440",
+            pointSize: 12
+        },
+        {
+            id: "lower",
+            latex: "(a,-\\sqrt{9-a^2})",
+            color: "#c74440",
+            pointSize: 12
+        },
+        {
+            id: "control",
+            latex: "(a,-4)",
+            color: "#388c46",
+            dragMode: "X",
+            showLabel: true,
+            label: "x = ${a}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -5,
+        right: 5,
+        bottom: -5,
+        top: 5
+    }}
+    caption="Figure 4.3.2. Some vertical lines intersect the circular relation twice."
+/>
+
+When the vertical line passes through the interior of the circle, it intersects the graph at two points.
+
+The same input corresponds to two different outputs. Therefore, the entire circle cannot be the graph of a function of $x$.
+
+These observations give us a geometric criterion for determining whether a graph represents a function.
+
+<MathBlock type="theorem" id="vertical-line-test" title="Vertical Line Test">
+
+A relation $R\subseteq\mathbb{R}^2$ is the graph of a function on its set of first coordinates if and only if every vertical line intersects its graph at most once.
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Every point on a vertical line $x=a$ has the same first coordinate.
+
+If the line intersects the relation at two distinct points, then the input $a$ is associated with two different outputs.
+
+Therefore, the relation cannot define a function.
+
+Conversely, suppose every vertical line intersects the relation at most once.
+
+For every first coordinate appearing in the relation, there is at least one corresponding second coordinate.
+
+The intersection condition ensures there is at most one.
+
+Hence, every such first coordinate has exactly one corresponding output, so the relation defines a function.
+
+</MathBlock>
+
+Notice the distinction between "at most once" and "exactly once."
+
+A function need not be defined for every real number. A vertical line may fail to intersect its graph because the corresponding input is outside its domain.
+
+## Different Inputs Can Have the Same Output
+
+Consider the function
+
+$$
+f(x)=x^2.
+$$
+
+We have
+
+$$
+f(-2)=4
+$$
+
+and
+
+$$
+f(2)=4.
+$$
+
+The two different inputs produce the same output.
+
+This does not violate the definition of a function.
+
+<Desmos
+    height={390}
+    description="Different inputs producing the same output"
+    expressions={[
+        {
+            id: "function",
+            latex: "y=x^2",
+            color: "#2d70b3"
+        },
+        {
+            id: "h",
+            latex: "h=4",
+            sliderBounds: {
+                min: "0",
+                max: "9",
+                step: "0.25"
+            }
+        },
+        {
+            id: "horizontal",
+            latex: "y=h",
+            color: "#c74440"
+        },
+        {
+            id: "left",
+            latex: "(-\\sqrt h,h)",
+            color: "#388c46",
+            showLabel: true
+        },
+        {
+            id: "right",
+            latex: "(\\sqrt h,h)",
+            color: "#388c46",
+            showLabel: true
+        },
+        {
+            id: "control",
+            latex: "(0,h)",
+            color: "#c74440",
+            dragMode: "Y",
+            showLabel: true,
+            label: "y = ${h}"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -5,
+        right: 5,
+        bottom: -2,
+        top: 11
+    }}
+    caption="Figure 4.3.3. A horizontal line may intersect the graph of a function more than once."
+/>
+
+A function assigns a unique output to each input, but it does not necessarily assign a unique input to each output.
+
+We'll return to this distinction when we study inverse functions in a later course.
+
+<MathBlock type="example" id="constant-function" title="A Constant Function">
+
+Consider
+
+$$
+f(x)=3
+$$
+
+for every real number $x$.
+
+Although every input produces the same output, the relation is still a function.
+
+Its graph is the horizontal line $y=3$.
+
+</MathBlock>
+
+## Functions Without Formulas
+
+Not every function needs to be described by an algebraic expression.
+
+For example, assigning each calendar month its number of days defines a function if we specify a particular year.
+
+A table can define a function.
+
+A verbal rule can define a function.
+
+A graph can define a function.
+
+The formula is simply one possible representation of the underlying input-output relationship.
+
+<MathBlock type="exercise" id="function-representations" title="Functions in Everyday Relationships">
+
+Determine whether each rule defines a function on the specified inputs.
+
+1. Assign each real number its absolute value.
+2. Assign each positive real number all of its real square roots.
+3. Assign each triangle its perimeter.
+4. Assign each person all of their siblings.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first rule defines a function because every real number has exactly one absolute value.
+
+The second does not define a real-valued function because each positive real number has two real square roots.
+
+The third defines a function because each specified triangle has a unique perimeter.
+
+The fourth, interpreted as assigning individual siblings as outputs, does not generally define a function because a person may have zero or multiple siblings.
+
+It could instead define a function if the output were the entire set of that person's siblings.
+
+</details>
+
+</MathBlock>
+
+## Additional Practice
+
+<MathBlock type="exercise" id="function-equations" title="Identifying Functions from Equations">
+
+Determine whether each relation defines $y$ as a function of $x$ on the set of its permissible first coordinates.
+
+1. $y=3x-2$
+2. $y=|x|$
+3. $x=4$
+4. $y^2=x$
+5. $y=7$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The first, second, and fifth equations define functions because every permissible $x$ determines exactly one $y$.
+
+The third describes a vertical line. The input four corresponds to infinitely many outputs.
+
+The fourth does not define a function because, for example, $x=4$ corresponds to both $y=2$ and $y=-2$.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "4.2. Relations and Ordered Pairs",
+        path: "/mathematics/algebra-1/04-relations-and-functions/relations-and-ordered-pairs/"
+    }}
+    next={{
+        title: "4.4. Function Notation and Evaluation",
+        path: "/mathematics/algebra-1/04-relations-and-functions/function-notation-and-evaluation/"
+    }}
+/>
+
+</NotesLayout>
