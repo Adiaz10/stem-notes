@@ -1,0 +1,95 @@
+
+---
+import '../styles/global.css';
+
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0" />
+
+        <title>{title} | Open Textbook</title>
+
+        <script is:inline>
+            const preferredTheme = window.matchMedia(
+                '(prefers-color-scheme: dark)'
+            ).matches ? 'dark' : 'light';
+
+            document.documentElement.dataset.theme =
+                localStorage.getItem('theme') || preferredTheme;
+        </script>
+    </head>
+
+    <body>
+
+        <header class="site-header">
+            <nav class="navigation" aria-label="Main navigation">
+
+                <a class="site-name" href={import.meta.env.BASE_URL}>
+                    Open Textbook
+                </a>
+
+                <button
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Toggle light and dark mode"
+                >
+                    <svg class="moon-icon"
+                         width="22" height="22"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5">
+                        <path d="M20.9 13.3A9 9 0 0 1 10.7 3.1
+                                 9 9 0 1 0 20.9 13.3Z" />
+                    </svg>
+
+                    <svg class="sun-icon"
+                         width="22" height="22"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         stroke-linecap="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2 M12 20v2
+                                 M2 12h2 M20 12h2
+                                 M5 5l2 2 M17 17l2 2
+                                 M5 19l2-2 M17 7l2-2" />
+                    </svg>
+                </button>
+
+            </nav>
+        </header>
+
+        <div class="page">
+            <main>
+                <slot />
+            </main>
+        </div>
+
+        <script is:inline>
+            document.getElementById('theme-toggle')
+                .addEventListener('click', () => {
+                    const root = document.documentElement;
+
+                    const nextTheme =
+                        root.dataset.theme === 'dark'
+                            ? 'light'
+                            : 'dark';
+
+                    root.dataset.theme = nextTheme;
+                    localStorage.setItem('theme', nextTheme);
+                });
+        </script>
+
+    </body>
+</html>

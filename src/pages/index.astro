@@ -1,0 +1,59 @@
+
+---
+import NotesLayout from '../layouts/NotesLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<NotesLayout title="Home">
+
+    <div class="course-directory">
+
+        <section>
+            <h1>Open Textbook</h1>
+
+            <p>
+                A collection of free, interactive textbooks
+                in mathematics and the physical sciences.
+                These notes are designed to help anyone
+                learn independently.
+            </p>
+        </section>
+
+        <section>
+            <h2>Mathematics</h2>
+
+            <ul>
+                <li>
+                    <a href={`${base}/mathematics/algebra-1/`}>
+                        Algebra I
+                    </a>
+                </li>
+                <li>Geometry</li>
+                <li>Algebra II</li>
+                <li>Precalculus</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>General Chemistry</h2>
+
+            <ul>
+                <li>General Chemistry I</li>
+                <li>General Chemistry II</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Physical Chemistry</h2>
+
+            <ul>
+                <li>Thermodynamics</li>
+                <li>Statistical Mechanics</li>
+                <li>Quantum Mechanics</li>
+            </ul>
+        </section>
+
+    </div>
+
+</NotesLayout>

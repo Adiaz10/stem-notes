@@ -1,0 +1,141 @@
+
+<details class="lesson-toc" hidden>
+
+    <summary
+    class="toc-toggle"
+    aria-label="Toggle lesson table of contents"
+    >
+        <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+        >
+            <path d="M8 5h13 M8 12h13 M8 19h13" />
+            <path d="M3 5h1 M3 12h1 M3 19h1" />
+        </svg>
+    </summary>
+
+    <nav class="toc-panel" aria-label="Lesson contents">
+
+        <div class="toc-title">
+            Contents
+        </div>
+
+        <ul class="toc-list"></ul>
+
+    </nav>
+
+</details>
+
+<script>
+    const toc =
+        document.querySelector<HTMLDetailsElement>(
+            '.lesson-toc'
+        );
+
+    const list =
+        toc?.querySelector<HTMLUListElement>(
+            '.toc-list'
+        );
+
+    const main = document.querySelector('main');
+
+    if (toc && list && main) {
+
+        const entries = main.querySelectorAll<HTMLElement>(
+            'h2, h3, .math-block-label'
+        );
+
+        const usedIds = new Set(
+            Array.from(
+                document.querySelectorAll('[id]')
+            ).map(element => element.id)
+        );
+
+        entries.forEach((entry) => {
+
+            const title = entry.textContent?.trim();
+
+            if (!title) return;
+
+            const target =
+                entry.closest<HTMLElement>('.math-block')
+                || entry;
+
+            if (!target.id) {
+
+                const slug = title
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-+|-+$/g, '') || 'section';
+
+                let id = slug;
+                let count = 2;
+
+                while (usedIds.has(id)) {
+                    id = `${slug}-${count++}`;
+                }
+
+                target.id = id;
+                usedIds.add(id);
+            }
+
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+
+            link.textContent = title;
+            link.href = `#${target.id}`;
+
+            if (entry.tagName === 'H2') {
+                item.className = 'toc-section';
+            }
+
+            else if (entry.tagName === 'H3') {
+                item.className = 'toc-subsection';
+            }
+
+            else {
+                item.className = 'toc-math-block';
+
+                const color = getComputedStyle(target)
+                    .getPropertyValue('--block-color');
+
+                item.style.setProperty(
+                    '--toc-color',
+                    color
+                );
+            }
+
+            link.addEventListener('click', () => {
+                toc.open = false;
+            });
+
+            item.appendChild(link);
+            list.appendChild(item);
+
+        });
+
+        toc.hidden = list.children.length === 0;
+
+        document.addEventListener('click', event => {
+            if (
+                event.target instanceof Node &&
+                !toc.contains(event.target)
+            ) {
+                toc.open = false;
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && toc.open) {
+                toc.open = false;
+                toc.querySelector('summary')?.focus();
+            }
+        });
+    }
+</script>

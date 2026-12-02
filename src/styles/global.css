@@ -1,0 +1,939 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap');
+
+
+/* ==================================================
+   1. THEME VARIABLES
+   ================================================== */
+
+:root {
+    color-scheme: light;
+
+    --background: #ffffff;
+    --text: #202020;
+    --heading: #000000;
+
+    --link: #009909;
+    --link-hover: #006b06;
+
+    --border: rgba(128, 128, 128, 0.2);
+    --hover-background: rgba(128, 128, 128, 0.12);
+
+    --page-width: 1150px;
+    --text-width: 800px;
+
+    --definition-color: lch(50% 70 135);
+    --example-color: lch(50% 0 0);
+    --exercise-color: lch(50% 45 255);
+    --theorem-color: lch(50% 70 60);
+    --proof-color: lch(45% 70 310);
+    --corollary-color: lch(35% 65 285);
+    --lemma-color: lch(60% 100 80);
+    --axiom-color: lch(40% 90 40);
+    --assumption-color: lch(60% 50 360);
+}
+
+
+/* ==================================================
+   2. DARK MODE
+   ================================================== */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #181818;
+    --text: #e0e0e0;
+    --heading: #ffffff;
+
+    --link: #a0e0a0;
+    --link-hover: #c0ffc0;
+
+    --border: rgba(255, 255, 255, 0.1);
+    --hover-background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* ==================================================
+   3. GLOBAL RESET
+   ================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: 'Rubik', system-ui, sans-serif;
+    font-size: 16px;
+
+    background: var(--background);
+    color: var(--text);
+
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    line-height: 1.65;
+    font-weight: 400;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ==================================================
+   4. PAGE LAYOUT
+   ================================================== */
+
+.page {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 80px 32px 64px;
+}
+
+main {
+    width: 100%;
+    max-width: var(--text-width);
+    margin: 0 auto;
+    padding: 0;
+}
+
+section {
+    margin-bottom: 96px;
+}
+
+
+/* ==================================================
+   5. TYPOGRAPHY
+   ================================================== */
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--heading);
+    font-weight: 400;
+    text-align: center;
+}
+
+h1 {
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 0 0 32px;
+}
+
+h2 {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 48px 0 16px;
+}
+
+h3 {
+    font-size: 18px;
+    margin: 32px 0 16px;
+}
+
+h4 {
+    font-size: 16px;
+    margin: 24px 0 16px;
+}
+
+p {
+    margin: 0 0 16px;
+    text-align: justify;
+}
+
+strong,
+b {
+    font-weight: 700;
+}
+
+em,
+i {
+    font-style: italic;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+}
+
+ul,
+ol {
+    padding-left: 24px;
+    margin: 16px 0;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+}
+
+code,
+pre {
+    font-family: Menlo, Monaco, Consolas, monospace;
+}
+
+pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+
+/* ==================================================
+   6. NAVIGATION BAR
+   ================================================== */
+
+.site-header {
+    width: 100%;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+.navigation {
+    max-width: var(--page-width);
+    min-height: 56px;
+
+    margin: 0 auto;
+    padding: 8px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-name {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--heading);
+}
+
+.site-name:hover {
+    color: var(--heading);
+    text-decoration: none;
+}
+
+
+/* ==================================================
+   7. LIGHT / DARK MODE BUTTON
+   ================================================== */
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--heading);
+
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--hover-background);
+}
+
+.sun-icon {
+    display: none;
+}
+
+.moon-icon {
+    display: block;
+}
+
+:root[data-theme="dark"] .sun-icon {
+    display: block;
+}
+
+:root[data-theme="dark"] .moon-icon {
+    display: none;
+}
+
+
+/* ==================================================
+   8. HOMEPAGE COURSE DIRECTORY
+   ================================================== */
+
+.course-directory section {
+    margin-bottom: 40px;
+}
+
+.course-directory h2 {
+    text-align: left;
+    margin: 0 0 16px;
+}
+
+.course-directory ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.course-directory li {
+    margin-bottom: 12px;
+}
+
+
+/* ==================================================
+   9. TEXTBOOK TABLE OF CONTENTS
+   ================================================== */
+
+.table-of-contents section {
+    margin-bottom: 48px;
+}
+
+.table-of-contents h2 {
+    text-align: left;
+    margin: 24px 0 16px;
+}
+
+.table-of-contents ol {
+    list-style: none;
+    padding-left: 20px;
+    margin: 16px 0;
+}
+
+.table-of-contents li {
+    margin-bottom: 8px;
+}
+
+
+/* ==================================================
+   10. MATHEMATICAL ENVIRONMENTS
+   ================================================== */
+
+.math-block {
+    --block-color: var(--example-color);
+
+    border-left: 4px solid var(--block-color);
+
+    padding: 0 0 0 8px;
+    margin: 16px 0 24px;
+
+    background: transparent;
+}
+
+.math-block-label {
+    display: inline-block;
+
+    max-width: 100%;
+
+    background: var(--block-color);
+    color: #ffffff;
+
+    padding: 1px 6px;
+    border-radius: 6px;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    margin: 0 0 16px;
+
+    overflow-wrap: anywhere;
+}
+
+.math-block-content {
+    min-width: 0;
+}
+
+.math-block-content p {
+    margin: 0 0 16px;
+}
+
+.math-block-content > :first-child {
+    margin-top: 0;
+}
+
+.math-block-content > :last-child {
+    margin-bottom: 0;
+}
+
+.math-block-content ol,
+.math-block-content ul {
+    padding-left: 16px;
+    margin: 16px 0;
+}
+
+.math-block-content li {
+    margin-bottom: 12px;
+}
+
+.math-block-content li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==================================================
+   11. MATHEMATICAL ENVIRONMENT COLORS
+   ================================================== */
+
+/* Definition — Green */
+
+.math-block.definition {
+    --block-color: var(--definition-color);
+}
+
+
+/* Example — Gray */
+
+.math-block.example {
+    --block-color: var(--example-color);
+}
+
+
+/* Exercise — Blue */
+
+.math-block.exercise {
+    --block-color: var(--exercise-color);
+}
+
+
+/* Theorem and Proposition — Orange */
+
+.math-block.theorem,
+.math-block.proposition {
+    --block-color: var(--theorem-color);
+}
+
+
+/* Proof — Purple */
+
+.math-block.proof {
+    --block-color: var(--proof-color);
+}
+
+
+/* Corollary — Deep Blue */
+
+.math-block.corollary {
+    --block-color: var(--corollary-color);
+}
+
+
+/* Lemma — Yellow */
+
+.math-block.lemma {
+    --block-color: var(--lemma-color);
+}
+
+.math-block.lemma .math-block-label {
+    color: #181818;
+}
+
+
+/* Axiom — Red */
+
+.math-block.axiom {
+    --block-color: var(--axiom-color);
+}
+
+
+/* Assumption — Pink */
+
+.math-block.assumption {
+    --block-color: var(--assumption-color);
+}
+
+
+/* ==================================================
+   12. MATHJAX EQUATIONS
+   ================================================== */
+
+mjx-container {
+    color: inherit;
+}
+
+mjx-container[display="true"] {
+    display: block;
+
+    max-width: 100%;
+
+    text-align: center;
+
+    margin: 20px 0;
+    padding: 2px 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.math-block mjx-container[display="true"] {
+    margin: 16px 0;
+}
+
+mjx-container svg {
+    color: inherit;
+}
+
+li mjx-container {
+    vertical-align: middle;
+}
+
+
+/* ==================================================
+   13. EXPANDABLE EXERCISE SOLUTIONS
+   ================================================== */
+
+.math-block details {
+    margin-top: 32px;
+}
+
+.math-block summary {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100px;
+    min-height: 60px;
+
+    margin: 0 auto;
+    padding: 8px 16px;
+
+    border: 2px solid var(--text);
+    border-radius: 12px;
+
+    background: transparent;
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.1;
+
+    text-align: center;
+
+    list-style: none;
+    cursor: pointer;
+}
+
+.math-block summary::-webkit-details-marker {
+    display: none;
+}
+
+.math-block summary:hover {
+    background: var(--hover-background);
+}
+
+.math-block details[open] summary {
+    margin-bottom: 24px;
+}
+
+.math-block details > :last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==================================================
+   14. TABLES
+   ================================================== */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin: 24px 0;
+    font-size: 15px;
+}
+
+th,
+td {
+    padding: 8px 12px;
+
+    border-bottom: 1px solid var(--border);
+
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: var(--heading);
+    font-weight: 600;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* ==================================================
+   15. FIGURES AND CAPTIONS
+   ================================================== */
+
+figure {
+    margin: 24px 0;
+    text-align: center;
+}
+
+figure img {
+    display: block;
+    margin: 0 auto;
+}
+
+figcaption {
+    margin-top: 12px;
+
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* ==================================================
+   16. DESMOS AND INTERACTIVE APPLETS
+   ================================================== */
+
+.desmos-container {
+    width: 100%;
+    max-width: 100%;
+
+    height: 420px;
+
+    margin: 24px auto;
+
+    overflow: hidden;
+}
+
+.desmos-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.interactive-applet {
+    width: 100%;
+    max-width: 100%;
+    margin: 24px auto;
+}
+
+
+/* ==================================================
+   17. MOBILE RESPONSIVENESS
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 48px 16px;
+    }
+
+    .navigation {
+        padding: 8px 16px;
+    }
+
+    p {
+        text-align: left;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    section {
+        margin-bottom: 64px;
+    }
+
+    .math-block {
+        padding-left: 8px;
+    }
+
+    .math-block-label {
+        font-size: 15px;
+    }
+
+    .desmos-container {
+        height: 340px;
+    }
+
+    th,
+    td {
+        padding: 6px 8px;
+    }
+}
+
+
+/* ==================================================
+   18. ACCESSIBILITY
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* ==================================================
+   19. DESMOS INTERACTIVE GRAPHS
+   ================================================== */
+
+.desmos-figure {
+    width: 100%;
+    margin: 24px auto;
+}
+
+.desmos-graph {
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+}
+
+.desmos-loading {
+    text-align: center;
+    padding-top: 24px;
+}
+
+.desmos-figure figcaption {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* ==================================================
+   LESSON NAVIGATION
+   ================================================== */
+
+.lesson-navigation {
+    margin: 64px 0 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.return-to-course {
+    display: block;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.lesson-navigation-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.lesson-navigation-links > div:last-child {
+    text-align: right;
+}
+
+
+/* ==================================================
+   FLOATING TABLE OF CONTENTS
+   ================================================== */
+
+.lesson-toc {
+    position: fixed;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+.lesson-toc[hidden] {
+    display: none;
+}
+
+.toc-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 48px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: var(--background);
+    color: var(--text);
+
+    list-style: none;
+    cursor: pointer;
+}
+
+.toc-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.toc-toggle:hover {
+    background: var(--hover-background);
+}
+
+.toc-panel {
+    position: absolute;
+
+    right: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 320px;
+    max-width: calc(100vw - 90px);
+    max-height: 75vh;
+
+    padding: 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    background: var(--background);
+
+    box-shadow: 0 0 16px rgba(0, 0, 0, 0.25);
+
+    overflow-y: auto;
+}
+
+.toc-title {
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.toc-list li {
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.toc-list a {
+    display: block;
+    color: var(--text);
+}
+
+.toc-list a:hover {
+    color: var(--link);
+    text-decoration: none;
+}
+
+.toc-section {
+    margin-top: 20px;
+    font-weight: 500;
+}
+
+.toc-subsection {
+    padding-left: 12px;
+}
+
+.toc-math-block {
+    border-left: 3px solid var(--toc-color);
+    padding-left: 8px;
+    margin-left: 12px;
+}
+
+main h2,
+main h3,
+main .math-block {
+    scroll-margin-top: 24px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .lesson-toc {
+        top: auto;
+        bottom: 24px;
+        right: 12px;
+        transform: none;
+    }
+
+    .toc-panel {
+        top: auto;
+        bottom: calc(100% + 12px);
+        right: 0;
+        transform: none;
+
+        width: 300px;
+        max-width: calc(100vw - 32px);
+        max-height: 65vh;
+    }
+
+    .toc-toggle {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+/* ==================================================
+   INTERNAL MATHEMATICAL REFERENCES
+   ================================================== */
+
+.math-block[id] {
+    scroll-margin-top: 32px;
+}
+
+.math-block:target {
+    animation: reference-highlight 2s ease-out;
+}
+
+@keyframes reference-highlight {
+    from {
+        background-color: var(--hover-background);
+    }
+
+    to {
+        background-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .math-block:target {
+        animation: none;
+    }
+}
+

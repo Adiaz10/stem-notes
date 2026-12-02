@@ -1,0 +1,35 @@
+
+---
+interface Props {
+    type: 'definition' | 'example' | 'theorem' |
+        'proof' | 'exercise' | 'lemma' |
+        'proposition' | 'corollary' | 'axiom' |
+        'assumption';
+
+    id?: string;
+    number?: string;
+    title?: string;
+}
+
+const { type, id, number, title } = Astro.props;
+
+const label =
+    type.charAt(0).toUpperCase() + type.slice(1);
+
+const fullTitle =
+    label +
+    (number ? ` ${number}` : '') +
+    (title ? `: ${title}` : '');
+---
+
+<div class={`math-block ${type}`} id={id}>
+
+    <div class="math-block-label">
+        {fullTitle}
+    </div>
+
+    <div class="math-block-content">
+        <slot />
+    </div>
+
+</div>

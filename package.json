@@ -1,0 +1,31 @@
+{
+  "name": "stem-notes",
+  "version": "1.0.0",
+  "description": "Free, interactive textbooks in mathematics, chemistry, and physical chemistry, designed for accessible, independent learning.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Adiaz10/stem-notes.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Adiaz10/stem-notes/issues"
+  },
+  "homepage": "https://github.com/Adiaz10/stem-notes#readme",
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/mdx": "^8.1.6",
+    "astro": "^7.4.14",
+    "rehype-mathjax": "^7.1.0",
+    "remark-math": "^6.0.0"
+  }
+}

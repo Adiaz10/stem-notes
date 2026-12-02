@@ -1,0 +1,117 @@
+
+---
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const chapters = [
+    "Foundations of Algebra",
+    "Linear Equations",
+    "Inequalities",
+    "Relations and Functions",
+    "Linear Functions",
+    "Systems of Equations and Inequalities",
+    "Exponents and Exponential Functions",
+    "Polynomials",
+    "Factoring",
+    "Quadratic Equations and Functions",
+    "Radicals and Rational Expressions",
+    "Statistics and Mathematical Modeling"
+];
+
+const lessons = [
+    {
+        title: "The Real Number System",
+        slug: "real-numbers",
+        published: true
+    },
+    {
+        title: "Comparing and Ordering Numbers",
+        slug: "comparing-numbers",
+        published: false
+    },
+    {
+        title: "Absolute Value",
+        slug: "absolute-value",
+        published: false
+    },
+    {
+        title: "Arithmetic with Real Numbers",
+        slug: "arithmetic",
+        published: false
+    },
+    {
+        title: "Order of Operations",
+        slug: "order-of-operations",
+        published: false
+    },
+    {
+        title: "Properties of Real Numbers",
+        slug: "properties-of-real-numbers",
+        published: false
+    },
+    {
+        title: "Variables and Algebraic Expressions",
+        slug: "algebraic-expressions",
+        published: false
+    },
+    {
+        title: "Simplifying Algebraic Expressions",
+        slug: "simplifying-expressions",
+        published: false
+    },
+    {
+        title: "Chapter Review",
+        slug: "chapter-1-review",
+        published: false
+    }
+];
+---
+
+<NotesLayout title="Algebra I">
+
+    <div class="table-of-contents">
+
+        <h1>Algebra I</h1>
+
+        <p>
+            Algebra is a way of describing patterns,
+            relationships, and unknown quantities using
+            mathematics. These notes introduce algebra
+            from the beginning, assuming only a basic
+            understanding of arithmetic.
+        </p>
+
+        <h2>Table of Contents</h2>
+
+        {chapters.map((chapter, i) => (
+            <section>
+
+                <h2>
+                    {i + 1}. {chapter}
+                </h2>
+
+                {i === 0 && (
+                    <ol>
+                        {lessons.map((lesson, j) => (
+                            <li>
+                                {lesson.published ? (
+                                    <a href={`${base}/mathematics/algebra-1/${lesson.slug}/`}>
+                                        1.{j + 1}. {lesson.title}
+                                    </a>
+                                ) : (
+                                    <span>
+                                        1.{j + 1}. {lesson.title}
+                                    </span>
+                                )}
+                            </li>
+                        ))}
+                    </ol>
+                )}
+
+            </section>
+        ))}
+
+    </div>
+
+</NotesLayout>

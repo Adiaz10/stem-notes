@@ -1,0 +1,204 @@
+
+---
+interface Props {
+    expressions: Record<string, unknown>[];
+    height?: number;
+    caption?: string;
+    description?: string;
+    settings?: Record<string, unknown>;
+    bounds?: {
+        left: number;
+        right: number;
+        bottom: number;
+        top: number;
+    };
+}
+
+const {
+    expressions,
+    height = 400,
+    caption,
+    description = 'Interactive mathematical graph',
+    settings = {},
+    bounds = {
+        left: -10,
+        right: 10,
+        bottom: -10,
+        top: 10
+    }
+} = Astro.props;
+
+const config = JSON.stringify({
+    expressions,
+    settings,
+    bounds,
+    description
+});
+---
+
+<figure class="desmos-figure">
+
+    <div
+        class="desmos-graph"
+        data-config={config}
+        style={`height: ${height}px`}
+    >
+        <p class="desmos-loading">
+            Loading interactive graph...
+        </p>
+    </div>
+
+    {caption && (
+        <figcaption>{caption}</figcaption>
+    )}
+
+</figure>
+
+<script>
+    interface Calculator {
+        setExpressions(expressions: object[]): void;
+        setMathBounds(bounds: object): void;
+        updateSettings(settings: object): void;
+    }
+
+    interface DesmosAPI {
+        GraphingCalculator(
+            element: HTMLElement,
+            settings: object
+        ): Calculator;
+
+        DragModes: Record<string, string>;
+    }
+
+    const desmosWindow = window as Window & {
+        Desmos?: DesmosAPI;
+    };
+
+    async function initializeGraphs() {
+
+        const graphs =
+            document.querySelectorAll<HTMLElement>(
+                '.desmos-graph'
+            );
+
+        if (!graphs.length) return;
+
+        const apiKey =
+            import.meta.env.PUBLIC_DESMOS_API_KEY;
+
+        try {
+
+            if (!apiKey) {
+                throw new Error('Missing Desmos API key');
+            }
+
+            if (!desmosWindow.Desmos) {
+
+                await new Promise<void>((resolve, reject) => {
+
+                    const script =
+                        document.createElement('script');
+
+                    script.src =
+                        'https://www.desmos.com/api/v1.12/calculator.js'
+                        + '?apiKey='
+                        + encodeURIComponent(apiKey);
+
+                    script.onload = () => resolve();
+
+                    script.onerror = () => reject(
+                        new Error('Unable to load Desmos')
+                    );
+
+                    document.head.appendChild(script);
+                });
+            }
+
+            const Desmos = desmosWindow.Desmos;
+
+            if (!Desmos) {
+                throw new Error('Desmos API unavailable');
+            }
+
+            graphs.forEach((element) => {
+
+                const config = JSON.parse(
+                    element.dataset.config || '{}'
+                );
+
+                element.replaceChildren();
+
+                const calculator = Desmos.GraphingCalculator(
+                    element,
+                    {
+                        expressions: false,
+                        keypad: false,
+                        border: false,
+                        zoomButtons: false,
+                        settingsMenu: false,
+                        graphDescription: config.description,
+                        ...config.settings
+                    }
+                );
+
+                const expressions = config.expressions.map(
+                    (expression: Record<string, unknown>) => ({
+                        ...expression,
+                        ...(typeof expression.dragMode === 'string'
+                            ? {
+                                dragMode:
+                                    Desmos.DragModes[expression.dragMode]
+                            }
+                            : {})
+                    })
+                );
+
+                calculator.setExpressions(expressions);
+
+                calculator.setMathBounds(config.bounds);
+
+                function updateTheme() {
+
+                    const dark =
+                        document.documentElement.dataset.theme
+                        === 'dark';
+
+                    calculator.updateSettings({
+                        backgroundColor: dark
+                            ? '#181818'
+                            : '#ffffff',
+
+                        textColor: dark
+                            ? '#e0e0e0'
+                            : '#202020'
+                    });
+                }
+
+                updateTheme();
+
+                const observer = new MutationObserver(
+                    updateTheme
+                );
+
+                observer.observe(
+                    document.documentElement,
+                    {
+                        attributes: true,
+                        attributeFilter: ['data-theme']
+                    }
+                );
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            graphs.forEach((element) => {
+                element.textContent =
+                    'The interactive graph could not be loaded.';
+            });
+        }
+    }
+
+    initializeGraphs();
+</script>
