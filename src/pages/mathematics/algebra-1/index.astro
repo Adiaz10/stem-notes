@@ -5,65 +5,74 @@ import NotesLayout from '../../../layouts/NotesLayout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const chapters = [
-    "Foundations of Algebra",
-    "Linear Equations",
-    "Inequalities",
-    "Relations and Functions",
-    "Linear Functions",
-    "Systems of Equations and Inequalities",
-    "Exponents and Exponential Functions",
-    "Polynomials",
-    "Factoring",
-    "Quadratic Equations and Functions",
-    "Radicals and Rational Expressions",
-    "Statistics and Mathematical Modeling"
-];
-
-const lessons = [
     {
-        title: "The Real Number System",
-        slug: "real-numbers",
-        published: true
+        title: "Foundations of Algebra",
+        lessons: [
+            ["The Real Number System", "real-numbers"],
+            ["Comparing and Ordering Numbers", "comparing-and-ordering-numbers"],
+            ["Absolute Value", "absolute-value"],
+            ["Arithmetic with Real Numbers", "arithmetic-with-real-numbers"],
+            ["Order of Operations", "order-of-operations"],
+            ["Properties of Real Numbers", "properties-of-real-numbers"],
+            ["Variables and Algebraic Expressions", "variables-and-algebraic-expressions"],
+            ["Simplifying Algebraic Expressions", "simplifying-algebraic-expressions"],
+            ["Chapter Review", "chapter-1-review"]
+        ]
     },
     {
-        title: "Comparing and Ordering Numbers",
-        slug: "comparing-and-ordering-numbers",
-        published: true
+        title: "Linear Equations",
+        lessons: [
+            ["Equations and Solutions", "equations-and-solutions"],
+            ["Properties of Equality", "properties-of-equality"],
+            ["One-Step Linear Equations", "one-step-linear-equations"],
+            ["Multi-Step Linear Equations", "multi-step-linear-equations"],
+            ["Equations with Variables on Both Sides", "equations-with-variables-on-both-sides"],
+            ["Equations with Fractions and Decimals", "equations-with-fractions-and-decimals"],
+            ["Literal Equations and Formulas", "literal-equations-and-formulas"],
+            ["Ratios and Proportions", "ratios-and-proportions"],
+            ["Applications of Linear Equations", "applications-of-linear-equations"],
+            ["Chapter Summary and Review", "chapter-2-review"]
+        ]
     },
     {
-        title: "Absolute Value",
-        slug: "absolute-value",
-        published: true
+        title: "Inequalities",
+        lessons: []
     },
     {
-        title: "Arithmetic with Real Numbers",
-        slug: "arithmetic-with-real-numbers",
-        published: true
+        title: "Relations and Functions",
+        lessons: []
     },
     {
-        title: "Order of Operations",
-        slug: "order-of-operations",
-        published: true
+        title: "Linear Functions",
+        lessons: []
     },
     {
-        title: "Properties of Real Numbers",
-        slug: "properties-of-real-numbers",
-        published: true
+        title: "Systems of Equations and Inequalities",
+        lessons: []
     },
     {
-        title: "Variables and Algebraic Expressions",
-        slug: "variables-and-algebraic-expressions",
-        published: true
+        title: "Exponents and Exponential Functions",
+        lessons: []
     },
     {
-        title: "Simplifying Algebraic Expressions",
-        slug: "simplifying-algebraic-expressions",
-        published: true
+        title: "Polynomials",
+        lessons: []
     },
     {
-        title: "Chapter Review",
-        slug: "chapter-1-review",
-        published: true
+        title: "Factoring",
+        lessons: []
+    },
+    {
+        title: "Quadratic Equations and Functions",
+        lessons: []
+    },
+    {
+        title: "Radicals and Rational Expressions",
+        lessons: []
+    },
+    {
+        title: "Statistics and Mathematical Modeling",
+        lessons: []
     }
 ];
 ---
@@ -88,22 +97,16 @@ const lessons = [
             <section>
 
                 <h2>
-                    {i + 1}. {chapter}
+                    {i + 1}. {chapter.title}
                 </h2>
 
-                {i === 0 && (
+                {chapter.lessons.length > 0 && (
                     <ol>
-                        {lessons.map((lesson, j) => (
+                        {chapter.lessons.map(([title, slug], j) => (
                             <li>
-                                {lesson.published ? (
-                                    <a href={`${base}/mathematics/algebra-1/${lesson.slug}/`}>
-                                        1.{j + 1}. {lesson.title}
-                                    </a>
-                                ) : (
-                                    <span>
-                                        1.{j + 1}. {lesson.title}
-                                    </span>
-                                )}
+                                <a href={`${base}/mathematics/algebra-1/${slug}/`}>
+                                    {i + 1}.{j + 1}. {title}
+                                </a>
                             </li>
                         ))}
                     </ol>
