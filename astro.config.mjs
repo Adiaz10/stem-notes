@@ -10,6 +10,10 @@ import remarkNumbering from './src/plugins/remark-numbering.mjs';
 
 export default defineConfig({
 
+    site: 'https://adiaz10.github.io',
+
+    base: '/stem-notes',
+
     output: 'static',
 
     integrations: [
