@@ -1,0 +1,662 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import Desmos from '../../../components/Desmos.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Arithmetic with Real Numbers">
+
+<TableOfContents />
+
+# 1.4. Arithmetic with Real Numbers
+
+We often encounter situations in which quantities change or interact with one another. Money is earned and spent, distances are combined, and objects are divided into equal groups.
+
+The four fundamental arithmetic operations allow us to describe these relationships mathematically.
+
+## Addition
+
+<MathBlock type="definition" id="addition" title="Addition">
+
+**Addition** is the operation of combining two quantities.
+
+In the expression
+
+$$
+a+b=c,
+$$
+
+the numbers $a$ and $b$ are called **addends**, and the result $c$ is called their **sum**.
+
+</MathBlock>
+
+Addition can be interpreted as movement along the number line.
+
+Adding a positive number moves us to the right, while adding a negative number moves us to the left.
+
+For example,
+
+$$
+2+3=5
+$$
+
+represents starting at $2$ and moving three units to the right.
+
+Similarly,
+
+$$
+2+(-3)=-1
+$$
+
+represents starting at $2$ and moving three units to the left.
+
+<Desmos
+    height={250}
+    description="Addition represented on a number line"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=2",
+            sliderBounds: {
+                min: "-4",
+                max: "4",
+                step: "1"
+            }
+        },
+        {
+            id: "b",
+            latex: "b=-3",
+            sliderBounds: {
+                min: "-4",
+                max: "4",
+                step: "1"
+            }
+        },
+        {
+            id: "segment",
+            latex: "(a+tb,0)",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#fa7e19",
+            lineWidth: 5
+        },
+        {
+            id: "start",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X",
+            label: "a = ${a}",
+            showLabel: true
+        },
+        {
+            id: "end",
+            latex: "(a+b,0)",
+            color: "#c74440",
+            dragMode: "X",
+            label: "a + b",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -9,
+        right: 9,
+        bottom: -2,
+        top: 2
+    }}
+    caption="Figure 1.4.1. Addition as movement along the number line."
+/>
+
+The blue point represents the starting number, while the red point represents the sum.
+
+### Adding Numbers with the Same Sign
+
+When two positive numbers are added, the result is positive.
+
+When two negative numbers are added, the result is negative.
+
+$$
+4+7=11
+$$
+
+$$
+-4+(-7)=-11
+$$
+
+### Adding Numbers with Different Signs
+
+When the numbers have different signs, subtract the smaller absolute value from the larger absolute value. The result has the sign of the number with the larger absolute value. If their absolute values are equal, their sum is zero.
+
+<MathBlock type="example" id="addition-different-signs" title="Adding Numbers with Different Signs">
+
+Evaluate
+
+$$
+-9+4.
+$$
+
+The absolute values are $9$ and $4$.
+
+Their difference is
+
+$$
+9-4=5.
+$$
+
+Since $-9$ has the larger absolute value, the result is negative.
+
+$$
+-9+4=-5.
+$$
+
+</MathBlock>
+
+## Subtraction
+
+<MathBlock type="definition" id="subtraction" title="Subtraction">
+
+**Subtraction** is the operation of adding the opposite of a number.
+
+For real numbers $a$ and $b$,
+
+$$
+a-b=a+(-b).
+$$
+
+The result of subtraction is called the **difference**.
+
+</MathBlock>
+
+Subtracting a positive number is equivalent to moving left along the number line.
+
+Subtracting a negative number is equivalent to moving right.
+
+For example,
+
+$$
+5-8=5+(-8)=-3.
+$$
+
+However,
+
+$$
+5-(-8)=5+8=13.
+$$
+
+<MathBlock type="example" id="subtracting-negative-numbers" title="Subtracting Negative Numbers">
+
+Evaluate
+
+$$
+-6-(-10).
+$$
+
+Rewrite subtraction as addition of the opposite.
+
+$$
+\begin{aligned}
+-6-(-10)
+&=-6+10\\
+&=4.
+\end{aligned}
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="addition-subtraction-practice" title="Addition and Subtraction">
+
+Evaluate each expression.
+
+1. $-8+3$
+2. $-5+(-6)$
+3. $7-12$
+4. $-4-(-9)$
+5. $-3-8$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $-5$
+2. $-11$
+3. $-5$
+4. $5$
+5. $-11$
+
+</details>
+
+</MathBlock>
+
+## Multiplication
+
+Multiplication can initially be understood as repeated addition.
+
+For example,
+
+$$
+4\cdot3=3+3+3+3=12.
+$$
+
+Although repeated addition motivates multiplication, the operation extends to fractions, decimals, and all other real numbers.
+
+<MathBlock type="definition" id="multiplication" title="Multiplication">
+
+In the expression
+
+$$
+a\cdot b=c,
+$$
+
+the numbers $a$ and $b$ are called **factors**, and the result $c$ is called their **product**.
+
+</MathBlock>
+
+Multiplication may be represented in several ways.
+
+$$
+a\times b,\qquad
+a\cdot b,\qquad
+(a)(b),\qquad
+ab.
+$$
+
+In algebra, we generally prefer the dot or juxtaposition because the multiplication symbol $\times$ can be confused with the variable $x$.
+
+### Multiplying Signed Numbers
+
+The sign of a product depends on the signs of its factors.
+
+| First factor | Second factor | Product |
+| --- | --- | --- |
+| Positive | Positive | Positive |
+| Positive | Negative | Negative |
+| Negative | Positive | Negative |
+| Negative | Negative | Positive |
+
+Consider the following pattern.
+
+$$
+\begin{aligned}
+3(-2)&=-6,\\
+2(-2)&=-4,\\
+1(-2)&=-2,\\
+0(-2)&=0.
+\end{aligned}
+$$
+
+Each time the first factor decreases by one, the product increases by two.
+
+Continuing the pattern gives
+
+$$
+\begin{aligned}
+(-1)(-2)&=2,\\
+(-2)(-2)&=4,\\
+(-3)(-2)&=6.
+\end{aligned}
+$$
+
+This illustrates why multiplying two negative numbers produces a positive result.
+
+<MathBlock type="example" id="multiplying-signed-numbers" title="Multiplying Signed Numbers">
+
+Evaluate
+
+$$
+(-4)(-7).
+$$
+
+The factors have the same sign, so their product is positive.
+
+$$
+(-4)(-7)=28.
+$$
+
+</MathBlock>
+
+## Division
+
+<MathBlock type="definition" id="division" title="Division">
+
+**Division** is the inverse operation of multiplication.
+
+For real numbers $a$ and $b$, with $b\neq0$,
+
+$$
+\frac{a}{b}=c
+$$
+
+means that
+
+$$
+bc=a.
+$$
+
+The number $a$ is called the **dividend**, $b$ is the **divisor**, and $c$ is the **quotient**.
+
+</MathBlock>
+
+Division follows the same sign rules as multiplication.
+
+$$
+\frac{-12}{3}=-4
+$$
+
+$$
+\frac{-12}{-3}=4.
+$$
+
+### Division by Zero
+
+Consider the expression
+
+$$
+\frac{6}{0}.
+$$
+
+If this expression were equal to some real number $c$, then
+
+$$
+0c=6.
+$$
+
+However, multiplying any real number by zero produces zero. No real number satisfies this equality.
+
+The expression
+
+$$
+\frac{0}{0}
+$$
+
+also fails to determine a unique quotient, since every real number multiplied by zero equals zero.
+
+Therefore, division by zero is undefined.
+
+<MathBlock type="exercise" id="multiplication-division-practice" title="Multiplication and Division">
+
+Evaluate each expression, if defined.
+
+1. $(-8)(3)$
+2. $(-6)(-4)$
+3. $\frac{-36}{9}$
+4. $\frac{42}{-7}$
+5. $\frac{0}{12}$
+6. $\frac{12}{0}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $-24$
+2. $24$
+3. $-4$
+4. $-6$
+5. $0$
+6. Undefined.
+
+</details>
+
+</MathBlock>
+
+## Arithmetic with Fractions
+
+### Addition and Subtraction
+
+Fractions must have a common denominator before their numerators can be added or subtracted.
+
+For $b\neq0$ and $d\neq0$,
+
+$$
+\frac{a}{b}+\frac{c}{d}
+=
+\frac{ad+bc}{bd}.
+$$
+
+Similarly,
+
+$$
+\frac{a}{b}-\frac{c}{d}
+=
+\frac{ad-bc}{bd}.
+$$
+
+<MathBlock type="example" id="adding-fractions" title="Adding Fractions">
+
+Evaluate
+
+$$
+\frac{2}{3}+\frac{1}{4}.
+$$
+
+The least common positive denominator is $12$.
+
+$$
+\begin{aligned}
+\frac{2}{3}+\frac{1}{4}
+&=\frac{8}{12}+\frac{3}{12}\\
+&=\frac{11}{12}.
+\end{aligned}
+$$
+
+</MathBlock>
+
+### Multiplication
+
+To multiply fractions, multiply their numerators and their denominators.
+
+$$
+\frac{a}{b}\cdot\frac{c}{d}
+=
+\frac{ac}{bd},
+\qquad b,d\neq0.
+$$
+
+For example,
+
+$$
+\frac{2}{5}\cdot\frac{3}{4}
+=
+\frac{6}{20}
+=
+\frac{3}{10}.
+$$
+
+### Division
+
+<MathBlock type="definition" id="reciprocal" title="Reciprocal">
+
+The **reciprocal** of a nonzero real number $a$ is
+
+$$
+\frac{1}{a}.
+$$
+
+The product of a nonzero number and its reciprocal is one.
+
+$$
+a\cdot\frac{1}{a}=1.
+$$
+
+</MathBlock>
+
+Dividing by a nonzero number is equivalent to multiplying by its reciprocal.
+
+$$
+\frac{a}{b}\div\frac{c}{d}
+=
+\frac{a}{b}\cdot\frac{d}{c},
+$$
+
+where $b$, $c$, and $d$ are nonzero.
+
+<MathBlock type="example" id="dividing-fractions" title="Dividing Fractions">
+
+Evaluate
+
+$$
+\frac{3}{5}\div\frac{2}{7}.
+$$
+
+Multiply the first fraction by the reciprocal of the second.
+
+$$
+\begin{aligned}
+\frac{3}{5}\div\frac{2}{7}
+&=\frac{3}{5}\cdot\frac{7}{2}\\
+&=\frac{21}{10}.
+\end{aligned}
+$$
+
+</MathBlock>
+
+## Arithmetic with Decimals
+
+When adding or subtracting decimals, align the decimal points so that corresponding place values are combined.
+
+For example,
+
+$$
+2.75+1.6=2.75+1.60=4.35.
+$$
+
+When multiplying decimals, we may first express them as fractions.
+
+$$
+\begin{aligned}
+0.3\cdot0.4
+&=\frac{3}{10}\cdot\frac{4}{10}\\
+&=\frac{12}{100}\\
+&=0.12.
+\end{aligned}
+$$
+
+Division by a nonzero decimal can be simplified by multiplying both the dividend and divisor by a suitable power of ten.
+
+$$
+\begin{aligned}
+4.5\div0.3
+&=\frac{4.5}{0.3}\\
+&=\frac{45}{3}\\
+&=15.
+\end{aligned}
+$$
+
+## Exercises
+
+<MathBlock type="exercise" id="signed-arithmetic" title="Arithmetic with Signed Numbers">
+
+Evaluate each expression.
+
+1. $-14+9$
+2. $-7-12$
+3. $-8-(-15)$
+4. $(-9)(-3)$
+5. $\frac{-48}{-6}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $-5$
+2. $-19$
+3. $7$
+4. $27$
+5. $8$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="fraction-arithmetic" title="Arithmetic with Fractions">
+
+Evaluate and simplify each expression.
+
+1. $\frac{3}{4}+\frac{2}{5}$
+2. $\frac{7}{8}-\frac{1}{4}$
+3. $-\frac{2}{3}\cdot\frac{9}{10}$
+4. $\frac{5}{6}\div\frac{10}{9}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+\frac{3}{4}+\frac{2}{5}
+&=\frac{23}{20},\\
+\frac{7}{8}-\frac{1}{4}
+&=\frac{5}{8},\\
+-\frac{2}{3}\cdot\frac{9}{10}
+&=-\frac{3}{5},\\
+\frac{5}{6}\div\frac{10}{9}
+&=\frac{3}{4}.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="decimal-arithmetic" title="Arithmetic with Decimals">
+
+Evaluate each expression.
+
+1. $3.75+2.8$
+2. $4.2-7.65$
+3. $0.6\cdot0.25$
+4. $7.2\div0.8$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $6.55$
+2. $-3.45$
+3. $0.15$
+4. $9$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="bank-balance" title="Bank Account Balance">
+
+A bank account initially contains 125 dollars. A withdrawal of 170 dollars is made, followed by a deposit of 60 dollars.
+Determine the final balance.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+125-170+60=15.
+$$
+
+The final balance is 15 dollars.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "1.3. Absolute Value",
+        path: "/mathematics/algebra-1/absolute-value/"
+    }}
+    next={{
+        title: "1.5. Order of Operations",
+        path: "/mathematics/algebra-1/order-of-operations/"
+    }}
+/>
+
+</NotesLayout>

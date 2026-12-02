@@ -1,0 +1,672 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import Desmos from '../../../components/Desmos.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Properties of Real Numbers">
+
+<TableOfContents />
+
+# 1.6. Properties of Real Numbers
+
+Consider the expressions
+
+$$
+3+5
+$$
+
+and
+
+$$
+5+3.
+$$
+
+Both expressions have the same value, even though their numbers appear in a different order.
+
+Similarly,
+
+$$
+4(2+3)=4\cdot2+4\cdot3.
+$$
+
+These relationships are not coincidences. They follow from fundamental properties of the real numbers that allow us to rearrange and simplify mathematical expressions.
+
+## Closure
+
+<MathBlock type="definition" id="closure" title="Closure">
+
+A set is **closed** under an operation if applying that operation to any two elements of the set produces another element of the same set.
+
+</MathBlock>
+
+The integers are closed under addition because the sum of any two integers is also an integer.
+
+For example,
+
+$$
+-4+7=3.
+$$
+
+However, the integers are not closed under division.
+
+$$
+3\div2=\frac{3}{2},
+$$
+
+which is not an integer.
+
+<MathBlock type="axiom" id="closure-real-numbers" title="Closure of the Real Numbers">
+
+If $a$ and $b$ are real numbers, then
+
+$$
+a+b,\qquad a-b,\qquad ab
+$$
+
+are real numbers.
+
+If $b\neq0$, then
+
+$$
+\frac{a}{b}
+$$
+
+is also a real number.
+
+</MathBlock>
+
+## Commutative Properties
+
+<MathBlock type="axiom" id="commutative-addition" title="Commutative Property of Addition">
+
+For all real numbers $a$ and $b$,
+
+$$
+a+b=b+a.
+$$
+
+</MathBlock>
+
+<MathBlock type="axiom" id="commutative-multiplication" title="Commutative Property of Multiplication">
+
+For all real numbers $a$ and $b$,
+
+$$
+ab=ba.
+$$
+
+</MathBlock>
+
+The commutative properties allow us to change the order of numbers being added or multiplied.
+
+For example,
+
+$$
+7+12=12+7
+$$
+
+and
+
+$$
+3\cdot8=8\cdot3.
+$$
+
+Subtraction and division are not commutative.
+
+$$
+7-3\neq3-7
+$$
+
+and
+
+$$
+\frac{8}{2}\neq\frac{2}{8}.
+$$
+
+## Associative Properties
+
+The commutative properties describe changes in order. The associative properties describe changes in grouping.
+
+<MathBlock type="axiom" id="associative-addition" title="Associative Property of Addition">
+
+For all real numbers $a$, $b$, and $c$,
+
+$$
+(a+b)+c=a+(b+c).
+$$
+
+</MathBlock>
+
+<MathBlock type="axiom" id="associative-multiplication" title="Associative Property of Multiplication">
+
+For all real numbers $a$, $b$, and $c$,
+
+$$
+(ab)c=a(bc).
+$$
+
+</MathBlock>
+
+These properties allow us to choose convenient groups when evaluating an expression.
+
+<MathBlock type="example" id="regrouping-numbers" title="Regrouping Numbers">
+
+Evaluate
+
+$$
+17+26+3.
+$$
+
+Using the commutative and associative properties of addition,
+
+$$
+\begin{aligned}
+17+26+3
+&=(17+3)+26\\
+&=20+26\\
+&=46.
+\end{aligned}
+$$
+
+</MathBlock>
+
+Subtraction and division are not associative.
+
+For instance,
+
+$$
+(10-4)-2=4,
+$$
+
+while
+
+$$
+10-(4-2)=8.
+$$
+
+## Identity Properties
+
+An identity element leaves a number unchanged when a particular operation is applied.
+
+<MathBlock type="axiom" id="additive-identity" title="Additive Identity">
+
+For every real number $a$,
+
+$$
+a+0=0+a=a.
+$$
+
+The number zero is called the **additive identity**.
+
+</MathBlock>
+
+<MathBlock type="axiom" id="multiplicative-identity" title="Multiplicative Identity">
+
+For every real number $a$,
+
+$$
+a\cdot1=1\cdot a=a.
+$$
+
+The number one is called the **multiplicative identity**.
+
+</MathBlock>
+
+## Inverse Properties
+
+An inverse is a number that combines with another number to produce an identity element.
+
+<MathBlock type="axiom" id="additive-inverse" title="Additive Inverse">
+
+For every real number $a$, there exists a real number $-a$ such that
+
+$$
+a+(-a)=0.
+$$
+
+The number $-a$ is called the **additive inverse** of $a$.
+
+</MathBlock>
+
+<MathBlock type="axiom" id="multiplicative-inverse" title="Multiplicative Inverse">
+
+For every nonzero real number $a$, there exists a real number $\frac{1}{a}$ such that
+
+$$
+a\cdot\frac{1}{a}=1.
+$$
+
+The number $\frac{1}{a}$ is called the **multiplicative inverse** of $a$.
+
+</MathBlock>
+
+<MathBlock type="example" id="identifying-inverses" title="Identifying Inverses">
+
+Find the additive and multiplicative inverses of $\frac{3}{5}$.
+
+The additive inverse is
+
+$$
+-\frac{3}{5},
+$$
+
+since
+
+$$
+\frac{3}{5}+\left(-\frac{3}{5}\right)=0.
+$$
+
+The multiplicative inverse is
+
+$$
+\frac{5}{3},
+$$
+
+since
+
+$$
+\frac{3}{5}\cdot\frac{5}{3}=1.
+$$
+
+</MathBlock>
+
+## The Distributive Property
+
+<MathBlock type="axiom" id="distributive-property" title="Distributive Property">
+
+For all real numbers $a$, $b$, and $c$,
+
+$$
+a(b+c)=ab+ac.
+$$
+
+</MathBlock>
+
+The distributive property connects multiplication and addition.
+
+We can interpret this property geometrically by considering the area of a rectangle.
+
+Suppose a rectangle has height $a$ and width $b+c$. Dividing the rectangle into two smaller rectangles produces areas $ab$ and $ac$.
+
+<Desmos
+    height={340}
+    description="Geometric interpretation of the distributive property"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=3",
+            sliderBounds: {
+                min: "1",
+                max: "5",
+                step: "0.5"
+            }
+        },
+        {
+            id: "b",
+            latex: "b=2",
+            sliderBounds: {
+                min: "1",
+                max: "4",
+                step: "0.5"
+            }
+        },
+        {
+            id: "c",
+            latex: "c=3",
+            sliderBounds: {
+                min: "1",
+                max: "4",
+                step: "0.5"
+            }
+        },
+        {
+            id: "left",
+            latex: "polygon((0,0),(b,0),(b,a),(0,a))",
+            color: "#2d70b3",
+            fillOpacity: 0.35
+        },
+        {
+            id: "right",
+            latex: "polygon((b,0),(b+c,0),(b+c,a),(b,a))",
+            color: "#fa7e19",
+            fillOpacity: 0.35
+        },
+        {
+            id: "label-left",
+            latex: "(b/2,a/2)",
+            pointOpacity: 0,
+            label: "ab",
+            showLabel: true,
+            color: "#2d70b3"
+        },
+        {
+            id: "label-right",
+            latex: "(b+c/2,a/2)",
+            pointOpacity: 0,
+            label: "ac",
+            showLabel: true,
+            color: "#fa7e19"
+        },
+        {
+            id: "width-control",
+            latex: "(b,0)",
+            color: "#2d70b3",
+            dragMode: "X"
+        },
+        {
+            id: "height-control",
+            latex: "(0,a)",
+            color: "#c74440",
+            dragMode: "Y"
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showXAxis: false,
+        showYAxis: false,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -1,
+        right: 9,
+        bottom: -1,
+        top: 6
+    }}
+    caption="Figure 1.6.1. The area of the entire rectangle equals the sum of its two parts."
+/>
+
+The total area is therefore
+
+$$
+a(b+c)=ab+ac.
+$$
+
+Although this geometric interpretation uses positive lengths, the distributive property holds for all real numbers.
+
+<MathBlock type="example" id="distributing-multiplication" title="Distributing Multiplication">
+
+Evaluate
+
+$$
+7(10+2).
+$$
+
+Using the distributive property,
+
+$$
+\begin{aligned}
+7(10+2)
+&=7\cdot10+7\cdot2\\
+&=70+14\\
+&=84.
+\end{aligned}
+$$
+
+</MathBlock>
+
+The distributive property also applies to subtraction because subtraction is addition of the opposite.
+
+$$
+a(b-c)=ab-ac.
+$$
+
+## Consequences of the Real Number Properties
+
+Several familiar arithmetic rules can be derived from the properties introduced above.
+
+<MathBlock type="theorem" id="zero-product" title="Multiplication by Zero">
+
+For every real number $a$,
+
+$$
+a\cdot0=0.
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Since $0+0=0$,
+
+$$
+a\cdot0=a(0+0).
+$$
+
+Using the distributive property,
+
+$$
+a\cdot0=a\cdot0+a\cdot0.
+$$
+
+Add the additive inverse of $a\cdot0$ to both sides.
+
+$$
+0=a\cdot0.
+$$
+
+Therefore,
+
+$$
+a\cdot0=0.
+$$
+
+</MathBlock>
+
+<MathBlock type="theorem" id="negative-one-product" title="Multiplication by Negative One">
+
+For every real number $a$,
+
+$$
+(-1)a=-a.
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+By the additive inverse property,
+
+$$
+1+(-1)=0.
+$$
+
+Multiplying by $a$ gives
+
+$$
+a[1+(-1)]=a\cdot0=0.
+$$
+
+Using the distributive and multiplicative identity properties,
+
+$$
+a+(-1)a=0.
+$$
+
+Therefore, $(-1)a$ is the additive inverse of $a$.
+
+$$
+(-1)a=-a.
+$$
+
+</MathBlock>
+
+<MathBlock type="theorem" id="product-of-negatives" title="Product of Two Negatives">
+
+For all real numbers $a$ and $b$,
+
+$$
+(-a)(-b)=ab.
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+Using the previous theorem,
+
+$$
+-a=(-1)a
+$$
+
+and
+
+$$
+-b=(-1)b.
+$$
+
+By the commutative and associative properties,
+
+$$
+\begin{aligned}
+(-a)(-b)
+&=[(-1)a][(-1)b]\\
+&=[(-1)(-1)]ab.
+\end{aligned}
+$$
+
+Since multiplying by negative one produces the additive inverse,
+
+$$
+(-1)(-1)=-(-1)=1.
+$$
+
+Consequently,
+
+$$
+(-a)(-b)=1\cdot ab=ab.
+$$
+
+</MathBlock>
+
+## Exercises
+
+<MathBlock type="exercise" id="identify-properties" title="Identifying Properties">
+
+Identify the property illustrated by each equality.
+
+1. $3+8=8+3$
+2. $(2\cdot5)\cdot7=2(5\cdot7)$
+3. $9+0=9$
+4. $4\cdot\frac{1}{4}=1$
+5. $3(5+2)=15+6$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. Commutative property of addition.
+2. Associative property of multiplication.
+3. Additive identity.
+4. Multiplicative inverse.
+5. Distributive property.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="find-inverses" title="Finding Inverses">
+
+Find the additive and multiplicative inverses of each number.
+
+1. $7$
+2. $-4$
+3. $\frac{2}{9}$
+4. $-\frac{3}{5}$
+5. $0$
+
+<details>
+
+<summary>Show Solution</summary>
+
+| Number | Additive inverse | Multiplicative inverse |
+| --- | --- | --- |
+| $7$ | $-7$ | $\frac{1}{7}$ |
+| $-4$ | $4$ | $-\frac{1}{4}$ |
+| $\frac{2}{9}$ | $-\frac{2}{9}$ | $\frac{9}{2}$ |
+| $-\frac{3}{5}$ | $\frac{3}{5}$ | $-\frac{5}{3}$ |
+| $0$ | $0$ | Does not exist |
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="mental-arithmetic" title="Using Properties of Real Numbers">
+
+Evaluate each expression by rearranging or distributing its terms.
+
+1. $18+37+2$
+2. $4\cdot7\cdot25$
+3. $8(100-3)$
+4. $15(20+2)$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+(18+2)+37&=57,\\
+(4\cdot25)\cdot7&=700,\\
+800-24&=776,\\
+300+30&=330.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="noncommutative-operations" title="Counterexamples">
+
+Give a counterexample demonstrating that subtraction is not commutative and that division is not associative.
+
+<details>
+
+<summary>Show Solution</summary>
+
+For subtraction,
+
+$$
+5-2=3,
+$$
+
+but
+
+$$
+2-5=-3.
+$$
+
+For division,
+
+$$
+(24\div6)\div2=2,
+$$
+
+but
+
+$$
+24\div(6\div2)=8.
+$$
+
+Therefore, the proposed properties do not hold for all real numbers.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "1.5. Order of Operations",
+        path: "/mathematics/algebra-1/order-of-operations/"
+    }}
+    next={{
+        title: "1.7. Variables and Algebraic Expressions",
+        path: "/mathematics/algebra-1/variables-and-algebraic-expressions/"
+    }}
+/>
+
+</NotesLayout>

@@ -1,0 +1,486 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import Desmos from '../../../components/Desmos.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Absolute Value">
+
+<TableOfContents />
+
+# 1.3. Absolute Value
+
+Consider the numbers $-4$ and $4$ on the number line.
+
+Although these numbers have different values, they are both four units away from zero. The direction in which we move from zero differs, but the distance remains the same.
+
+This distinction between position and distance motivates the concept of absolute value.
+
+## Absolute Value
+
+<MathBlock type="definition" id="absolute-value" title="Absolute Value">
+
+The **absolute value** of a real number $x$, denoted by $|x|$, is its distance from zero on the number line.
+
+Equivalently,
+
+$$
+|x|=
+\begin{cases}
+x, & x\geq0,\\
+-x, & x<0.
+\end{cases}
+$$
+
+The absolute value of a real number is always nonnegative.
+
+</MathBlock>
+
+For example,
+
+$$
+|4|=4
+$$
+
+and
+
+$$
+|-4|=4.
+$$
+
+Both numbers are four units away from zero.
+
+The absolute value of zero is simply
+
+$$
+|0|=0.
+$$
+
+Drag the blue point along the number line. The orange segment represents its distance from zero.
+
+<Desmos
+    height={230}
+    description="The absolute value of a movable point"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=3",
+            sliderBounds: {
+                min: "-5",
+                max: "5",
+                step: "0.5"
+            }
+        },
+        {
+            id: "distance",
+            latex: "((1-t)a,0)",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#fa7e19",
+            lineWidth: 5
+        },
+        {
+            id: "origin",
+            latex: "(0,0)",
+            color: "#888888"
+        },
+        {
+            id: "point",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X",
+            label: "x = ${a}",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -1.5,
+        top: 1.5
+    }}
+    caption="Figure 1.3.1. Absolute value as distance from zero."
+/>
+
+Notice that the length of the segment never becomes negative, regardless of which side of zero the point occupies.
+
+<MathBlock type="example" id="evaluating-absolute-value" title="Evaluating Absolute Values">
+
+Evaluate each expression.
+
+$$
+|-12|,\qquad |7|,\qquad
+\left|-\frac{3}{4}\right|,\qquad |0|.
+$$
+
+Using the definition of absolute value,
+
+$$
+\begin{aligned}
+|-12|&=12,\\
+|7|&=7,\\
+\left|-\frac{3}{4}\right|&=\frac{3}{4},\\
+|0|&=0.
+\end{aligned}
+$$
+
+</MathBlock>
+
+## Properties of Absolute Value
+
+The numbers $x$ and $-x$ always lie the same distance from zero.
+
+<MathBlock type="theorem" id="absolute-value-symmetry" title="Symmetry of Absolute Value">
+
+For every real number $x$,
+
+$$
+|-x|=|x|.
+$$
+
+</MathBlock>
+
+<MathBlock type="proof">
+
+If $x>0$, then $-x<0$. Therefore,
+
+$$
+|-x|=-(-x)=x=|x|.
+$$
+
+If $x<0$, then $-x>0$. Therefore,
+
+$$
+|-x|=-x=|x|.
+$$
+
+Finally, if $x=0$, both sides are equal to zero.
+
+Thus the equality holds for every real number $x$.
+
+</MathBlock>
+
+<MathBlock type="theorem" id="absolute-value-nonnegativity" title="Nonnegativity of Absolute Value">
+
+For every real number $x$,
+
+$$
+|x|\geq0.
+$$
+
+Furthermore,
+
+$$
+|x|=0
+$$
+
+if and only if $x=0$.
+
+</MathBlock>
+
+The phrase "if and only if" means that both implications are true. If $x=0$, then $|x|=0$, and if $|x|=0$, then $x=0$.
+
+## Absolute Value in Expressions
+
+Absolute value symbols also act as grouping symbols. We must determine the value of the expression inside them before finding its absolute value.
+
+<MathBlock type="example" id="absolute-value-expressions" title="Evaluating Expressions">
+
+Evaluate
+
+$$
+|3-8|.
+$$
+
+The expression inside the absolute value symbols is
+
+$$
+3-8=-5.
+$$
+
+Therefore,
+
+$$
+|3-8|=|-5|=5.
+$$
+
+</MathBlock>
+
+The position of a negative sign matters.
+
+Compare
+
+$$
+|-6|
+$$
+
+with
+
+$$
+-|6|.
+$$
+
+The first expression represents the distance of $-6$ from zero, while the second represents the negative of the distance of $6$ from zero.
+
+Consequently,
+
+$$
+|-6|=6
+$$
+
+but
+
+$$
+-|6|=-6.
+$$
+
+<MathBlock type="exercise" id="absolute-value-signs" title="Absolute Value and Negative Signs">
+
+Evaluate each expression.
+
+1. $|-9|$
+2. $-|9|$
+3. $-|-9|$
+4. $|5-12|$
+5. $|3|-|8|$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $9$
+2. $-9$
+3. $-9$
+4. $7$
+5. $3-8=-5$
+
+</details>
+
+</MathBlock>
+
+## Distance Between Two Real Numbers
+
+Absolute value can also describe the distance between two points that are not located at zero.
+
+Consider the numbers $-2$ and $5$. Moving from $-2$ to $5$ requires moving seven units to the right.
+
+Their distance is therefore seven units.
+
+<MathBlock type="definition" id="distance-between-real-numbers" title="Distance Between Real Numbers">
+
+The distance between two real numbers $a$ and $b$ is
+
+$$
+d(a,b)=|a-b|.
+$$
+
+</MathBlock>
+
+Notice that the order of subtraction does not affect the distance.
+
+$$
+|a-b|=|b-a|.
+$$
+
+This follows from the [symmetry of absolute value](#absolute-value-symmetry).
+
+<Desmos
+    height={230}
+    description="Distance between two movable points"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=-2",
+            sliderBounds: {
+                min: "-5",
+                max: "5",
+                step: "0.5"
+            }
+        },
+        {
+            id: "b",
+            latex: "b=3",
+            sliderBounds: {
+                min: "-5",
+                max: "5",
+                step: "0.5"
+            }
+        },
+        {
+            id: "distance",
+            latex: "((1-t)a+tb,0)",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#fa7e19",
+            lineWidth: 5
+        },
+        {
+            id: "point-a",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X",
+            label: "a = ${a}",
+            showLabel: true
+        },
+        {
+            id: "point-b",
+            latex: "(b,0)",
+            color: "#c74440",
+            dragMode: "X",
+            label: "b = ${b}",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -1.5,
+        top: 1.5
+    }}
+    caption="Figure 1.3.2. Distance between two real numbers."
+/>
+
+<MathBlock type="example" id="calculating-distance" title="Calculating Distance">
+
+Find the distance between $-7$ and $3$.
+
+Using the definition of distance,
+
+$$
+\begin{aligned}
+d(-7,3)
+&=|-7-3|\\
+&=|-10|\\
+&=10.
+\end{aligned}
+$$
+
+The two numbers are ten units apart.
+
+</MathBlock>
+
+## Exercises
+
+<MathBlock type="exercise" id="evaluate-absolute-values" title="Evaluating Absolute Values">
+
+Evaluate each expression.
+
+1. $|-15|$
+2. $|2.75|$
+3. $\left|-\frac{5}{8}\right|$
+4. $|-4-7|$
+5. $|6-11|+|-2|$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $15$
+2. $2.75$
+3. $\frac{5}{8}$
+4. $11$
+5. $5+2=7$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="compare-absolute-values" title="Comparing Absolute Values">
+
+Insert $<$, $>$, or $=$ between each pair.
+
+1. $|-7|$ and $|3|$
+2. $|-4|$ and $|4|$
+3. $-|5|$ and $|-5|$
+4. $|0|$ and $|-1|$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $|-7|>|3|$
+2. $|-4|=|4|$
+3. $-|5|<|-5|$
+4. $|0|<|-1|$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="distances-on-number-line" title="Distance on the Number Line">
+
+Find the distance between each pair of numbers.
+
+1. $-4$ and $6$
+2. $-8$ and $-3$
+3. $2$ and $9$
+4. $-1.5$ and $2.5$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+|-4-6|&=10,\\
+|-8-(-3)|&=5,\\
+|2-9|&=7,\\
+|-1.5-2.5|&=4.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="temperature-distance" title="Temperature Difference">
+
+The temperature in one city is $-8^\circ$C, while the temperature in another city is $13^\circ$C.
+
+Find the difference between their temperatures.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+|-8-13|=|-21|=21.
+$$
+
+The temperatures differ by $21^\circ$C.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "1.2. Comparing and Ordering Numbers",
+        path: "/mathematics/algebra-1/comparing-and-ordering-numbers/"
+    }}
+    next={{
+        title: "1.4. Arithmetic with Real Numbers",
+        path: "/mathematics/algebra-1/arithmetic-with-real-numbers/"
+    }}
+/>
+
+</NotesLayout>

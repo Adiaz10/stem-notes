@@ -1,0 +1,724 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import Desmos from '../../../components/Desmos.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Comparing and Ordering Numbers">
+
+<TableOfContents />
+
+# 1.2. Comparing and Ordering Numbers
+
+Suppose two cities have temperatures of $-3^\circ$C and $5^\circ$C. Which city is warmer?
+
+Although we can answer this question intuitively, we need a mathematical way to describe the relationship between these two numbers.
+
+The [real number system](./real-numbers/#real-numbers) allows us not only to represent quantities, but also to compare and arrange them in a particular order.
+
+## Inequalities
+
+We are already familiar with the equal sign, $=$, which indicates that two quantities have the same value.
+
+For example,
+
+$$
+2+3=5.
+$$
+
+However, two quantities do not always have the same value. To describe how they differ, we introduce inequalities.
+
+<MathBlock type="definition" id="inequality" title="Inequality">
+
+An **inequality** is a mathematical statement that compares the values of two quantities using an inequality symbol.
+
+| Symbol | Meaning |
+| --- | --- |
+| $<$ | Less than |
+| $>$ | Greater than |
+| $\leq$ | Less than or equal to |
+| $\geq$ | Greater than or equal to |
+
+For example,
+
+$$
+3<7
+$$
+
+means that $3$ is less than $7$, while
+
+$$
+7>3
+$$
+
+means that $7$ is greater than $3$.
+
+</MathBlock>
+
+Notice that these two statements describe the same relationship. The only difference is the order in which the numbers are written.
+
+The wider opening of an inequality symbol faces the greater quantity, while its pointed end faces the smaller quantity.
+
+<MathBlock type="example" id="reading-inequalities" title="Reading Inequalities">
+
+Express each inequality in words.
+
+1. $4<9$
+2. $12>5$
+3. $6\leq6$
+4. $8\geq3$
+
+The first statement tells us that four is less than nine.
+
+The second tells us that twelve is greater than five.
+
+The third tells us that six is less than or equal to six. This statement is true because the two quantities are equal.
+
+The fourth tells us that eight is greater than or equal to three. This statement is true because eight is greater than three.
+
+</MathBlock>
+
+## Ordering Numbers on the Number Line
+
+Recall that every [real number](./real-numbers/#real-numbers) corresponds to a point on the number line.
+
+The position of a number on the number line determines how it compares with other numbers.
+
+<MathBlock type="definition" id="order-of-real-numbers" title="Order of Real Numbers">
+
+Let $a$ and $b$ be two real numbers.
+
+We write
+
+$$
+a<b
+$$
+
+if $a$ lies to the left of $b$ on the number line.
+
+Similarly, we write
+
+$$
+a>b
+$$
+
+if $a$ lies to the right of $b$ on the number line.
+
+If both numbers occupy the same position, then
+
+$$
+a=b.
+$$
+
+</MathBlock>
+
+Drag the blue and red points along the number line. Observe how the relationship between $a$ and $b$ changes as their positions change.
+
+<Desmos
+    height={220}
+    description="Two movable points on a number line"
+    expressions={[
+        {
+            id: "a",
+            latex: "a=-2",
+            sliderBounds: {
+                min: "-5",
+                max: "5",
+                step: "0.5"
+            }
+        },
+        {
+            id: "b",
+            latex: "b=3",
+            sliderBounds: {
+                min: "-5",
+                max: "5",
+                step: "0.5"
+            }
+        },
+        {
+            id: "point-a",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X",
+            label: "a = ${a}",
+            showLabel: true
+        },
+        {
+            id: "point-b",
+            latex: "(b,0)",
+            color: "#c74440",
+            dragMode: "X",
+            label: "b = ${b}",
+            showLabel: true
+        }
+    ]}
+    settings={{
+        showGrid: false,
+        showYAxis: false,
+        xAxisStep: 1,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -6,
+        right: 6,
+        bottom: -1.5,
+        top: 1.5
+    }}
+    caption="Figure 1.2.1. Comparing two real numbers."
+/>
+
+Regardless of whether a number is positive or negative, moving to the right on the number line always increases its value.
+
+## Comparing Negative Numbers
+
+Comparing positive numbers is often straightforward. For example,
+
+$$
+3<8.
+$$
+
+Comparing negative numbers requires more attention.
+
+Consider the numbers $-3$ and $-8$. Although $8$ is greater than $3$, their negatives satisfy the opposite relationship:
+
+$$
+-8<-3.
+$$
+
+This is because $-8$ lies farther to the left on the number line.
+
+Imagine two bank accounts. One has a balance of negative three dollars, while the other has a balance of negative eight dollars.
+
+The account with a balance of negative three dollars has the greater balance because it owes less money.
+
+<MathBlock type="example" id="comparing-negative-numbers" title="Comparing Negative Numbers">
+
+Insert the appropriate inequality symbol between each pair of numbers.
+
+1. $-4$ and $-9$
+2. $-2$ and $0$
+3. $-1$ and $-6$
+
+For the first pair, $-4$ lies to the right of $-9$, so
+
+$$
+-4>-9.
+$$
+
+Every negative number lies to the left of zero. Therefore,
+
+$$
+-2<0.
+$$
+
+Finally, $-1$ lies to the right of $-6$, so
+
+$$
+-1>-6.
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="comparing-integers" title="Comparing Integers">
+
+Insert $<$, $>$, or $=$ between each pair of numbers.
+
+1. $-7$ and $-2$
+2. $0$ and $-5$
+3. $-12$ and $-15$
+4. $-3$ and $3$
+5. $-8$ and $-8$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $-7<-2$
+2. $0>-5$
+3. $-12>-15$
+4. $-3<3$
+5. $-8=-8$
+
+</details>
+
+</MathBlock>
+
+## Comparing Fractions and Decimals
+
+Sometimes the numbers we wish to compare are written in different forms.
+
+For example, which is greater, $\frac{3}{4}$ or $0.8$?
+
+One way to answer this question is to express both numbers as decimals.
+
+Since
+
+$$
+\frac{3}{4}=0.75,
+$$
+
+we can compare $0.75$ and $0.8$ directly.
+
+$$
+0.75<0.8
+$$
+
+Therefore,
+
+$$
+\frac{3}{4}<0.8.
+$$
+
+### Comparing Fractions
+
+When two fractions have the same positive denominator, we can compare their numerators directly.
+
+For example,
+
+$$
+\frac{2}{7}<\frac{5}{7}.
+$$
+
+Both fractions describe parts of the same size, but the second fraction contains more of those parts.
+
+When the denominators differ, we can rewrite the fractions using a common positive denominator.
+
+<MathBlock type="example" id="comparing-fractions" title="Comparing Fractions">
+
+Compare
+
+$$
+\frac{2}{3}
+\qquad\text{and}\qquad
+\frac{3}{5}.
+$$
+
+We can rewrite both fractions using a denominator of $15$.
+
+$$
+\frac{2}{3}
+=
+\frac{2\cdot5}{3\cdot5}
+=
+\frac{10}{15}
+$$
+
+and
+
+$$
+\frac{3}{5}
+=
+\frac{3\cdot3}{5\cdot3}
+=
+\frac{9}{15}.
+$$
+
+Since
+
+$$
+\frac{10}{15}>\frac{9}{15},
+$$
+
+we conclude that
+
+$$
+\boxed{\frac{2}{3}>\frac{3}{5}}.
+$$
+
+</MathBlock>
+
+### Comparing Decimals
+
+When comparing decimals, we begin with the leftmost place value at which the numbers differ.
+
+Consider
+
+$$
+0.47
+\qquad\text{and}\qquad
+0.5.
+$$
+
+We can rewrite the second number as $0.50$ without changing its value.
+
+The tenths digit of $0.47$ is $4$, while the tenths digit of $0.50$ is $5$.
+
+Therefore,
+
+$$
+0.47<0.50.
+$$
+
+The number of digits in a decimal does not determine its value.
+
+<MathBlock type="example" id="comparing-decimals" title="Comparing Decimals">
+
+Compare $2.307$ and $2.31$.
+
+Rewrite the second number as
+
+$$
+2.310.
+$$
+
+The ones and tenths digits are identical. However, the first number has a hundredths digit of zero, while the second has a hundredths digit of one.
+
+Therefore,
+
+$$
+2.307<2.310.
+$$
+
+Consequently,
+
+$$
+\boxed{2.307<2.31}.
+$$
+
+</MathBlock>
+
+<MathBlock type="exercise" id="comparing-rational-numbers" title="Comparing Rational Numbers">
+
+Insert $<$, $>$, or $=$ between each pair.
+
+1. $\frac{3}{4}$ and $0.7$
+2. $\frac{2}{5}$ and $\frac{3}{5}$
+3. $0.25$ and $\frac{1}{4}$
+4. $-0.8$ and $-0.3$
+5. $1.09$ and $1.9$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $\frac{3}{4}>0.7$, since $\frac{3}{4}=0.75$.
+2. $\frac{2}{5}<\frac{3}{5}$.
+3. $0.25=\frac{1}{4}$.
+4. $-0.8<-0.3$.
+5. $1.09<1.9$.
+
+</details>
+
+</MathBlock>
+
+## Strict and Non-Strict Inequalities
+
+There is an important distinction between the symbols $<$ and $\leq$, and between the symbols $>$ and $\geq$.
+
+<MathBlock type="definition" id="strict-inequality" title="Strict Inequality">
+
+A **strict inequality** compares two quantities without allowing them to be equal.
+
+Strict inequalities use the symbols
+
+$$
+<\qquad\text{and}\qquad>.
+$$
+
+</MathBlock>
+
+<MathBlock type="definition" id="non-strict-inequality" title="Non-Strict Inequality">
+
+A **non-strict inequality** compares two quantities while allowing them to be equal.
+
+Non-strict inequalities use the symbols
+
+$$
+\leq\qquad\text{and}\qquad\geq.
+$$
+
+</MathBlock>
+
+Suppose a person must be at least eighteen years old to participate in an activity.
+
+If $x$ represents the person's age, then the requirement can be written as
+
+$$
+x\geq18.
+$$
+
+A person who is exactly eighteen years old satisfies this requirement.
+
+However, the inequality
+
+$$
+x>18
+$$
+
+would exclude a person who is exactly eighteen years old.
+
+Although these inequalities look similar, they describe different conditions.
+
+<MathBlock type="example" id="translating-inequalities" title="Translating Statements into Inequalities">
+
+Express each statement as an inequality.
+
+1. A temperature $T$ is below zero.
+2. A person's age $a$ is at least sixteen.
+3. A package has a mass $m$ of at most twenty kilograms.
+
+The phrase "below zero" excludes zero itself, so
+
+$$
+T<0.
+$$
+
+The phrase "at least sixteen" includes sixteen and every greater value, so
+
+$$
+a\geq16.
+$$
+
+The phrase "at most twenty" includes twenty and every smaller value, so
+
+$$
+m\leq20.
+$$
+
+</MathBlock>
+
+## Ordering Multiple Numbers
+
+An inequality can also describe the relationship between more than two numbers.
+
+For example,
+
+$$
+-4<0<3<7
+$$
+
+indicates that
+
+$$
+-4<0,\qquad 0<3,\qquad 3<7.
+$$
+
+The numbers are arranged from least to greatest.
+
+<MathBlock type="definition" id="ascending-descending-order" title="Ascending and Descending Order">
+
+Numbers are arranged in **ascending order** when they are listed from least to greatest.
+
+Numbers are arranged in **descending order** when they are listed from greatest to least.
+
+</MathBlock>
+
+<MathBlock type="example" id="ordering-real-numbers" title="Ordering Real Numbers">
+
+Arrange the following numbers in ascending order.
+
+$$
+\frac{1}{2},\quad -3,\quad 0.25,\quad -1,\quad 2
+$$
+
+First, rewrite the fraction as a decimal.
+
+$$
+\frac{1}{2}=0.5.
+$$
+
+The negative numbers come before the positive numbers.
+
+Since $-3$ lies to the left of $-1$, and $0.25$ is less than $0.5$, the ascending order is
+
+$$
+\boxed{
+-3<-1<0.25<\frac{1}{2}<2
+}.
+$$
+
+</MathBlock>
+
+The ability to combine inequalities in this way follows from an important property of real numbers.
+
+<MathBlock type="theorem" id="transitive-property-of-order" title="Transitive Property of Order">
+
+Let $a$, $b$, and $c$ be real numbers.
+
+If
+
+$$
+a<b
+$$
+
+and
+
+$$
+b<c,
+$$
+
+then
+
+$$
+a<c.
+$$
+
+Similarly, if $a>b$ and $b>c$, then $a>c$.
+
+</MathBlock>
+
+Geometrically, if $a$ lies to the left of $b$, and $b$ lies to the left of $c$, then $a$ must also lie to the left of $c$.
+
+This property allows us to compare numbers indirectly without knowing their exact values.
+
+## Exercises
+
+<MathBlock type="exercise" id="evaluating-inequalities" title="Evaluating Inequalities">
+
+Determine whether each statement is true or false.
+
+1. $-5<-2$
+2. $3\leq3$
+3. $-7>0$
+4. $\frac{1}{2}>0.4$
+5. $0.75<\frac{3}{4}$
+6. $-10\geq-12$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. True.
+2. True.
+3. False.
+4. True.
+5. False, because the two quantities are equal.
+6. True.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="ascending-order" title="Ascending Order">
+
+Arrange the following numbers from least to greatest.
+
+$$
+-2,\quad
+\frac{3}{4},\quad
+0,\quad
+-5,\quad
+1.2,\quad
+-0.5
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+-5<-2<-0.5<0<\frac{3}{4}<1.2
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="descending-order" title="Descending Order">
+
+Arrange the following numbers from greatest to least.
+
+$$
+\frac{1}{3},\quad
+-4,\quad
+0.5,\quad
+2,\quad
+-1,\quad
+0
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Since
+
+$$
+\frac{1}{3}=0.\overline{3},
+$$
+
+the descending order is
+
+$$
+2>0.5>\frac{1}{3}>0>-1>-4.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="writing-inequalities" title="Writing Inequalities">
+
+Translate each statement into a mathematical inequality.
+
+1. The temperature $T$ is greater than ten degrees.
+2. A speed $v$ must not exceed sixty miles per hour.
+3. A bank balance $B$ is negative.
+4. A person must have at least fifty dollars, $d$, to purchase an item.
+5. A number $x$ is between two and seven, excluding both endpoints.
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $T>10$
+2. $v\leq60$
+3. $B<0$
+4. $d\geq50$
+5. $2<x<7$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="reasoning-about-order" title="Reasoning About Order">
+
+Suppose $a$, $b$, and $c$ are real numbers satisfying
+
+$$
+a<b
+$$
+
+and
+
+$$
+c<a.
+$$
+
+Arrange the three numbers in ascending order.
+
+<details>
+
+<summary>Show Solution</summary>
+
+We know that $c$ is less than $a$, and $a$ is less than $b$.
+
+By the [transitive property of order](#transitive-property-of-order), $c<b$.
+
+Therefore,
+
+$$
+\boxed{c<a<b}.
+$$
+
+</details>
+
+</MathBlock>
+
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "1.1. The Real Number System",
+        path: "/mathematics/algebra-1/real-numbers/"
+    }}
+    next={{
+        title: "1.3. Absolute Value",
+        path: "/mathematics/algebra-1/absolute-value/"
+    }}
+/>
+
+</NotesLayout>

@@ -1,0 +1,547 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import Desmos from '../../../components/Desmos.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Variables and Algebraic Expressions">
+
+<TableOfContents />
+
+# 1.7. Variables and Algebraic Expressions
+
+Suppose a notebook costs three dollars.
+
+Purchasing two notebooks costs
+
+$$
+3\cdot2=6
+$$
+
+dollars, while purchasing five notebooks costs
+
+$$
+3\cdot5=15
+$$
+
+dollars.
+
+Rather than writing a different expression for every possible number of notebooks, we can represent the number of notebooks using a letter.
+
+If $n$ represents the number of notebooks purchased, then their total cost is
+
+$$
+3n.
+$$
+
+This expression describes a general relationship between the number of notebooks and their total cost.
+
+## Variables and Constants
+
+<MathBlock type="definition" id="variable" title="Variable">
+
+A **variable** is a symbol that represents a quantity whose value may vary or may be unknown.
+
+Variables are commonly represented using letters such as
+
+$$
+x,\qquad y,\qquad a,\qquad b.
+$$
+
+</MathBlock>
+
+<MathBlock type="definition" id="constant" title="Constant">
+
+A **constant** is a quantity whose value remains fixed within a given mathematical context.
+
+</MathBlock>
+
+In the expression
+
+$$
+3x+5,
+$$
+
+the variable is $x$, while $3$ and $5$ are constants.
+
+The value of the expression depends on the value assigned to $x$.
+
+For example, when $x=2$,
+
+$$
+3x+5=3(2)+5=11.
+$$
+
+When $x=4$,
+
+$$
+3x+5=3(4)+5=17.
+$$
+
+## Algebraic Expressions
+
+<MathBlock type="definition" id="algebraic-expression" title="Algebraic Expression">
+
+An **algebraic expression** is a mathematical expression formed using numbers, variables, and mathematical operations.
+
+Examples include
+
+$$
+3x+5,\qquad
+2a-7,\qquad
+x^2+4x-1,\qquad
+\frac{m+n}{2}.
+$$
+
+</MathBlock>
+
+An algebraic expression represents a quantity. It does not, by itself, assert that two quantities are equal.
+
+Compare the expression
+
+$$
+3x+5
+$$
+
+with the statement
+
+$$
+3x+5=11.
+$$
+
+The first is an expression, while the second is an equation.
+
+Equations will be studied in greater detail in the following chapter.
+
+## Terms and Coefficients
+
+<MathBlock type="definition" id="term" title="Term">
+
+A **term** is an individual part of an expression separated from other terms by addition or subtraction at the outermost level of the expression.
+
+</MathBlock>
+
+Consider
+
+$$
+4x^2-3x+7.
+$$
+
+We can rewrite this expression as
+
+$$
+4x^2+(-3x)+7.
+$$
+
+Its terms are therefore
+
+$$
+4x^2,\qquad -3x,\qquad 7.
+$$
+
+<MathBlock type="definition" id="coefficient" title="Coefficient">
+
+A **numerical coefficient** is the numerical factor multiplying the variable part of a term.
+
+</MathBlock>
+
+For example, the numerical coefficient of $7x$ is $7$, while the numerical coefficient of $-3x^2$ is $-3$.
+
+When a numerical coefficient is not explicitly written, it may be understood to be $1$ or $-1$.
+
+$$
+x=1x
+$$
+
+$$
+-x=(-1)x.
+$$
+
+A term containing no variables is called a **constant term**.
+
+<MathBlock type="example" id="identifying-expression-parts" title="Identifying Terms and Coefficients">
+
+Consider the expression
+
+$$
+5x^2-8x+12.
+$$
+
+The terms are $5x^2$, $-8x$, and $12$.
+
+| Term | Numerical coefficient | Variable part |
+| --- | --- | --- |
+| $5x^2$ | $5$ | $x^2$ |
+| $-8x$ | $-8$ | $x$ |
+| $12$ | $12$ | None |
+
+The constant term is $12$.
+
+</MathBlock>
+
+## Evaluating Algebraic Expressions
+
+<MathBlock type="definition" id="substitution" title="Substitution">
+
+**Substitution** is the process of replacing a variable with a specified value or expression.
+
+</MathBlock>
+
+To evaluate an algebraic expression, substitute the given values for its variables and apply the order of operations.
+
+<MathBlock type="example" id="evaluating-expression" title="Evaluating an Algebraic Expression">
+
+Evaluate
+
+$$
+4x-3
+$$
+
+when $x=5$.
+
+Substituting $5$ for $x$ gives
+
+$$
+\begin{aligned}
+4x-3
+&=4(5)-3\\
+&=20-3\\
+&=17.
+\end{aligned}
+$$
+
+</MathBlock>
+
+When substituting negative numbers, parentheses help preserve the structure of the expression.
+
+<MathBlock type="example" id="negative-substitution" title="Substituting a Negative Number">
+
+Evaluate
+
+$$
+x^2-3x+2
+$$
+
+when $x=-2$.
+
+$$
+\begin{aligned}
+x^2-3x+2
+&=(-2)^2-3(-2)+2\\
+&=4+6+2\\
+&=12.
+\end{aligned}
+$$
+
+</MathBlock>
+
+The expression $x^2-3x+2$ produces different values as $x$ changes.
+
+Drag the blue point horizontally to explore the relationship between the input $x$ and the value of the expression.
+
+<Desmos
+    height={350}
+    description="Evaluating an algebraic expression for different inputs"
+    expressions={[
+        {
+            id: "function",
+            latex: "f(x)=x^2-3x+2",
+            color: "#2d70b3"
+        },
+        {
+            id: "a",
+            latex: "a=2",
+            sliderBounds: {
+                min: "-2",
+                max: "5",
+                step: "0.5"
+            }
+        },
+        {
+            id: "input",
+            latex: "(a,0)",
+            color: "#2d70b3",
+            dragMode: "X",
+            showLabel: true,
+            label: "x = ${a}"
+        },
+        {
+            id: "output",
+            latex: "(a,f(a))",
+            color: "#c74440",
+            showLabel: true,
+            label: "Value"
+        },
+        {
+            id: "connection",
+            latex: "(a,tf(a))",
+            parametricDomain: {
+                min: "0",
+                max: "1"
+            },
+            color: "#888888",
+            lineStyle: "DASHED"
+        }
+    ]}
+    settings={{
+        showGrid: true,
+        lockViewport: true
+    }}
+    bounds={{
+        left: -3,
+        right: 6,
+        bottom: -4,
+        top: 16
+    }}
+    caption="Figure 1.7.1. The value of an algebraic expression changes with its input."
+/>
+
+We will study these graphical relationships more formally when we introduce functions.
+
+### Expressions with Multiple Variables
+
+An algebraic expression can contain more than one variable.
+
+<MathBlock type="example" id="multiple-variable-substitution" title="Evaluating an Expression with Multiple Variables">
+
+Evaluate
+
+$$
+2x^2-3y
+$$
+
+when $x=-2$ and $y=5$.
+
+Substituting both values gives
+
+$$
+\begin{aligned}
+2x^2-3y
+&=2(-2)^2-3(5)\\
+&=2(4)-15\\
+&=8-15\\
+&=-7.
+\end{aligned}
+$$
+
+</MathBlock>
+
+## Restrictions on Variables
+
+Not every real number can necessarily be substituted into an expression.
+
+Consider
+
+$$
+\frac{5}{x}.
+$$
+
+If $x=0$, the expression requires division by zero and is undefined.
+
+Therefore, this expression is defined only when
+
+$$
+x\neq0.
+$$
+
+<MathBlock type="example" id="restricted-expression" title="Identifying Restricted Values">
+
+Determine which value of $x$ makes the expression
+
+$$
+\frac{3}{x-4}
+$$
+
+undefined.
+
+The denominator becomes zero when $x=4$.
+
+Therefore, the expression is defined for every real number except $4$.
+
+$$
+x\neq4.
+$$
+
+</MathBlock>
+
+## Translating Words into Expressions
+
+Algebra allows us to describe relationships that would otherwise require lengthy verbal explanations.
+
+| Verbal expression | Algebraic expression |
+| --- | --- |
+| Five more than a number | $x+5$ |
+| Seven less than a number | $x-7$ |
+| Twice a number | $2x$ |
+| One-third of a number | $\frac{x}{3}$ |
+| The square of a number | $x^2$ |
+| The sum of two numbers | $x+y$ |
+| The square of a sum | $(x+y)^2$ |
+
+The order and grouping of quantities are important.
+
+For example, "five less than a number" is represented by
+
+$$
+x-5,
+$$
+
+not $5-x$.
+
+<MathBlock type="example" id="translating-verbal-expression" title="Translating a Verbal Expression">
+
+Write an algebraic expression for three times the sum of a number and seven.
+
+Let $x$ represent the unknown number.
+
+The sum of the number and seven is
+
+$$
+x+7.
+$$
+
+Multiplying the entire sum by three gives
+
+$$
+3(x+7).
+$$
+
+</MathBlock>
+
+## Exercises
+
+<MathBlock type="exercise" id="terms-and-coefficients" title="Terms and Coefficients">
+
+Identify the terms, numerical coefficients, and constant term of
+
+$$
+-6x^3+4x^2-x+9.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+The terms are
+
+$$
+-6x^3,\qquad4x^2,\qquad-x,\qquad9.
+$$
+
+The coefficients of the variable-containing terms are $-6$, $4$, and $-1$.
+
+The constant term is $9$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="substitution-practice" title="Evaluating Expressions">
+
+Evaluate each expression for $x=-3$.
+
+1. $5x+2$
+2. $x^2-4$
+3. $2x^2-3x$
+4. $|x-5|$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+5(-3)+2&=-13,\\
+(-3)^2-4&=5,\\
+2(-3)^2-3(-3)&=27,\\
+|-3-5|&=8.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="multiple-variable-practice" title="Multiple Variables">
+
+Evaluate each expression for $a=2$ and $b=-3$.
+
+1. $a+b$
+2. $a^2+b^2$
+3. $3a-2b$
+4. $\frac{a-b}{a+b}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $-1$
+2. $13$
+3. $12$
+4. $-5$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="undefined-expressions" title="Undefined Expressions">
+
+Determine the value of $x$ for which each expression is undefined.
+
+1. $\frac{2}{x}$
+2. $\frac{7}{x+3}$
+3. $\frac{4}{x-8}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $x=0$
+2. $x=-3$
+3. $x=8$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="verbal-expression-practice" title="Writing Algebraic Expressions">
+
+Translate each statement into an algebraic expression.
+
+1. Eight more than a number.
+2. Four times a number decreased by three.
+3. Twice the difference between a number and five.
+4. The sum of the squares of two numbers.
+5. The average of two numbers.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Using $x$ and $y$ to represent the numbers,
+
+1. $x+8$
+2. $4x-3$
+3. $2(x-5)$
+4. $x^2+y^2$
+5. $\frac{x+y}{2}$
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "1.6. Properties of Real Numbers",
+        path: "/mathematics/algebra-1/properties-of-real-numbers/"
+    }}
+    next={{
+        title: "1.8. Simplifying Algebraic Expressions",
+        path: "/mathematics/algebra-1/simplifying-algebraic-expressions/"
+    }}
+/>
+
+</NotesLayout>

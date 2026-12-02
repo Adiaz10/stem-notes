@@ -1,0 +1,626 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Simplifying Algebraic Expressions">
+
+<TableOfContents />
+
+# 1.8. Simplifying Algebraic Expressions
+
+Consider the expression
+
+$$
+3x+5x.
+$$
+
+If we have three objects of some kind and then obtain five more objects of the same kind, we have eight objects.
+
+Similarly,
+
+$$
+3x+5x=8x.
+$$
+
+Both expressions represent the same quantity for every real value of $x$, but the second expression is simpler.
+
+## Equivalent Expressions
+
+<MathBlock type="definition" id="equivalent-expressions" title="Equivalent Expressions">
+
+Two algebraic expressions are **equivalent** if they have the same domain and produce the same value for every permissible assignment of their variables.
+
+</MathBlock>
+
+For example,
+
+$$
+2(x+3)
+$$
+
+and
+
+$$
+2x+6
+$$
+
+are equivalent expressions.
+
+The distributive property establishes that
+
+$$
+2(x+3)=2x+6
+$$
+
+for every real number $x$.
+
+Evaluating two expressions at a single value of a variable does not establish equivalence.
+
+For instance, the expressions
+
+$$
+x^2
+$$
+
+and
+
+$$
+2x
+$$
+
+both equal $4$ when $x=2$. However, when $x=3$,
+
+$$
+x^2=9
+$$
+
+and
+
+$$
+2x=6.
+$$
+
+Therefore, the two expressions are not equivalent.
+
+## Like Terms
+
+<MathBlock type="definition" id="like-terms" title="Like Terms">
+
+Two terms are called **like terms** if they have identical variable parts, including the exponents of their variables.
+
+</MathBlock>
+
+The terms
+
+$$
+3x,\qquad 7x,\qquad -2x
+$$
+
+are like terms because they contain the same variable raised to the same power.
+
+Similarly,
+
+$$
+4x^2y
+$$
+
+and
+
+$$
+-9yx^2
+$$
+
+are like terms because multiplication is commutative.
+
+However,
+
+$$
+3x
+$$
+
+and
+
+$$
+5x^2
+$$
+
+are not like terms because the powers of $x$ differ.
+
+Constant terms are like terms with one another.
+
+## Combining Like Terms
+
+Like terms can be combined by adding or subtracting their numerical coefficients.
+
+This follows directly from the distributive property.
+
+$$
+ax+bx=(a+b)x.
+$$
+
+<MathBlock type="example" id="combining-like-terms" title="Combining Like Terms">
+
+Simplify
+
+$$
+7x+3x-4x.
+$$
+
+Combining the coefficients gives
+
+$$
+\begin{aligned}
+7x+3x-4x
+&=(7+3-4)x\\
+&=6x.
+\end{aligned}
+$$
+
+</MathBlock>
+
+Terms do not need to appear next to one another in order to be combined.
+
+<MathBlock type="example" id="rearranging-like-terms" title="Rearranging Like Terms">
+
+Simplify
+
+$$
+4x+7-2x+5.
+$$
+
+Using the commutative and associative properties,
+
+$$
+\begin{aligned}
+4x+7-2x+5
+&=(4x-2x)+(7+5)\\
+&=2x+12.
+\end{aligned}
+$$
+
+</MathBlock>
+
+<MathBlock type="example" id="different-powers" title="Combining Terms with Different Powers">
+
+Simplify
+
+$$
+3x^2+5x-2x^2+7x-4.
+$$
+
+Group the terms according to their variable parts.
+
+$$
+\begin{aligned}
+&3x^2+5x-2x^2+7x-4\\
+&=(3x^2-2x^2)+(5x+7x)-4\\
+&=x^2+12x-4.
+\end{aligned}
+$$
+
+The terms $x^2$ and $12x$ cannot be combined because they have different variable parts.
+
+</MathBlock>
+
+<MathBlock type="exercise" id="combining-terms-practice" title="Combining Like Terms">
+
+Simplify each expression.
+
+1. $8x-3x$
+2. $4y+7-2y+3$
+3. $5a^2-2a+3a^2+6a$
+4. $3xy+2x-7xy$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $5x$
+2. $2y+10$
+3. $8a^2+4a$
+4. $-4xy+2x$
+
+</details>
+
+</MathBlock>
+
+## Removing Grouping Symbols
+
+Expressions containing parentheses can often be simplified using the distributive property.
+
+$$
+a(b+c)=ab+ac.
+$$
+
+The factor outside the parentheses must multiply every term inside.
+
+<MathBlock type="example" id="distributing-positive-coefficients" title="Distributing a Positive Coefficient">
+
+Simplify
+
+$$
+4(3x+2).
+$$
+
+Distribute the factor of four.
+
+$$
+\begin{aligned}
+4(3x+2)
+&=4(3x)+4(2)\\
+&=12x+8.
+\end{aligned}
+$$
+
+</MathBlock>
+
+### Distributing Negative Coefficients
+
+When the factor outside the parentheses is negative, it is important to preserve the signs of every term.
+
+<MathBlock type="example" id="distributing-negative-coefficients" title="Distributing a Negative Coefficient">
+
+Simplify
+
+$$
+-3(2x-5).
+$$
+
+$$
+\begin{aligned}
+-3(2x-5)
+&=(-3)(2x)+(-3)(-5)\\
+&=-6x+15.
+\end{aligned}
+$$
+
+</MathBlock>
+
+A negative sign appearing immediately before parentheses represents multiplication by $-1$.
+
+Therefore,
+
+$$
+-(a+b)=-a-b
+$$
+
+and
+
+$$
+-(a-b)=-a+b.
+$$
+
+<MathBlock type="example" id="subtracting-expressions" title="Subtracting Algebraic Expressions">
+
+Simplify
+
+$$
+(5x+7)-(2x-4).
+$$
+
+Distribute the negative sign across the second expression.
+
+$$
+\begin{aligned}
+(5x+7)-(2x-4)
+&=5x+7-2x+4\\
+&=3x+11.
+\end{aligned}
+$$
+
+</MathBlock>
+
+## Distributing and Combining Like Terms
+
+More complicated expressions may require several applications of the properties of real numbers.
+
+<MathBlock type="example" id="simplifying-multiple-groups" title="Simplifying Multiple Groups">
+
+Simplify
+
+$$
+3(2x+5)-2(x-4).
+$$
+
+First, remove the grouping symbols.
+
+$$
+3(2x+5)-2(x-4)
+=
+6x+15-2x+8.
+$$
+
+Then combine like terms.
+
+$$
+\begin{aligned}
+6x+15-2x+8
+&=(6x-2x)+(15+8)\\
+&=4x+23.
+\end{aligned}
+$$
+
+</MathBlock>
+
+<MathBlock type="example" id="simplifying-nested-expressions" title="Simplifying Nested Expressions">
+
+Simplify
+
+$$
+2[3x-(x-4)].
+$$
+
+Begin with the expression inside the brackets.
+
+$$
+\begin{aligned}
+2[3x-(x-4)]
+&=2[3x-x+4]\\
+&=2[2x+4]\\
+&=4x+8.
+\end{aligned}
+$$
+
+</MathBlock>
+
+## Fractional Coefficients
+
+Like terms may also have fractional coefficients.
+
+<MathBlock type="example" id="fractional-coefficients" title="Combining Fractional Coefficients">
+
+Simplify
+
+$$
+\frac{2}{3}x+\frac{1}{4}x.
+$$
+
+Factor out the common variable.
+
+$$
+\begin{aligned}
+\frac{2}{3}x+\frac{1}{4}x
+&=\left(\frac{2}{3}+\frac{1}{4}\right)x\\
+&=\left(\frac{8}{12}+\frac{3}{12}\right)x\\
+&=\frac{11}{12}x.
+\end{aligned}
+$$
+
+</MathBlock>
+
+The distributive property can also be applied to expressions multiplied by a fraction.
+
+$$
+\frac{1}{2}(6x+8)=3x+4.
+$$
+
+## Factoring Out a Common Factor
+
+The distributive property can be applied in either direction.
+
+$$
+a(b+c)=ab+ac.
+$$
+
+Reading the equality from right to left allows us to rewrite a sum as a product.
+
+<MathBlock type="definition" id="factoring" title="Factoring">
+
+**Factoring** is the process of rewriting an expression as a product of factors.
+
+</MathBlock>
+
+<MathBlock type="example" id="common-factor" title="Factoring Out a Common Factor">
+
+Rewrite
+
+$$
+6x+9
+$$
+
+as a product by factoring out the common factor of three.
+
+Since
+
+$$
+6x=3(2x)
+$$
+
+and
+
+$$
+9=3(3),
+$$
+
+we obtain
+
+$$
+6x+9=3(2x+3).
+$$
+
+</MathBlock>
+
+Expanding and factoring are inverse transformations when applied to expressions of this form.
+
+$$
+3(2x+3)=6x+9.
+$$
+
+## Exercises
+
+<MathBlock type="exercise" id="simplify-expressions" title="Simplifying Expressions">
+
+Simplify each expression.
+
+1. $9x-4x+7$
+2. $5(2x-3)$
+3. $-4(x+6)$
+4. $3(x+2)+5x$
+5. $2(4x-1)-3(x+5)$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $5x+7$
+2. $10x-15$
+3. $-4x-24$
+4. $8x+6$
+5. $5x-17$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="simplify-multiple-variables" title="Expressions with Multiple Variables">
+
+Simplify each expression.
+
+1. $4x+3y-2x+7y$
+2. $3(a+2b)-2(a-b)$
+3. $5xy-2x+3xy+7x$
+4. $-2(3x-y)+4(x+2y)$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $2x+10y$
+2. $a+8b$
+3. $8xy+5x$
+4. $-2x+10y$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="fractional-expression-practice" title="Fractional Coefficients">
+
+Simplify each expression.
+
+1. $\frac{1}{2}x+\frac{3}{4}x$
+2. $\frac{5}{6}y-\frac{1}{3}y$
+3. $\frac{2}{3}(9x-6)$
+4. $\frac{1}{2}(4x+6)-x$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $\frac{5}{4}x$
+2. $\frac{1}{2}y$
+3. $6x-4$
+4. $x+3$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="factoring-practice" title="Factoring Common Factors">
+
+Rewrite each expression as a product by factoring out the greatest common positive integer factor of its coefficients.
+
+1. $8x+12$
+2. $15a-20$
+3. $6x+9y$
+4. $14x-21y+7$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $4(2x+3)$
+2. $5(3a-4)$
+3. $3(2x+3y)$
+4. $7(2x-3y+1)$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="expression-error" title="Identifying an Error">
+
+A student simplifies
+
+$$
+3(x+4)
+$$
+
+as
+
+$$
+3x+4.
+$$
+
+Explain the error and give the correct expression.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The student multiplied only the first term by three.
+
+The distributive property requires multiplying every term inside the parentheses.
+
+$$
+3(x+4)=3x+12.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="expression-equivalence" title="Determining Equivalence">
+
+Determine whether the expressions
+
+$$
+4(x-2)+3
+$$
+
+and
+
+$$
+2(2x-3)+1
+$$
+
+are equivalent.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Simplifying the first expression gives
+
+$$
+4(x-2)+3=4x-5.
+$$
+
+Simplifying the second gives
+
+$$
+2(2x-3)+1=4x-5.
+$$
+
+Both expressions are defined for all real values of $x$ and simplify to the same expression. Therefore, they are equivalent.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "1.7. Variables and Algebraic Expressions",
+        path: "/mathematics/algebra-1/variables-and-algebraic-expressions/"
+    }}
+    next={{
+        title: "1.9. Chapter Review",
+        path: "/mathematics/algebra-1/chapter-1-review/"
+    }}
+/>
+
+</NotesLayout>

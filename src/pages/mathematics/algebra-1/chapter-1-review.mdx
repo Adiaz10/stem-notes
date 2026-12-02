@@ -1,0 +1,786 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Chapter Review">
+
+<TableOfContents />
+
+# 1.9. Chapter Review
+
+## The Real Number System
+
+<MathBlock type="exercise" id="classifying-numbers" title="Classifying Real Numbers">
+
+Identify the smallest number set containing each number.
+
+1. $17$
+2. $0$
+3. $-12$
+4. $\frac{7}{9}$
+5. $\sqrt{11}$
+6. $\sqrt{81}$
+7. $-0.125$
+8. $\pi$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. Natural numbers.
+2. Whole numbers.
+3. Integers.
+4. Rational numbers.
+5. Irrational numbers.
+6. Natural numbers, since $\sqrt{81}=9$.
+7. Rational numbers, since $-0.125=-\frac{1}{8}$.
+8. Irrational numbers.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="number-system-statements" title="Number Set Relationships">
+
+Determine whether each statement is true or false. Justify your answer.
+
+1. Every whole number is an integer.
+2. Every rational number is an integer.
+3. Every terminating decimal is rational.
+4. Every square root is irrational.
+5. Every real number is either rational or irrational.
+6. Zero is a natural number under our convention.
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. True.
+2. False. For example, $\frac{1}{2}$ is rational but not an integer.
+3. True.
+4. False. For example, $\sqrt{4}=2$.
+5. True.
+6. False. Our convention excludes zero from the natural numbers.
+
+</details>
+
+</MathBlock>
+
+## Comparing and Ordering Numbers
+
+<MathBlock type="exercise" id="comparing-numbers" title="Comparing Real Numbers">
+
+Insert $<$, $>$, or $=$ between each pair.
+
+1. $-9$ and $-4$
+2. $\frac{3}{5}$ and $0.65$
+3. $-0.75$ and $-\frac{1}{2}$
+4. $\sqrt{36}$ and $6$
+5. $\frac{7}{8}$ and $0.875$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $-9<-4$
+2. $\frac{3}{5}<0.65$
+3. $-0.75<-\frac{1}{2}$
+4. $\sqrt{36}=6$
+5. $\frac{7}{8}=0.875$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="ordering-numbers" title="Ordering Real Numbers">
+
+Arrange the following numbers from least to greatest.
+
+$$
+-\frac{3}{2},\quad
+0.4,\quad
+-2,\quad
+\sqrt{4},\quad
+0,\quad
+\frac{3}{4}
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Since
+
+$$
+-\frac{3}{2}=-1.5,
+\qquad
+\frac{3}{4}=0.75,
+$$
+
+the ascending order is
+
+$$
+-2<-\frac{3}{2}<0<0.4<\frac{3}{4}<\sqrt{4}.
+$$
+
+</details>
+
+</MathBlock>
+
+## Absolute Value
+
+<MathBlock type="exercise" id="absolute-value-review" title="Evaluating Absolute Values">
+
+Evaluate each expression.
+
+1. $|-18|$
+2. $-|-6|$
+3. $|4-11|$
+4. $|-3|+|8|$
+5. $|2-7|-|-9|$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $18$
+2. $-6$
+3. $7$
+4. $11$
+5. $5-9=-4$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="distance-review" title="Distance Between Numbers">
+
+Find the distance between each pair of numbers.
+
+1. $-8$ and $5$
+2. $-12$ and $-4$
+3. $\frac{1}{2}$ and $\frac{7}{2}$
+4. $-2.5$ and $4.75$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+|-8-5|&=13,\\
+|-12-(-4)|&=8,\\
+\left|\frac{1}{2}-\frac{7}{2}\right|&=3,\\
+|-2.5-4.75|&=7.25.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+## Arithmetic with Real Numbers
+
+<MathBlock type="exercise" id="arithmetic-review" title="Arithmetic with Signed Numbers">
+
+Evaluate each expression.
+
+1. $-15+8$
+2. $-7-(-12)$
+3. $(-8)(-5)$
+4. $\frac{-63}{9}$
+5. $-4+9-13$
+6. $\frac{0}{-7}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $-7$
+2. $5$
+3. $40$
+4. $-7$
+5. $-8$
+6. $0$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="fraction-review" title="Arithmetic with Fractions">
+
+Evaluate and simplify each expression.
+
+1. $\frac{2}{3}+\frac{3}{5}$
+2. $\frac{7}{12}-\frac{1}{8}$
+3. $-\frac{3}{7}\cdot\frac{14}{9}$
+4. $\frac{5}{8}\div\frac{15}{16}$
+5. $-\frac{2}{3}-\frac{5}{6}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+\frac{2}{3}+\frac{3}{5}
+&=\frac{19}{15},\\
+\frac{7}{12}-\frac{1}{8}
+&=\frac{11}{24},\\
+-\frac{3}{7}\cdot\frac{14}{9}
+&=-\frac{2}{3},\\
+\frac{5}{8}\div\frac{15}{16}
+&=\frac{2}{3},\\
+-\frac{2}{3}-\frac{5}{6}
+&=-\frac{3}{2}.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="decimal-review" title="Arithmetic with Decimals">
+
+Evaluate each expression.
+
+1. $4.75+3.6$
+2. $2.3-6.85$
+3. $0.24\cdot0.5$
+4. $9.6\div0.4$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $8.35$
+2. $-4.55$
+3. $0.12$
+4. $24$
+
+</details>
+
+</MathBlock>
+
+## Order of Operations
+
+<MathBlock type="exercise" id="order-of-operations-review" title="Evaluating Numerical Expressions">
+
+Evaluate each expression.
+
+1. $7+3\cdot4^2$
+2. $(7+3)\cdot4^2$
+3. $36\div6\cdot2$
+4. $5[3+(4-2)^2]$
+5. $\frac{3^2+7}{6-2}$
+6. $-3^2+|-8|$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+7+3\cdot4^2&=55,\\
+(7+3)\cdot4^2&=160,\\
+36\div6\cdot2&=12,\\
+5[3+(4-2)^2]&=35,\\
+\frac{3^2+7}{6-2}&=4,\\
+-3^2+|-8|&=-1.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="nested-operations-review" title="Nested Expressions">
+
+Evaluate each expression.
+
+1. $2[5-(3-7)]$
+2. $(-4)^2-2^3$
+3. $\frac{|3-10|+5}{2^2}$
+4. $\left(\frac{3}{4}\right)^2+\frac{7}{16}$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+2[5-(3-7)]&=18,\\
+(-4)^2-2^3&=8,\\
+\frac{|3-10|+5}{2^2}&=3,\\
+\left(\frac{3}{4}\right)^2+\frac{7}{16}
+&=1.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+## Properties of Real Numbers
+
+<MathBlock type="exercise" id="properties-review" title="Identifying Properties">
+
+Identify the property illustrated by each equality.
+
+1. $ab=ba$
+2. $a+(b+c)=(a+b)+c$
+3. $a+(-a)=0$
+4. $a(b+c)=ab+ac$
+5. $a\cdot1=a$
+6. $a\cdot\frac{1}{a}=1$, where $a\neq0$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. Commutative property of multiplication.
+2. Associative property of addition.
+3. Additive inverse.
+4. Distributive property.
+5. Multiplicative identity.
+6. Multiplicative inverse.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="closure-review" title="Closure of Number Sets">
+
+Determine whether the following sets are closed under the indicated operation.
+
+1. Natural numbers under addition.
+2. Natural numbers under subtraction.
+3. Integers under multiplication.
+4. Integers under division by nonzero integers.
+5. Rational numbers under addition.
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. Yes.
+2. No. For example, $2-5=-3$.
+3. Yes.
+4. No. For example, $1\div2=\frac{1}{2}$.
+5. Yes.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="proof-review" title="Distributive Property">
+
+Use the distributive property and the additive inverse property to demonstrate that
+
+$$
+a(b-c)=ab-ac
+$$
+
+for all real numbers $a$, $b$, and $c$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Since subtraction is addition of the additive inverse,
+
+$$
+a(b-c)=a(b+(-c)).
+$$
+
+Applying the distributive property gives
+
+$$
+a(b+(-c))=ab+a(-c).
+$$
+
+Using the identity $a(-c)=-(ac)$,
+
+$$
+ab+a(-c)=ab-ac.
+$$
+
+Therefore,
+
+$$
+a(b-c)=ab-ac.
+$$
+
+</details>
+
+</MathBlock>
+
+## Variables and Algebraic Expressions
+
+<MathBlock type="exercise" id="expression-parts-review" title="Parts of an Expression">
+
+Consider
+
+$$
+7x^3-4x^2+2x-11.
+$$
+
+Identify its terms, the coefficients of its variable-containing terms, and its constant term.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The terms are
+
+$$
+7x^3,\qquad-4x^2,\qquad2x,\qquad-11.
+$$
+
+The coefficients of the variable-containing terms are $7$, $-4$, and $2$.
+
+The constant term is $-11$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="substitution-review" title="Evaluating Algebraic Expressions">
+
+Evaluate each expression when $x=-2$ and $y=3$.
+
+1. $4x+7$
+2. $x^2+y^2$
+3. $3xy-2x$
+4. $\frac{x+y}{x-y}$
+5. $|2x-y|$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+4(-2)+7&=-1,\\
+(-2)^2+3^2&=13,\\
+3(-2)(3)-2(-2)&=-14,\\
+\frac{-2+3}{-2-3}&=-\frac{1}{5},\\
+|2(-2)-3|&=7.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="translation-review" title="Translating Verbal Expressions">
+
+Write an algebraic expression for each statement.
+
+1. Six more than twice a number.
+2. The difference between a number and nine.
+3. Three times the sum of two numbers.
+4. The square of the difference between two numbers.
+5. Half the sum of two numbers.
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $2x+6$
+2. $x-9$
+3. $3(x+y)$
+4. $(x-y)^2$
+5. $\frac{x+y}{2}$
+
+</details>
+
+</MathBlock>
+
+## Simplifying Algebraic Expressions
+
+<MathBlock type="exercise" id="simplification-review" title="Combining Like Terms">
+
+Simplify each expression.
+
+1. $7x-3x+5$
+2. $4x^2+3x-2x^2+5x$
+3. $8a-3b-2a+7b$
+4. $\frac{2}{5}x+\frac{3}{10}x$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $4x+5$
+2. $2x^2+8x$
+3. $6a+4b$
+4. $\frac{7}{10}x$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="distribution-review" title="Distributing and Simplifying">
+
+Simplify each expression.
+
+1. $3(2x+7)$
+2. $-5(x-4)$
+3. $4(x+3)-2(x-5)$
+4. $3[2x-(x-6)]$
+5. $\frac{1}{3}(9x-12)+2x$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $6x+21$
+2. $-5x+20$
+3. $2x+22$
+4. $3x+18$
+5. $5x-4$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="factoring-review" title="Factoring Common Factors">
+
+Factor out the greatest common positive integer factor of the coefficients.
+
+1. $12x+18$
+2. $20a-15b$
+3. $24x+16y-8$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $6(2x+3)$
+2. $5(4a-3b)$
+3. $8(3x+2y-1)$
+
+</details>
+
+</MathBlock>
+
+## Applications
+
+<MathBlock type="exercise" id="temperature-application" title="Temperature Changes">
+
+The temperature at midnight is $-4^\circ$C. During the morning, it increases by nine degrees and then decreases by three degrees.
+
+Determine the final temperature and its distance from zero.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The final temperature is
+
+$$
+-4+9-3=2^\circ\text{C}.
+$$
+
+Its distance from zero is
+
+$$
+|2|=2^\circ\text{C}.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="shopping-application" title="Purchasing Supplies">
+
+A notebook costs $\$4$ and a pen costs $\$2$.
+
+1. Write an expression representing the cost of purchasing $n$ notebooks and $p$ pens.
+2. Evaluate the expression when $n=5$ and $p=3$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The total cost is represented by
+
+$$
+4n+2p.
+$$
+
+Substituting the given values,
+
+$$
+4(5)+2(3)=20+6=26.
+$$
+
+The total cost is $\$26$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="rectangle-application" title="Perimeter of a Rectangle">
+
+A rectangle has length $x+5$ and width $x+2$, where $x>0$.
+
+Write and simplify an expression for its perimeter.
+
+<details>
+
+<summary>Show Solution</summary>
+
+The perimeter of a rectangle is
+
+$$
+P=2l+2w.
+$$
+
+Substituting the length and width,
+
+$$
+\begin{aligned}
+P&=2(x+5)+2(x+2)\\
+&=2x+10+2x+4\\
+&=4x+14.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+## Challenge Problems
+
+<MathBlock type="exercise" id="challenge-equivalence" title="Equivalent Expressions">
+
+Determine whether the expressions
+
+$$
+2[3(x-1)+4]
+$$
+
+and
+
+$$
+4(x+2)+2(x-3)
+$$
+
+are equivalent.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Simplifying the first expression,
+
+$$
+\begin{aligned}
+2[3(x-1)+4]
+&=2[3x-3+4]\\
+&=6x+2.
+\end{aligned}
+$$
+
+Simplifying the second expression,
+
+$$
+\begin{aligned}
+4(x+2)+2(x-3)
+&=4x+8+2x-6\\
+&=6x+2.
+\end{aligned}
+$$
+
+Both expressions are defined for all real values of $x$ and simplify to $6x+2$. Therefore, they are equivalent.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="challenge-absolute-value" title="Absolute Value and Distance">
+
+For any real number $x$, explain why
+
+$$
+|x-3|=|3-x|.
+$$
+
+<details>
+
+<summary>Show Solution</summary>
+
+Notice that
+
+$$
+3-x=-(x-3).
+$$
+
+By the symmetry of absolute value,
+
+$$
+|-(x-3)|=|x-3|.
+$$
+
+Therefore,
+
+$$
+|3-x|=|x-3|.
+$$
+
+Geometrically, the distance from $x$ to $3$ is the same as the distance from $3$ to $x$.
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="challenge-counterexample" title="Constructing a Counterexample">
+
+A student claims that
+
+$$
+(a+b)^2=a^2+b^2
+$$
+
+for all real numbers $a$ and $b$.
+
+Find a counterexample.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Let $a=2$ and $b=3$.
+
+Then
+
+$$
+(a+b)^2=(2+3)^2=25,
+$$
+
+but
+
+$$
+a^2+b^2=2^2+3^2=13.
+$$
+
+Since $25\neq13$, the proposed equality does not hold for all real numbers.
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "1.8. Simplifying Algebraic Expressions",
+        path: "/mathematics/algebra-1/simplifying-algebraic-expressions/"
+    }}
+/>
+
+</NotesLayout>

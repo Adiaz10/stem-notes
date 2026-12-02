@@ -1,0 +1,417 @@
+
+import NotesLayout from '../../../layouts/NotesLayout.astro';
+import MathBlock from '../../../components/MathBlock.astro';
+import TableOfContents from '../../../components/TableOfContents.astro';
+import LessonNavigation from '../../../components/LessonNavigation.astro';
+
+<NotesLayout title="Order of Operations">
+
+<TableOfContents />
+
+# 1.5. Order of Operations
+
+Consider the expression
+
+$$
+2+3\cdot4.
+$$
+
+If we perform addition first, we obtain
+
+$$
+(2+3)\cdot4=20.
+$$
+
+However, if we perform multiplication first, we obtain
+
+$$
+2+(3\cdot4)=14.
+$$
+
+Without an established convention, the same expression could produce different results. The order of operations eliminates this ambiguity.
+
+## Exponents
+
+Before establishing the order of operations, we introduce a compact notation for repeated multiplication.
+
+<MathBlock type="definition" id="exponentiation" title="Exponentiation">
+
+For a real number $a$ and a positive integer $n$,
+
+$$
+a^n=
+\underbrace{a\cdot a\cdots a}_{n\text{ factors}}.
+$$
+
+The number $a$ is called the **base**, and $n$ is called the **exponent**.
+
+</MathBlock>
+
+For example,
+
+$$
+2^4=2\cdot2\cdot2\cdot2=16.
+$$
+
+The exponent indicates how many times the base appears as a factor, not how many times the base is added.
+
+In particular,
+
+$$
+3^2=9,
+$$
+
+not $6$.
+
+An exponent of two is commonly read as "squared," while an exponent of three is read as "cubed."
+
+### Negative Bases
+
+Parentheses determine whether a negative sign is part of the base.
+
+Consider
+
+$$
+(-3)^2=(-3)(-3)=9.
+$$
+
+Without parentheses,
+
+$$
+-3^2=-(3^2)=-9.
+$$
+
+These expressions have different values.
+
+<MathBlock type="example" id="negative-bases" title="Evaluating Powers">
+
+Evaluate the following expressions.
+
+$$
+(-2)^4,\qquad (-2)^3,\qquad -2^4.
+$$
+
+Expanding each expression gives
+
+$$
+\begin{aligned}
+(-2)^4&=16,\\
+(-2)^3&=-8,\\
+-2^4&=-16.
+\end{aligned}
+$$
+
+An even number of negative factors produces a positive product, while an odd number produces a negative product.
+
+</MathBlock>
+
+## Grouping Symbols
+
+Grouping symbols indicate that an expression should be treated as a single quantity.
+
+The most common grouping symbols are parentheses, brackets, and braces.
+
+$$
+(\ ),\qquad [\ ],\qquad \{\ \}.
+$$
+
+Fraction bars, radical symbols, and absolute value symbols also group expressions.
+
+For example,
+
+$$
+\frac{3+5}{2+2}
+$$
+
+means that the numerator and denominator are evaluated separately before division.
+
+$$
+\frac{3+5}{2+2}=\frac{8}{4}=2.
+$$
+
+## The Order of Operations
+
+<MathBlock type="definition" id="order-of-operations" title="Order of Operations">
+
+Arithmetic expressions are evaluated according to the following order.
+
+1. Evaluate expressions inside grouping symbols, beginning with the innermost groups.
+2. Evaluate exponents.
+3. Perform multiplication and division from left to right.
+4. Perform addition and subtraction from left to right.
+
+Operations at the same level of precedence are performed from left to right.
+
+</MathBlock>
+
+The acronym PEMDAS is commonly used to remember these rules.
+
+However, multiplication does not always precede division, and addition does not always precede subtraction.
+
+For example,
+
+$$
+24\div6\cdot2
+$$
+
+is evaluated from left to right.
+
+$$
+24\div6\cdot2=4\cdot2=8.
+$$
+
+Similarly,
+
+$$
+10-4+3=6+3=9.
+$$
+
+<MathBlock type="example" id="evaluating-numerical-expression" title="Evaluating a Numerical Expression">
+
+Evaluate
+
+$$
+5+2\cdot3^2.
+$$
+
+First, evaluate the exponent.
+
+$$
+5+2\cdot9.
+$$
+
+Then multiply.
+
+$$
+5+18.
+$$
+
+Finally, add.
+
+$$
+\boxed{23}
+$$
+
+</MathBlock>
+
+## Nested Expressions
+
+When grouping symbols appear inside other grouping symbols, we begin with the innermost expression.
+
+<MathBlock type="example" id="nested-grouping" title="Nested Grouping Symbols">
+
+Evaluate
+
+$$
+3[2+(5-1)^2].
+$$
+
+Begin with the innermost parentheses.
+
+$$
+\begin{aligned}
+3[2+(5-1)^2]
+&=3[2+4^2]\\
+&=3[2+16]\\
+&=3[18]\\
+&=54.
+\end{aligned}
+$$
+
+</MathBlock>
+
+<MathBlock type="example" id="fraction-grouping" title="Fraction Bars as Grouping Symbols">
+
+Evaluate
+
+$$
+\frac{2^3+4}{7-3}.
+$$
+
+Evaluate the numerator and denominator separately.
+
+$$
+\begin{aligned}
+\frac{2^3+4}{7-3}
+&=\frac{8+4}{4}\\
+&=\frac{12}{4}\\
+&=3.
+\end{aligned}
+$$
+
+</MathBlock>
+
+<MathBlock type="example" id="absolute-value-grouping" title="Absolute Value as a Grouping Symbol">
+
+Evaluate
+
+$$
+2|3-7|+5.
+$$
+
+The absolute value symbols enclose the expression $3-7$.
+
+$$
+\begin{aligned}
+2|3-7|+5
+&=2|-4|+5\\
+&=2(4)+5\\
+&=8+5\\
+&=13.
+\end{aligned}
+$$
+
+</MathBlock>
+
+## Exercises
+
+<MathBlock type="exercise" id="evaluating-powers" title="Evaluating Powers">
+
+Evaluate each expression.
+
+1. $4^3$
+2. $(-3)^3$
+3. $(-5)^2$
+4. $-5^2$
+5. $\left(\frac{2}{3}\right)^2$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $64$
+2. $-27$
+3. $25$
+4. $-25$
+5. $\frac{4}{9}$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="operation-precedence" title="Operation Precedence">
+
+Evaluate each expression.
+
+1. $8+3\cdot5$
+2. $20-4^2$
+3. $36\div6\cdot3$
+4. $15-8+2$
+5. $2^3+4\cdot5$
+
+<details>
+
+<summary>Show Solution</summary>
+
+1. $23$
+2. $4$
+3. $18$
+4. $9$
+5. $28$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="grouped-expressions" title="Grouped Expressions">
+
+Evaluate each expression.
+
+1. $(8+3)\cdot5$
+2. $2[4+(3-1)^2]$
+3. $\frac{5^2-9}{2+2}$
+4. $3|-2-4|$
+5. $(-2)^3+|-7|$
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+\begin{aligned}
+(8+3)\cdot5&=55,\\
+2[4+(3-1)^2]&=16,\\
+\frac{5^2-9}{2+2}&=4,\\
+3|-2-4|&=18,\\
+(-2)^3+|-7|&=-1.
+\end{aligned}
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="operation-error" title="Identifying an Error">
+
+A student evaluates the expression $48\div4\cdot3$ as follows.
+
+$$
+48\div4\cdot3
+=
+48\div12
+=
+4.
+$$
+
+Explain the error and determine the correct value.
+
+<details>
+
+<summary>Show Solution</summary>
+
+Multiplication and division have equal precedence and must be evaluated from left to right.
+
+$$
+48\div4\cdot3
+=
+12\cdot3
+=
+36.
+$$
+
+</details>
+
+</MathBlock>
+
+<MathBlock type="exercise" id="placing-parentheses" title="Placing Parentheses">
+
+Insert parentheses into
+
+$$
+2+3\cdot4+1
+$$
+
+so that the resulting expression has a value of $25$.
+
+<details>
+
+<summary>Show Solution</summary>
+
+$$
+(2+3)(4+1)=5\cdot5=25.
+$$
+
+Equivalently, retaining the original multiplication symbol,
+
+$$
+(2+3)\cdot(4+1)=25.
+$$
+
+</details>
+
+</MathBlock>
+
+<LessonNavigation
+    course="Algebra I"
+    coursePath="/mathematics/algebra-1/"
+    previous={{
+        title: "1.4. Arithmetic with Real Numbers",
+        path: "/mathematics/algebra-1/arithmetic-with-real-numbers/"
+    }}
+    next={{
+        title: "1.6. Properties of Real Numbers",
+        path: "/mathematics/algebra-1/properties-of-real-numbers/"
+    }}
+/>
+
+</NotesLayout>
